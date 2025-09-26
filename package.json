@@ -1,0 +1,28 @@
+{
+  "name": "kalike",
+  "version": "1.0.0",
+  "description": "Kalike - Interactive Multi-Grade Educational Platform",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server -c-1 -p 8080",
+    "dev": "npx http-server -c-1 -p 3000",
+    "build": "node tools/build/asset-optimizer.js && node tools/build/css-optimizer.js && node tools/build/js-optimizer.js",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "validate": "node tools/validation/content-validator.js",
+    "generate-chapter": "node tools/content-generators/chapter-generator.js"
+  },
+  "keywords": [
+    "education",
+    "interactive",
+    "learning",
+    "k12",
+    "science",
+    "mathematics",
+    "english"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}
