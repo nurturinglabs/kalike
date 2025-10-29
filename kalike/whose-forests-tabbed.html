@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 11: Whose Forests? - ಕಲಿಕೆ</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <!-- Custom Theme Override - Teal Theme -->
+    <style>
+        :root {
+            --primary-color: #3b9b9b !important;
+            --secondary-color: #2c7a7a !important;
+            --accent-color: #4db8b8 !important;
+            --text-dark: #1a202c !important;
+            --text-gray: #4a5568 !important;
+            --light-bg: #f0f9ff !important;
+        }
+
+        body {
+            background: #f8f9fa !important;
+        }
+
+        .chapter-tabs {
+            display: flex;
+            background: white;
+            padding: 0;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: #4a5568;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+        }
+
+        .tab-button:hover {
+            background: #f7fafc;
+        }
+
+        .tab-button.active {
+            background: #3b9b9b;
+            color: white;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .content-section h3 {
+            color: #1a202c;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .story-box, .story-card {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .story-box h4, .story-card h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .info-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .warning-box h4 {
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+        }
+
+        .experiment-box, .activity-box, .think-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .experiment-box h4, .activity-box h4, .think-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .fact-grid, .tradition-grid, .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .fact-card, .tradition-card, .grid-item, .sense-card, .comparison-card, .scenario-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .fact-card:hover, .tradition-card:hover, .grid-item:hover, .sense-card:hover, .comparison-card:hover, .scenario-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .fact-card h4, .tradition-card h4, .grid-item h5, .sense-card h4, .comparison-card h4, .scenario-card h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .safety-rules {
+            background: #fef2f2;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .process-steps {
+            background: #f7fafc;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .process-step .number {
+            background: #3b9b9b;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .checklist li::before {
+            color: #3b9b9b;
+        }
+
+        .demo-container {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .demo-placeholder {
+            background: #f7fafc;
+            border: 2px dashed #3b9b9b;
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .use-case, .historical-quote, .quote-box {
+            background: white;
+            border-left: 4px solid #3b9b9b;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .use-case-situation {
+            color: #3b9b9b;
+        }
+
+        /* My Notes Tab - Clean Formatting */
+        #notes-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        #notes-content .content-section {
+            margin-bottom: 2rem;
+        }
+
+        #notes-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a202c !important;
+            margin: 0 0 0.75rem 0;
+            line-height: 1.3;
+        }
+
+        #notes-content h3 {
+            font-size: 1.375rem;
+            font-weight: 600;
+            color: #1a202c !important;
+            margin: 1.5rem 0 0.75rem 0;
+            line-height: 1.4;
+        }
+
+        #notes-content .story-box,
+        #notes-content .info-box,
+        #notes-content .think-box,
+        #notes-content .activity-box {
+            padding: 1.25rem;
+            margin: 1rem 0;
+            background: #f7fafc !important;
+            border-radius: 8px;
+            border-left: 4px solid #3b9b9b !important;
+        }
+
+        #notes-content p[style*="background"] {
+            background: #f0f9ff !important;
+            padding: 1rem !important;
+            border-radius: 6px !important;
+            margin: 0.75rem 0 !important;
+            border-left: 3px solid #3b9b9b !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="chapter-container">
+        <div class="chapter-header">
+            <h1>🌳 Chapter 11: Whose Forests?</h1>
+            <p>Learn about forest people, their rights, and sustainable living through Suryamani's inspiring story</p>
+            <div class="chapter-meta">
+                <span class="meta-item">📚 Grade 5 Science</span>
+                <span class="meta-item">⏱️ 30-35 minutes</span>
+                <span class="meta-item">🌲 Forest Rights & Ecology</span>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <button class="tab-button active" onclick="switchTab('learn')">📖 Learn</button>
+            <button class="tab-button" onclick="switchTab('notes')">✍️ My Notes</button>
+            <button class="tab-button" onclick="switchTab('tutor')">🤖 AI Tutor</button>
+            <button class="tab-button" onclick="switchTab('practice')">🎮 Practice</button>
+            <button class="tab-button" onclick="switchTab('test')">📝 Test</button>
+        </div>
+
+        <div id="learn-tab" class="tab-content active">
+            <div id="learn-content"></div>
+            <button onclick="window.location.href='index.html'" class="back-button">← Back to Chapters</button>
+        </div>
+
+        <div id="notes-tab" class="tab-content">
+            <div id="notes-content"></div>
+            <button onclick="window.location.href='index.html'" class="back-button">← Back to Chapters</button>
+        </div>
+
+        <div id="tutor-tab" class="tab-content">
+            <div id="tutor-content">
+                <p>Loading AI Tutor...</p>
+            </div>
+        </div>
+
+        <div id="practice-tab" class="tab-content">
+            <div id="demos-content">
+                <p>Loading interactive demos...</p>
+            </div>
+        </div>
+
+        <div id="test-tab" class="tab-content">
+            <div id="quiz-content">
+                <p>Loading quiz...</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { whoseForestsContent } from './content/grades/grade-5/subjects/science/chapters/whose-forests.js';
+
+        let tutorInitialized = false;
+        let demosInitialized = false;
+        let quizInitialized = false;
+
+        let notesInitialized = false;
+
+        window.switchTab = function(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
+
+            if (tabName === 'notes' && !notesInitialized) {
+                renderNotesContent();
+                notesInitialized = true;
+            } else if (tabName === 'tutor' && !tutorInitialized) {
+                initializeTutor();
+                tutorInitialized = true;
+            } else if (tabName === 'practice' && !demosInitialized) {
+                initializeDemos();
+                demosInitialized = true;
+            } else if (tabName === 'test' && !quizInitialized) {
+                initializeQuiz();
+                quizInitialized = true;
+            }
+        };
+
+        function renderLearnContent() {
+            const container = document.getElementById('learn-content');
+            let html = '';
+
+            whoseForestsContent.sections.forEach(section => {
+                html += `<div class="content-section">`;
+                html += `<h2>${section.title}</h2>`;
+
+                section.content.forEach(item => {
+                    const className = item.type;
+                    html += `<div class="${className}">`;
+                    if (item.title) html += `<h3>${item.title}</h3>`;
+
+                    if (item.type === 'activity-box' && item.activities) {
+                        html += `<ul>`;
+                        item.activities.forEach(activity => {
+                            html += `<li>${activity}</li>`;
+                        });
+                        html += `</ul>`;
+                    } else {
+                        html += `<div>${item.content.replace(/\n/g, '<br>')}</div>`;
+                    }
+                    html += `</div>`;
+                });
+
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderNotesContent() {
+            const container = document.getElementById('notes-content');
+            container.innerHTML = `
+                <div class="content-section">
+                    <h2>✍️ My Reflections on Forests & Rights</h2>
+                    <p style="font-style: italic; color: #047857; font-size: 1.1em;">
+                        As I read about Suryamani and the forests, here are my thoughts and questions...
+                    </p>
+                </div>
+
+                <div class="content-section">
+                    <h3>🤔 What Makes Someone the "Real" Owner of a Forest?</h3>
+                    <div class="story-box">
+                        <p>This chapter made me think deeply: <strong>Who really owns a forest?</strong></p>
+                        <p>The contractor said he bought the rights to cut bamboo. He had papers, maybe even paid money. By modern rules, he "owned" it.</p>
+                        <p>But Suryamani's grandmother Budhiyamai said the forest was their "collective bank" - something that belonged to everyone who lived there for generations.</p>
+                        <p><strong>Here's what I realized:</strong> There's a big difference between <em>owning</em> something on paper and <em>belonging</em> to a place. Adivasi communities don't just use forests - they ARE part of forests. They protect them, understand them, and have lived with them for hundreds of years.</p>
+                        <p>💡 <strong>Think about this:</strong> If someone buys the street you've lived on your whole life, do they own your memories? Your connection to that place? Some things can't be owned - they can only be cared for.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🌱 The Wisdom of Jhoom Farming</h3>
+                    <div class="think-box">
+                        <p>At first, jhoom farming might seem "wasteful" - why burn the forest? Why use land for only 2-3 years?</p>
+                        <p>But look deeper:</p>
+                        <ul>
+                            <li><strong>The burning</strong> isn't destruction - it returns nutrients to soil. The ash becomes fertilizer!</li>
+                            <li><strong>Using land for 2-3 years only</strong> - then letting it rest for 20 years - is like letting a friend rest after working hard. The forest regenerates naturally.</li>
+                            <li><strong>Growing many crops together</strong> (rice, vegetables, fruits) creates biodiversity. If one fails, others survive.</li>
+                        </ul>
+                        <p><strong>Compare this to modern farming:</strong> One crop, same field every year, with chemical fertilizers. The soil gets tired and sick. Farmers need more chemicals every year.</p>
+                        <p>🌾 <em>Question to ponder:</em> Which is more "advanced" - a system that works for thousands of years without damaging nature, or one that gives higher yields for a few years but destroys soil?</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🌍 Forests Aren't Just Trees - They're Systems</h3>
+                    <div class="info-box">
+                        <p>The chapter talks about forests providing everything - food, medicine, shelter, water.</p>
+                        <p><strong>But here's the amazing part I want you to notice:</strong></p>
+                        <p>A forest is like a perfectly organized city where everyone helps everyone else:</p>
+                        <ul>
+                            <li>🌳 <strong>Trees</strong> create oxygen, hold soil, store water in their roots</li>
+                            <li>🦌 <strong>Animals</strong> spread seeds through their droppings, creating new plants far away</li>
+                            <li>🐛 <strong>Insects</strong> pollinate flowers, break down dead leaves into soil</li>
+                            <li>🍄 <strong>Fungi</strong> (mushrooms) connect tree roots underground, helping them share nutrients!</li>
+                            <li>💧 <strong>Rivers</strong> depend on forests to stay clean - tree roots filter water</li>
+                            <li>👥 <strong>Adivasis</strong> take only what they need, protect the balance</li>
+                        </ul>
+                        <p>Remove one part - like cutting all bamboo - and the whole system suffers. Birds lose nesting places. Soil erodes. Water dries up.</p>
+                        <p>✨ <strong>This is called an ECOSYSTEM</strong> - everything connected, everything dependent on everything else.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>💪 Suryamani's Courage - Standing Up for What's Right</h3>
+                    <div class="story-box">
+                        <p>Think about how brave Suryamani was:</p>
+                        <ol>
+                            <li>She had to stop going to school because of hard times</li>
+                            <li>She could have stayed quiet, let contractors take everything</li>
+                            <li>Instead, she fought for her community's rights</li>
+                            <li>She helped create Torang cultural centre to preserve their traditions</li>
+                        </ol>
+                        <p><strong>What I learned from her story:</strong></p>
+                        <p>🌟 <em>One person CAN make a difference.</em> Suryamani didn't have money or power, but she had courage and knowledge of what was right.</p>
+                        <p>🌟 <em>Education isn't just in schools.</em> Even after leaving school, Suryamani kept learning - about activism, about rights, about organizing communities.</p>
+                        <p>🌟 <em>Protecting nature = Protecting people.</em> When forests are destroyed, it's not just trees that suffer - entire communities lose their homes, food, medicine, and way of life.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>⚖️ The Right to Forest Act 2007 - Why It Matters</h3>
+                    <div class="important-box">
+                        <p>This law is HUGE. Here's why:</p>
+                        <p><strong>Before 2007:</strong> Government could declare any forest land as "protected" and force adivasi communities to leave their ancestral homes. Even though they lived there for hundreds of years!</p>
+                        <p><strong>After 2007:</strong> The law recognizes that adivasi and forest-dwelling communities have RIGHTS to:</p>
+                        <ul>
+                            <li>✅ Live in forest areas they've inhabited for generations</li>
+                            <li>✅ Use forest resources sustainably</li>
+                            <li>✅ Protect and manage forests</li>
+                            <li>✅ Say NO to projects that will destroy their forests</li>
+                        </ul>
+                        <p><strong>Why was this law needed?</strong> Because for too long, people who understood forests LEAST (contractors, companies) had the most power over them. People who understood forests MOST (adivasis) had no legal rights!</p>
+                        <p>🏛️ <em>This is called JUSTICE</em> - giving rights to those who have been taking care of something all along.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🔍 Questions That Make Me Think...</h3>
+                    <div class="think-box">
+                        <p><strong>1.</strong> If jhoom farming has worked for thousands of years, why do some people call it "primitive"? What makes something "advanced" - is it how new it is, or how well it works?</p>
+
+                        <p><strong>2.</strong> Budhiyamai called the forest their "collective bank." In cities, we have real banks for money. But can money buy clean air? Fresh water? Medicine from plants? What's really more valuable?</p>
+
+                        <p><strong>3.</strong> The chapter mentions contractors wanted to profit from bamboo. Is it wrong to make money from natural resources? Or is it about HOW you do it? (Taking everything vs. taking only what regenerates)</p>
+
+                        <p><strong>4.</strong> Sikhya wrote about forests being destroyed. This is happening in many places in India and the world. If YOU were making the decision, how would you balance:</p>
+                        <ul>
+                            <li>People's need for jobs and economic growth</li>
+                            <li>Adivasi communities' rights to their land</li>
+                            <li>Environmental protection for future generations</li>
+                        </ul>
+
+                        <p><strong>5.</strong> Suryamani means "Girl Star." Your name has meaning too. Do you think names shape who we become? Can a name inspire someone to shine bright like Suryamani did?</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🎯 What I Can DO After Learning This</h3>
+                    <div class="activity-box">
+                        <p><strong>Actions I can take right now:</strong></p>
+
+                        <p>🌱 <strong>Learn about the adivasi communities in MY state/region.</strong> Every Indian state has forest-dwelling communities with unique knowledge. Who are they? What challenges do they face?</p>
+
+                        <p>🌳 <strong>Plant trees - but do it right!</strong> Not just any tree anywhere. Plant native species that belong in your area. They support local ecosystems better than foreign trees.</p>
+
+                        <p>📚 <strong>Share what I learned.</strong> Many people don't know about the Right to Forest Act or jhoom farming. Teach your family! Make them see adivasis not as "backward" but as environmental experts.</p>
+
+                        <p>💧 <strong>Understand where my water comes from.</strong> Cities depend on forests for clean water. When forests are cut, rivers dry up or get polluted. Protect forests = Protect water.</p>
+
+                        <p>🛍️ <strong>Support forest communities.</strong> When you see bamboo crafts, honey from forests, or forest produce - buying them (if sustainable) helps communities earn while protecting forests.</p>
+
+                        <p>✊ <strong>Speak up!</strong> Like Suryamani. If you see trees being cut unnecessarily, or parks being destroyed for construction, ask questions. Talk to adults. Write letters. Young voices matter!</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>💎 The Big Lesson</h3>
+                    <div class="story-box" style="background: linear-gradient(135deg, #059669, #047857); color: white; padding: 25px;">
+                        <p style="font-size: 1.2em; margin: 0;"><strong>Forests don't belong to anyone. We all belong to forests.</strong></p>
+                        <p style="margin-top: 15px;">Every breath you take has oxygen from trees. Every drop of water you drink has been filtered by forest soil. Every cool breeze on a hot day comes from trees transpiring water.</p>
+                        <p style="margin-top: 15px;">Adivasi communities understand this. They don't ask "What can I take from the forest?" They ask "How can I live WITH the forest?"</p>
+                        <p style="margin-top: 15px; font-style: italic;">That's not primitive thinking. That's the wisdom we all need to survive on this planet.</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function initializeTutor() {
+            const script = document.createElement('script');
+            script.src = 'scripts/ai-tutor-forests.js';
+            script.onload = () => {
+                if (window.initializeForestsTutor) {
+                    window.initializeForestsTutor();
+                }
+            };
+            document.body.appendChild(script);
+        }
+
+        function initializeDemos() {
+            const container = document.getElementById('demos-content');
+            container.innerHTML = `
+                <h2>🎮 Interactive Demonstrations</h2>
+                <p>Explore forests and sustainable living through interactive experiences:</p>
+                <div class="demo-grid">
+                    ${whoseForestsContent.demos.map(demo => `
+                        <div class="demo-card" onclick="loadDemo('${demo.id}')">
+                            <div style="font-size: 3em;">🌳</div>
+                            <h3>${demo.title}</h3>
+                        </div>
+                    `).join('')}
+                </div>
+                <div id="demo-container"></div>
+            `;
+        }
+
+        window.loadDemo = function(demoId) {
+            const container = document.getElementById('demo-container');
+            container.innerHTML = '<p>Loading demo...</p>';
+
+            const script = document.createElement('script');
+            script.src = `scripts/${demoId}-demo.js`;
+            script.onload = () => {
+                const initFunction = window[`initialize${demoId.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('')}Demo`];
+                if (initFunction) {
+                    initFunction();
+                }
+            };
+            document.body.appendChild(script);
+        };
+
+        function initializeQuiz() {
+            const script = document.createElement('script');
+            script.src = 'scripts/quiz-forests.js';
+            script.onload = () => {
+                if (window.initializeForestsQuiz) {
+                    window.initializeForestsQuiz();
+                }
+            };
+            document.body.appendChild(script);
+        }
+
+        renderLearnContent();
+    </script>
+</body>
+</html>

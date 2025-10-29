@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kalike - Interactive Multi-Grade Educational Platform for K-12 students">
+    <meta name="keywords" content="education, interactive learning, K-12, science, mathematics, english">
+    <meta name="author" content="Kalike Education">
+    <title>ಕಲಿಕೆ - Interactive Learning Platform</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>📚</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>Loading ಕಲಿಕೆ...</p>
+    </div>
+
+    <!-- Main Application Container -->
+    <div id="app" class="app-container">
+        <!-- Header -->
+        <header id="main-header" class="main-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="platform-logo-text">📚</div>
+                    <h1 class="platform-title">ಕಲಿಕೆ</h1>
+                </div>
+                <nav class="header-nav">
+                    <button id="grade-selector-btn" class="nav-btn" type="button">Select Grade</button>
+                    <button id="progress-btn" class="nav-btn" type="button">My Progress</button>
+                    <button id="help-btn" class="nav-btn" type="button">Help</button>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="main-content">
+            <!-- Grade Selection Screen (Initial) -->
+            <section id="grade-selection" class="grade-selection">
+                <div class="selection-container">
+                    <h2>Select Your Grade Level</h2>
+                    <p>Choose your grade to start learning with interactive content designed just for you!</p>
+                    <div class="grade-grid">
+                        <div class="grade-card coming-soon" data-grade="k">
+                            <div class="grade-icon">🌱</div>
+                            <h3>Kindergarten</h3>
+                            <p>Foundation learning with colors, shapes, and basic concepts</p>
+                        </div>
+                        <div class="grade-card coming-soon" data-grade="1">
+                            <div class="grade-icon">🎨</div>
+                            <h3>1st Grade</h3>
+                            <p>Building blocks of reading, writing, and number sense</p>
+                        </div>
+                        <div class="grade-card coming-soon" data-grade="2">
+                            <div class="grade-icon">📚</div>
+                            <h3>2nd Grade</h3>
+                            <p>Expanding literacy and mathematical thinking</p>
+                        </div>
+                        <div class="grade-card coming-soon" data-grade="3">
+                            <div class="grade-icon">🔍</div>
+                            <h3>3rd Grade</h3>
+                            <p>Critical thinking and problem-solving skills</p>
+                        </div>
+                        <div class="grade-card coming-soon" data-grade="4">
+                            <div class="grade-icon">⚗️</div>
+                            <h3>4th Grade</h3>
+                            <p>Scientific inquiry and advanced mathematics</p>
+                        </div>
+                        <div class="grade-card active" data-grade="5">
+                            <div class="grade-icon">🧪</div>
+                            <h3>5th Grade</h3>
+                            <p>Complex systems and abstract thinking with interactive science</p>
+                            <div class="available-badge">Available Now!</div>
+                        </div>
+                        <div class="grade-card coming-soon" data-grade="6">
+                            <div class="grade-icon">🧬</div>
+                            <h3>6th Grade</h3>
+                            <p>Middle school concepts and deeper analysis</p>
+                        </div>
+                        <div class="grade-card coming-soon" data-grade="7">
+                            <div class="grade-icon">🌍</div>
+                            <h3>7th Grade</h3>
+                            <p>Global perspectives and advanced problem solving</p>
+                        </div>
+                        <div class="grade-card coming-soon" data-grade="8">
+                            <div class="grade-icon">🎯</div>
+                            <h3>8th Grade</h3>
+                            <p>Preparation for high school level thinking</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Subject Selection Screen -->
+            <section id="subject-selection" class="subject-selection hidden">
+                <div class="selection-container">
+                    <h2>Choose Your Subject</h2>
+                    <p>Ready to explore? Pick a subject and dive into interactive learning!</p>
+                    <div class="subject-grid">
+                        <div class="subject-card" data-subject="science">
+                            <div class="subject-icon">🔬</div>
+                            <h3>Science</h3>
+                            <p>22 Interactive chapters covering animal senses, ecosystems, weather, and more!</p>
+                            <div class="available-badge">22 Chapters</div>
+                        </div>
+                        <div class="subject-card coming-soon" data-subject="mathematics">
+                            <div class="subject-icon">📊</div>
+                            <h3>Mathematics</h3>
+                            <p>Numbers, fractions, geometry, and problem-solving adventures</p>
+                        </div>
+                        <div class="subject-card coming-soon" data-subject="english">
+                            <div class="subject-icon">📝</div>
+                            <h3>English Language Arts</h3>
+                            <p>Reading comprehension, creative writing, and language skills</p>
+                        </div>
+                        <div class="subject-card coming-soon" data-subject="social-studies">
+                            <div class="subject-icon">🏛️</div>
+                            <h3>Social Studies</h3>
+                            <p>History, geography, and understanding our world</p>
+                        </div>
+                    </div>
+                    
+                    <div class="back-button-container">
+                        <button class="back-btn" onclick="goBackToGrades()" type="button">← Back to Grades</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter List Screen -->
+            <section id="chapter-list" class="chapter-content hidden">
+                <div class="selection-container">
+                    <h2>🔬 Grade 5 Science Chapters</h2>
+                    <p>Explore the amazing world of science through interactive experiments and discoveries!</p>
+                    <div class="chapter-grid">
+                        <div class="chapter-card" data-chapter="animal-senses">
+                            <div class="chapter-number">1</div>
+                            <h3>Animal Senses</h3>
+                            <p>Discover how animals see, hear, smell, and experience the world around them</p>
+                            <div class="chapter-status">🎮 Interactive</div>
+                        </div>
+                        <div class="chapter-card" data-chapter="seeds-and-seeds">
+                            <div class="chapter-number">2</div>
+                            <h3>Seeds and Seeds</h3>
+                            <p>Discover how seeds sprout and transform into plants</p>
+                            <div class="chapter-status">🎮 Interactive</div>
+                        </div>
+                        <div class="chapter-card" data-chapter="every-drop-counts">
+                            <div class="chapter-number">3</div>
+                            <h3>Every Drop Counts</h3>
+                            <p>Learn about water conservation and India's ancient water wisdom</p>
+                            <div class="chapter-status">🎮 Interactive</div>
+                        </div>
+                        <div class="chapter-card" data-chapter="experiments-with-water">
+                            <div class="chapter-number">4</div>
+                            <h3>Experiments with Water</h3>
+                            <p>Discover what floats, what sinks, and amazing water properties</p>
+                            <div class="chapter-status">🎮 Interactive</div>
+                        </div>
+                        <div class="chapter-card" data-chapter="walls-tell-stories">
+                            <div class="chapter-number">5</div>
+                            <h3>Walls Tell Stories</h3>
+                            <p>Explore Golconda Fort's history, architecture, and ancient engineering</p>
+                            <div class="chapter-status">🎮 Interactive</div>
+                        </div>
+                        <div class="chapter-card" data-chapter="sunita-in-space">
+                            <div class="chapter-number">6</div>
+                            <h3>Sunita in Space</h3>
+                            <p>Explore space, gravity, Earth from above, and the wonders of the universe</p>
+                            <div class="chapter-status">🎮 Interactive</div>
+                        </div>
+                        <div class="chapter-card" data-chapter="what-if-it-finishes">
+                            <div class="chapter-number">7</div>
+                            <h3>What if it Finishes...?</h3>
+                            <p>Discover fuel conservation, petroleum resources, and sustainable energy</p>
+                            <div class="chapter-status">🎮 Interactive</div>
+                        </div>
+                        <div class="chapter-card" data-chapter="a-shelter-so-high">
+                            <div class="chapter-number">8</div>
+                            <h3>A Shelter so High!</h3>
+                            <p>Journey through Ladakh and Kashmir to explore houses adapted to different climates</p>
+                            <div class="chapter-status">🎮 Interactive</div>
+                        </div>
+                        <div class="chapter-card" data-chapter="when-the-earth-shook">
+                            <div class="chapter-number">9</div>
+                            <h3>When the Earth Shook!</h3>
+                            <p>Learn about earthquakes, disaster preparedness, and community resilience through Jasma's story</p>
+                            <div class="chapter-status">🎮 Interactive</div>
+                        </div>
+                        <div class="chapter-card" data-chapter="blow-hot-blow-cold">
+                            <div class="chapter-number">10</div>
+                            <h3>Blow Hot, Blow Cold</h3>
+                            <p>Learn about breathing, temperature, and the amazing science of hot and cold air!</p>
+                            <div class="chapter-status">🎮 Interactive</div>
+                        </div>
+                        <div class="chapter-card" data-chapter="whose-forests">
+                            <div class="chapter-number">11</div>
+                            <h3>Whose Forests?</h3>
+                            <p>Learn about forest rights, adivasi communities, and sustainable living with nature</p>
+                            <div class="chapter-status">🎮 Interactive</div>
+                        </div>
+                        <div class="chapter-card" data-chapter="seed-farmer-story">
+                            <div class="chapter-number">12</div>
+                            <h3>A Seed Tells a Farmer's Story</h3>
+                            <p>Discover changes in Indian farming through a bajra seed stored since 1940</p>
+                            <div class="chapter-status">🎮 Interactive</div>
+                        </div>
+                    </div>
+                    
+                    <div class="back-button-container">
+                        <button class="back-btn" onclick="goBackToSubjects()" type="button">← Back to Subjects</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Chapter Content Area (for future individual chapters) -->
+            <section id="chapter-content" class="chapter-content hidden">
+                <div id="chapter-content-body">
+                    <!-- Individual chapter content will load here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer id="main-footer" class="main-footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#about" onclick="showAbout()">About Kalike</a>
+                    <a href="#privacy" onclick="showPrivacy()">Privacy</a>
+                    <a href="#terms" onclick="showTerms()">Terms</a>
+                    <a href="#support" onclick="showSupport()">Support</a>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2024 Kalike - Making learning interactive and engaging for every student</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Achievement Notification -->
+    <div id="achievement-notification" class="achievement-notification">
+        <div class="achievement-content">
+            <div class="achievement-icon">🏆</div>
+            <div class="achievement-text">
+                <h4>Achievement Unlocked!</h4>
+                <p>Great job exploring Kalike!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Container for popups -->
+    <div id="modal-container" class="modal-container">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Title</h3>
+                <button class="modal-close" onclick="closeModal()" type="button">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                Content goes here
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/main.js"></script>
+</body>
+</html>

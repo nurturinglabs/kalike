@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Every Drop Counts - Kalike Interactive Science</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Theme Override - Teal Theme -->
+    <style>
+        :root {
+            --primary-color: #3b9b9b !important;
+            --secondary-color: #2c7a7a !important;
+            --accent-color: #4db8b8 !important;
+            --text-dark: #1a202c !important;
+            --text-gray: #4a5568 !important;
+            --light-bg: #f0f9ff !important;
+        }
+
+        body {
+            background: #f8f9fa !important;
+        }
+
+        .chapter-tabs {
+            display: flex;
+            background: white;
+            padding: 0;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: #4a5568;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+        }
+
+        .tab-button:hover {
+            background: #f7fafc;
+        }
+
+        .tab-button.active {
+            background: #3b9b9b;
+            color: white;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .content-section h3 {
+            color: #1a202c;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .story-box, .story-card {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .story-box h4, .story-card h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .info-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .warning-box h4 {
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+        }
+
+        .experiment-box, .activity-box, .think-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .experiment-box h4, .activity-box h4, .think-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .fact-grid, .tradition-grid, .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .fact-card, .tradition-card, .grid-item, .sense-card, .comparison-card, .scenario-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .fact-card:hover, .tradition-card:hover, .grid-item:hover, .sense-card:hover, .comparison-card:hover, .scenario-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .fact-card h4, .tradition-card h4, .grid-item h5, .sense-card h4, .comparison-card h4, .scenario-card h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .safety-rules {
+            background: #fef2f2;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .process-steps {
+            background: #f7fafc;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .process-step .number {
+            background: #3b9b9b;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .checklist li::before {
+            color: #3b9b9b;
+        }
+
+        .demo-container {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .demo-placeholder {
+            background: #f7fafc;
+            border: 2px dashed #3b9b9b;
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .use-case, .historical-quote, .quote-box {
+            background: white;
+            border-left: 4px solid #3b9b9b;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .use-case-situation {
+            color: #3b9b9b;
+        }
+
+        /* My Notes Tab - Clean Formatting */
+        #notes-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        #notes-content .content-section {
+            margin-bottom: 2rem;
+        }
+
+        #notes-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a202c !important;
+            margin: 0 0 0.75rem 0;
+            line-height: 1.3;
+        }
+
+        #notes-content h3 {
+            font-size: 1.375rem;
+            font-weight: 600;
+            color: #1a202c !important;
+            margin: 1.5rem 0 0.75rem 0;
+            line-height: 1.4;
+        }
+
+        #notes-content .story-box,
+        #notes-content .info-box,
+        #notes-content .think-box,
+        #notes-content .activity-box {
+            padding: 1.25rem;
+            margin: 1rem 0;
+            background: #f7fafc !important;
+            border-radius: 8px;
+            border-left: 4px solid #3b9b9b !important;
+        }
+
+        #notes-content p[style*="background"] {
+            background: #f0f9ff !important;
+            padding: 1rem !important;
+            border-radius: 6px !important;
+            margin: 0.75rem 0 !important;
+            border-left: 3px solid #3b9b9b !important;
+        }
+
+        .process-list, .action-list, .challenge-grid, .tips-grid, .success-story, .tip-card, .tip-number, .demo-grid, .demo-card, .start-demo-btn, .back-link,
+        .challenge-card, .challenge-icon {
+            /* Inherit from base styles above */
+        }
+
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="platform-logo-text">🎓</div>
+                    <h1 class="platform-title">Kalike</h1>
+                </div>
+                <nav class="header-nav">
+                    <a href="index.html" class="nav-btn">Home</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="chapter-hero" style="background: white; color: #1a202c; padding: 2rem 2rem; text-align: center; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 5px solid #3b9b9b;">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">💧 Every Drop Counts</h1>
+                <p style="font-size: 1rem; opacity: 0.95;">Journey through India's ancient water wisdom and modern conservation</p>
+            </div>
+
+            <div class="chapter-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+                <!-- Tab Navigation -->
+                <div class="chapter-tabs">
+                    <button class="tab-button active" data-tab="learn">📚 Learn</button>
+                    <button class="tab-button" data-tab="notes">✍️ My Notes</button>
+                    <button class="tab-button" data-tab="tutor">🤖 AI Tutor</button>
+                    <button class="tab-button" data-tab="practice">🎮 Practice</button>
+                    <button class="tab-button" data-tab="test">✅ Test</button>
+                </div>
+
+                <!-- Learn Tab -->
+                <div id="learn-tab" class="tab-content active">
+                    <section class="content-section">
+                        <h2>The Story of Ghadsisar</h2>
+                        <p>Imagine a lake that has provided water to an entire city for over 650 years! In the golden desert city of Jaisalmer, Rajasthan, stands the magnificent Ghadsisar lake, built way back in 1367 CE.</p>
+                        <p>But Ghadsisar is not alone. It's part of an amazing network of nine interconnected lakes, each feeding into the next. This incredible system shows how our ancestors understood the precious value of every single drop of water.</p>
+                        <div class="info-box">
+                            <h4>💧 Did You Know?</h4>
+                            <p>Rajasthan receives very little rainfall, yet ancient communities created elaborate systems to capture and store every drop!</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h2>Al-Biruni's Observations</h2>
+                        <p>Nearly a thousand years ago, a scholar named Al-Biruni traveled to India and was amazed by what he saw. He wrote about the incredible water management systems:</p>
+                        <blockquote class="historical-quote">
+                            "They have wells from which water is poured from one into another... The wells are so deep that the water is reached only by many hundreds of steps."
+                        </blockquote>
+                        <p>He was describing the magnificent <strong>bavdis</strong> or stepwells - architectural marvels that went deep into the earth to reach groundwater.</p>
+                        <div class="tradition-grid">
+                            <div class="tradition-card">
+                                <h4>🏛️ Bavdis (Stepwells)</h4>
+                                <p>Deep wells with hundreds of steps to reach water</p>
+                            </div>
+                            <div class="tradition-card">
+                                <h4>💧 Johads</h4>
+                                <p>Earth dams to capture rainwater</p>
+                            </div>
+                            <div class="tradition-card">
+                                <h4>🏞️ Lakes & Ponds</h4>
+                                <p>Community water storage systems</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h2>Harvesting Rain in Every Home</h2>
+                        <p>In traditional Indian homes, especially in water-scarce regions, every roof became a water collector! The system was beautifully simple yet effective:</p>
+                        <ol class="process-list">
+                            <li><strong>Rain falls on the roof</strong> - The sloping roof becomes a giant collector</li>
+                            <li><strong>Water flows through channels</strong> - Gutters guide the water carefully</li>
+                            <li><strong>Collected in underground tanks</strong> - Large storage areas called <em>tankas</em></li>
+                            <li><strong>Used throughout the year</strong> - Clean water available even in dry months</li>
+                        </ol>
+                        <div class="info-box success">
+                            <h4>🌟 Smart Design!</h4>
+                            <p>These systems filtered water naturally and kept it cool underground. Some tankas could store enough water for an entire year!</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h2>Water Crisis Today</h2>
+                        <p>Today, many of these traditional systems have fallen into disrepair. The result? A water crisis:</p>
+                        <div class="challenge-grid">
+                            <div class="challenge-card">
+                                <span class="challenge-icon">🏜️</span>
+                                <h4>Dried Wells</h4>
+                                <p>Many wells that provided water for centuries have run dry</p>
+                            </div>
+                            <div class="challenge-card">
+                                <span class="challenge-icon">🚛</span>
+                                <h4>Water Tankers</h4>
+                                <p>Cities now depend on trucks bringing water from far away</p>
+                            </div>
+                            <div class="challenge-card">
+                                <span class="challenge-icon">⚖️</span>
+                                <h4>Unequal Access</h4>
+                                <p>Not everyone gets the water they need</p>
+                            </div>
+                        </div>
+                        <p>But there's hope! Communities are coming together to rebuild and restore these traditional systems.</p>
+                    </section>
+
+                    <section class="content-section">
+                        <h2>Bringing Water Back</h2>
+                        <p>In villages across Rajasthan, inspiring work is happening. Organizations like <strong>Tarun Bharat Sangh</strong> are working with communities to:</p>
+                        <ul class="action-list">
+                            <li>Rebuild old johads and check dams</li>
+                            <li>Restore traditional stepwells</li>
+                            <li>Teach rainwater harvesting techniques</li>
+                            <li>Create community-managed water systems</li>
+                        </ul>
+                        <div class="success-story">
+                            <h4>🎉 Success Story</h4>
+                            <p>In one village, after rebuilding just a few johads, dried-up rivers started flowing again! Wells that had been dry for 20 years filled with water. This shows that when we work with nature, miracles can happen.</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h2>What Can You Do?</h2>
+                        <p>Every drop counts, and YOU can make a difference! Here are actions you can take:</p>
+                        <div class="tips-grid">
+                            <div class="tip-card">
+                                <span class="tip-number">1</span>
+                                <h4>Fix Leaks</h4>
+                                <p>A dripping tap wastes 15 liters per day!</p>
+                            </div>
+                            <div class="tip-card">
+                                <span class="tip-number">2</span>
+                                <h4>Shorter Showers</h4>
+                                <p>Reduce shower time by 2 minutes, save 20 liters</p>
+                            </div>
+                            <div class="tip-card">
+                                <span class="tip-number">3</span>
+                                <h4>Reuse Water</h4>
+                                <p>Use leftover water for plants</p>
+                            </div>
+                            <div class="tip-card">
+                                <span class="tip-number">4</span>
+                                <h4>Turn Off Taps</h4>
+                                <p>Don't let water run while brushing teeth</p>
+                            </div>
+                            <div class="tip-card">
+                                <span class="tip-number">5</span>
+                                <h4>Collect Rainwater</h4>
+                                <p>Even a small container helps!</p>
+                            </div>
+                            <div class="tip-card">
+                                <span class="tip-number">6</span>
+                                <h4>Spread Awareness</h4>
+                                <p>Tell others about water conservation</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- My Notes Tab -->
+                <div id="notes-tab" class="tab-content">
+                    <section class="content-section">
+                        <h2>✍️ My Thoughts on Water - The Most Precious Resource!</h2>
+                        <p style="font-style: italic; color: #0088cc; font-size: 1.1em;">
+                            Learning about ancient water systems made me realize how smart our ancestors were! Let me share what amazed me...
+                        </p>
+                    </section>
+
+                    <section class="content-section">
+                        <h3>🏛️ Ghadsisar - A 650-Year-Old Marvel!</h3>
+                        <div class="info-box">
+                            <p>Imagine building something that works perfectly for 650+ YEARS! That's Ghadsisar lake in Jaisalmer!</p>
+
+                            <p style="background: #e0f7fa; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                                <strong>🔬 The Genius Engineering:</strong><br><br>
+                                <strong>9 Connected Lakes:</strong> Like a chain! Water overflows from one lake into the next! No pump needed - gravity does the work!<br><br>
+                                <strong>Desert Location:</strong> Jaisalmer gets very little rain, yet this system stores enough water for the whole city!<br><br>
+                                <strong>Still Working:</strong> After 650+ years, it STILL provides water! Modern systems often break in 20-30 years!
+                            </p>
+
+                            <p><strong>🤔 Think About This:</strong> We build fancy dams with concrete and steel that need constant maintenance. They built with stone and earth, and it lasts centuries! Who's smarter? 🏗️</p>
+
+                            <p><strong>The Interconnected System:</strong></p>
+                            <ul style="font-size: 1.05em; line-height: 1.8;">
+                                <li>💧 Lake 1 fills during rain → Overflows into Lake 2 → Lake 2 overflows into Lake 3... and so on!</li>
+                                <li>🎯 Smart distribution! Each neighborhood gets water from different lakes!</li>
+                                <li>🛡️ If one lake dries up or gets polluted, others still work! Backup system!</li>
+                                <li>🌊 Natural filtration! As water flows through, soil and rocks clean it!</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h3>🏛️ Stepwells (Bavdis) - Underground Palaces!</h3>
+                        <div class="story-box">
+                            <p>Al-Biruni described wells with "many hundreds of steps"! These aren't just wells - they're ARCHITECTURAL MASTERPIECES!</p>
+
+                            <p><strong>🎨 What Makes Stepwells Amazing:</strong></p>
+                            <ol style="font-size: 1.05em; line-height: 1.8;">
+                                <li><strong>Go DEEP:</strong> Some go 10-15 stories underground! Deeper than most buildings are tall!</li>
+                                <li><strong>Beautiful Design:</strong> Carved pillars, sculptures, cool geometric patterns! They're like underground temples!</li>
+                                <li><strong>Always Cool:</strong> Even in 45°C desert heat, it's cool inside! Natural air conditioning!</li>
+                                <li><strong>Community Centers:</strong> Not just for water - people met here, rested, socialized!</li>
+                                <li><strong>Women's Spaces:</strong> Important social spaces where women could gather safely!</li>
+                            </ol>
+
+                            <p style="background: #fff3cd; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                                <strong>🏛️ Famous Stepwells to Know:</strong><br><br>
+                                <strong>• Chand Baori (Rajasthan):</strong> 3,500 steps! 13 stories deep! Looks like an Escher painting!<br>
+                                <strong>• Rani ki Vav (Gujarat):</strong> UNESCO World Heritage Site! So beautiful it's on our₹100 note!<br>
+                                <strong>• Agrasen ki Baoli (Delhi):</strong> 108 steps! In the middle of the city - still standing after centuries!
+                            </p>
+
+                            <p><strong>Why Steps Instead of Just a Bucket?</strong></p>
+                            <ul>
+                                <li>💧 Groundwater level changes with seasons - steps let you reach water no matter what level it is!</li>
+                                <li>🌡️ Deeper you go, cooler it gets - escape from desert heat!</li>
+                                <li>👥 Wide steps = many people can collect water at once!</li>
+                                <li>💪 Easier to carry heavy water pots up steps than pull buckets up deep wells!</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h3>💧 Johads - Simple Yet Brilliant!</h3>
+                        <div class="info-box">
+                            <p>A johad is basically an earthen dam. Simple! But the science behind it is GENIUS!</p>
+
+                            <p><strong>🌍 How Johads Work:</strong></p>
+                            <ul style="font-size: 1.05em; line-height: 1.8;">
+                                <li>🏗️ Build a small dam across a seasonal stream</li>
+                                <li>🌧️ When it rains, water collects behind the dam</li>
+                                <li>⏰ Water sits there for months</li>
+                                <li>⬇️ Slowly seeps into the ground, recharging groundwater!</li>
+                                <li>💧 Wells nearby fill up! Water available all year!</li>
+                            </ul>
+
+                            <p style="background: #d4edda; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                                <strong>🌟 Rajendra Singh - The Water Man of India:</strong><br><br>
+                                In Rajasthan's Alwar district, villages were dying - no water, people migrating.<br><br>
+                                Rajendra Singh helped villagers build TRADITIONAL johads!<br><br>
+                                <strong>Result?</strong> 5 rivers that had been DEAD for decades started flowing again! 🌊<br><br>
+                                Villages came back to life! He proved old technology works BETTER than modern for many situations!<br><br>
+                                <em>He won the Stockholm Water Prize (like Nobel Prize for water conservation!)!</em> 🏆
+                            </p>
+
+                            <p><strong>Johads vs Modern Dams:</strong></p>
+                            <ul>
+                                <li>✅ <strong>Johads:</strong> Cheap, villagers can build and maintain, recharges groundwater, no displacement</li>
+                                <li>❌ <strong>Big Dams:</strong> Expensive, need engineers, thousands displaced, silt buildup problems</li>
+                            </ul>
+
+                            <p>🤔 <strong>Question:</strong> Why did we forget these simple solutions and build only expensive dams? Sometimes "progress" means going backward to move forward! 🔄</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h3>🌧️ Rainwater Harvesting - Every House a Water Tank!</h3>
+                        <div class="story-box">
+                            <p>Imagine if every house could be self-sufficient for water! That's what rainwater harvesting does!</p>
+
+                            <p><strong>💡 The Simple Idea:</strong></p>
+                            <p>Rain falls on your roof → Flows through pipes → Gets filtered → Stored in tank → You have your own water supply! FREE water from the sky! ☁️💧</p>
+
+                            <p style="background: #cfe2ff; padding: 15px; border-radius: 10px;">
+                                <strong>🏠 How Much Water Can You Collect?</strong><br><br>
+                                <strong>Formula:</strong> Roof Area (m²) × Rainfall (mm) = Liters of Water!<br><br>
+                                <strong>Example:</strong> <br>
+                                • Roof size: 100 m² (medium house)<br>
+                                • Annual rainfall: 1,000 mm<br>
+                                • Water collected: 100,000 liters!<br><br>
+                                <em>That's enough for a family for the whole year! 🤯</em>
+                            </p>
+
+                            <p><strong>Why It's SUPER Important:</strong></p>
+                            <ul style="font-size: 1.05em; line-height: 1.8;">
+                                <li>🏙️ <strong>Chennai:</strong> In 2019, severe water crisis! Groundwater dried up! Rainwater harvesting could have prevented it!</li>
+                                <li>💧 <strong>Reduces Flooding:</strong> Water goes into tanks instead of flooding streets!</li>
+                                <li>⬇️ <strong>Recharges Groundwater:</strong> Excess water seeps down, refilling aquifers!</li>
+                                <li>💰 <strong>Saves Money:</strong> Less dependence on expensive piped water!</li>
+                                <li>🌍 <strong>Pure Water:</strong> Rainwater is naturally distilled - cleaner than groundwater!</li>
+                            </ul>
+
+                            <p><strong>🎮 DIY Rainwater Harvesting (Simple Version):</strong></p>
+                            <ol>
+                                <li>Put a bucket under a roof drainage pipe</li>
+                                <li>Let it rain!</li>
+                                <li>Use that water for plants, cleaning, etc.</li>
+                                <li>Congratulations! You're a water harvester! 💧</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h3>⚠️ The Water Crisis - Why We Must Act NOW!</h3>
+                        <div class="think-box">
+                            <p><strong>Scary Facts:</strong></p>
+                            <ul style="font-size: 1.05em; line-height: 1.8;">
+                                <li>🌍 Only 2.5% of Earth's water is fresh water</li>
+                                <li>❄️ Of that, 70% is frozen in glaciers</li>
+                                <li>💧 So only 0.75% of Earth's water is actually usable!</li>
+                                <li>👥 But 8 billion people need it!</li>
+                                <li>⬇️ Groundwater levels dropping by meters every year in many Indian cities!</li>
+                            </ul>
+
+                            <p style="background: #f8d7da; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                                <strong>🚨 Real Examples:</strong><br><br>
+                                <strong>• Bengaluru:</strong> Once called "City of Thousand Lakes" - now many lakes are empty or polluted!<br>
+                                <strong>• Delhi:</strong> Groundwater depleting so fast, water has to be brought from far away!<br>
+                                <strong>• Latur (Maharashtra):</strong> 2016 - Water brought by train! People got 35 liters per person per week!<br>
+                                <strong>• Cape Town (South Africa):</strong> Almost ran out of water completely - "Day Zero" emergency!
+                            </p>
+
+                            <p><strong>Why Are We Running Out?</strong></p>
+                            <ul>
+                                <li>🏢 <strong>Population Boom:</strong> More people = More water needed</li>
+                                <li>🌾 <strong>Agriculture:</strong> Uses 70% of all freshwater!</li>
+                                <li>🏭 <strong>Industry:</strong> Factories use and pollute massive amounts</li>
+                                <li>💧 <strong>Waste:</strong> Leaking pipes, people wasting water</li>
+                                <li>🌡️ <strong>Climate Change:</strong> Unpredictable rainfall patterns</li>
+                                <li>❌ <strong>Pollution:</strong> Making existing water unusable!</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h3>💧 Water Footprint - Hidden Water You Never See!</h3>
+                        <div class="info-box">
+                            <p>You know how much water you drink or use for bathing. But do you know how much water goes into making your stuff?</p>
+
+                            <p style="background: #e7f3ff; padding: 15px; border-radius: 10px;">
+                                <strong>🤯 Mind-Blowing Water Costs:</strong><br><br>
+                                • 🍎 <strong>One Apple:</strong> 70 liters (to grow the tree, water the fruit)<br>
+                                • 🍔 <strong>One Burger:</strong> 2,400 liters! (Mostly for growing cattle feed)<br>
+                                • 👕 <strong>One T-Shirt:</strong> 2,700 liters (growing cotton!)<br>
+                                • 👖 <strong>One Pair of Jeans:</strong> 8,000 liters!<br>
+                                • ☕ <strong>One Cup of Coffee:</strong> 140 liters!<br>
+                                • 📱 <strong>One Smartphone:</strong> 13,000 liters (mining, manufacturing)!
+                            </p>
+
+                            <p><strong>This is called VIRTUAL WATER or WATER FOOTPRINT!</strong></p>
+
+                            <p>🌍 Average person's water footprint: ~3,800 liters per DAY (including virtual water)!</p>
+
+                            <p><strong>How to Reduce Your Water Footprint:</strong></p>
+                            <ul>
+                                <li>🥬 Eat more plants, less meat (meat needs way more water!)</li>
+                                <li>👕 Wear clothes longer, buy less fast fashion</li>
+                                <li>🍔 Reduce food waste (wasted food = wasted water!)</li>
+                                <li>♻️ Recycle and reuse products</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h3>🎯 What I Can DO to Save Water!</h3>
+                        <div class="activity-box">
+                            <p><strong>💧 At Home - Easy Wins:</strong></p>
+                            <ul style="font-size: 1.05em;">
+                                <li>🚿 <strong>Shorter Showers:</strong> 5 minutes instead of 10 saves 50 liters!</li>
+                                <li>🦷 <strong>Turn Off Tap While Brushing:</strong> Saves 12 liters per brush!</li>
+                                <li>🚰 <strong>Fix Leaks:</strong> One dripping tap wastes 15 liters per day!</li>
+                                <li>🧼 <strong>Full Load Only:</strong> Run washing machine/dishwasher only when full!</li>
+                                <li>🪴 <strong>Reuse Water:</strong> RO waste water, vegetable wash water → Use for plants!</li>
+                                <li>🚗 <strong>Bucket Not Hose:</strong> For washing car/bike - saves 200+ liters!</li>
+                            </ul>
+
+                            <p><strong>🏠 Smart Systems:</strong></p>
+                            <ul>
+                                <li>🌧️ <strong>Rainwater Harvesting:</strong> Collect roof runoff in tanks!</li>
+                                <li>♻️ <strong>Greywater Recycling:</strong> Reuse shower/sink water for toilets/garden!</li>
+                                <li>🚽 <strong>Dual Flush Toilets:</strong> Use less water for liquid waste!</li>
+                                <li>🌱 <strong>Drip Irrigation:</strong> For gardens - water goes straight to roots, no waste!</li>
+                            </ul>
+
+                            <p><strong>🎓 At School:</strong></p>
+                            <ul>
+                                <li>🚰 Report leaking taps to teachers/admin</li>
+                                <li>👥 Start a Water Conservation Club</li>
+                                <li>📊 Measure school's water use - create awareness!</li>
+                                <li>🎨 Make posters reminding everyone to save water!</li>
+                            </ul>
+
+                            <p style="background: #d1f2eb; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                                <strong>🎮 The 30-Day Water Challenge:</strong><br><br>
+                                Track your daily water use for a month!<br>
+                                Try to reduce by 20%!<br>
+                                Calculate how much you saved!<br>
+                                <em>If 1 million kids save 20%, that's HUGE impact! 💧🌍</em>
+                            </p>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h3>🤔 Questions That Make Me Think...</h3>
+                        <div class="think-box">
+                            <p><strong>1.</strong> If our ancestors could manage water in deserts without modern technology, why can't we manage it WITH all our technology? Did we get too dependent on convenience? 🤔</p>
+
+                            <p><strong>2.</strong> Why do we let clean drinking water flow down the toilet? In many countries, different quality water is used for different purposes. Should we do that too? 🚽💧</p>
+
+                            <p><strong>3.</strong> If water is so precious, why is it often cheaper than bottled soda? What does that say about what we value? 💰</p>
+
+                            <p><strong>4.</strong> Johads worked for centuries. Then we forgot them. Now we're rebuilding them. Could there be other "old" solutions we should bring back? 🏛️</p>
+
+                            <p><strong>5.</strong> Would people waste less water if they had to walk 2 km to fetch it (like people in some villages do)? Does ease lead to waste? 🚶‍♀️</p>
+
+                            <p><strong>6.</strong> We say "Save water for future generations." But what if the crisis comes in OUR lifetime (it already is in some cities!)? Is it already too late? 🌍</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h3>💎 What This Chapter Taught Me</h3>
+                        <div class="info-box success">
+                            <div style="background: linear-gradient(135deg, #00acc1, #0097a7); color: white; padding: 25px; border-radius: 10px;">
+                                <p style="font-size: 1.2em; margin: 0;"><strong>Every drop truly DOES count! 💧</strong></p>
+
+                                <p style="margin-top: 15px;">What I learned:</p>
+                                <ul style="margin-top: 15px; line-height: 1.8;">
+                                    <li>🏛️ Ancient people were BRILLIANT engineers - their solutions lasted centuries!</li>
+                                    <li>🌍 We're running out of usable water faster than most people realize!</li>
+                                    <li>💧 Most water we use is "hidden" in the products we buy!</li>
+                                    <li>🎯 Small actions (shorter shower, fixing leaks) add up to BIG impact!</li>
+                                    <li>🌧️ Free water falls from the sky - we just need to catch it!</li>
+                                    <li>👥 Community solutions (like johads) work better than individual ones!</li>
+                                </ul>
+
+                                <p style="margin-top: 15px; font-size: 1.1em;">Next time I turn on a tap, I'll remember:</p>
+
+                                <p style="margin-top: 15px; font-style: italic; font-size: 1.15em;"><strong>This water traveled from clouds → through treatment → through kilometers of pipes → to my tap. It's not magic. It's precious. Use it wisely!</strong></p>
+
+                                <p style="margin-top: 15px;">And I'll remember Ghadsisar - 650 years of serving people. Can my actions today help create systems that last 650 years? 🌟</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- AI Tutor Tab -->
+                <div id="tutor-tab" class="tab-content">
+                    <div id="ai-tutor-container"></div>
+                </div>
+
+                <!-- Practice Tab -->
+                <div id="practice-tab" class="tab-content">
+                    <h2>Interactive Water Conservation Demos</h2>
+                    <p>Experience water management and conservation through these interactive activities!</p>
+
+                    <div class="demo-grid">
+                        <div class="demo-card">
+                            <h3>🏛️ Stepwell Explorer</h3>
+                            <p>See how traditional stepwells collect and store groundwater</p>
+                            <button class="start-demo-btn" onclick="initStepwellDemo()">Explore Stepwell</button>
+                        </div>
+
+                        <div class="demo-card">
+                            <h3>💧 Rainwater Harvesting</h3>
+                            <p>Build your own rainwater collection system and see how much water you can save</p>
+                            <button class="start-demo-btn" onclick="initRainwaterDemo()">Start Harvesting</button>
+                        </div>
+
+                        <div class="demo-card">
+                            <h3>🌊 Water Distribution Challenge</h3>
+                            <p>Manage water resources fairly across different communities</p>
+                            <button class="start-demo-btn" onclick="initWaterDistributionGame()">Play Game</button>
+                        </div>
+
+                        <div class="demo-card">
+                            <h3>🚰 Conservation Calculator</h3>
+                            <p>Calculate how much water you can save with simple actions</p>
+                            <button class="start-demo-btn" onclick="initConservationCalculator()">Calculate Savings</button>
+                        </div>
+                    </div>
+
+                    <!-- Demo containers will be added here dynamically -->
+                    <div id="stepwell-demo-container"></div>
+                    <div id="rainwater-demo-container"></div>
+                    <div id="distribution-game-container"></div>
+                    <div id="calculator-container"></div>
+                </div>
+
+                <!-- Test Tab -->
+                <div id="test-tab" class="tab-content">
+                    <div id="quiz-container"></div>
+                </div>
+
+                <a href="index.html" class="back-link">← Back to Chapters</a>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Kalike - Every Drop Counts for Our Future</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/ai-tutor-water.js"></script>
+    <script src="scripts/stepwell-demo.js"></script>
+    <script src="scripts/rainwater-harvesting-demo.js"></script>
+    <script src="scripts/water-distribution-game.js"></script>
+    <script src="scripts/conservation-calculator.js"></script>
+    <script src="scripts/quiz-water.js"></script>
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+
+                // Remove active class from all buttons and tabs
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                // Add active class to clicked button and corresponding tab
+                this.classList.add('active');
+                document.getElementById(targetTab + '-tab').classList.add('active');
+
+                // Initialize content based on tab
+                if (targetTab === 'tutor' && !window.aiTutorInitialized) {
+                    initAITutor();
+                    window.aiTutorInitialized = true;
+                } else if (targetTab === 'test' && !window.quizInitialized) {
+                    initWaterQuiz();
+                    window.quizInitialized = true;
+                }
+            });
+        });
+
+        console.log('💧 Every Drop Counts chapter loaded successfully!');
+    </script>
+</body>
+</html>

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Shelter so High! - Grade 5 Science | Kalike</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <!-- Custom Theme Override - Teal Theme -->
+    <style>
+        :root {
+            --primary-color: #3b9b9b !important;
+            --secondary-color: #2c7a7a !important;
+            --accent-color: #4db8b8 !important;
+            --text-dark: #1a202c !important;
+            --text-gray: #4a5568 !important;
+            --light-bg: #f0f9ff !important;
+        }
+
+        body {
+            background: #f8f9fa !important;
+        }
+
+        .chapter-tabs {
+            display: flex;
+            background: white;
+            padding: 0;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: #4a5568;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+        }
+
+        .tab-button:hover {
+            background: #f7fafc;
+        }
+
+        .tab-button.active {
+            background: #3b9b9b;
+            color: white;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .content-section h3 {
+            color: #1a202c;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .story-box, .story-card {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .story-box h4, .story-card h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .info-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .warning-box h4 {
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+        }
+
+        .experiment-box, .activity-box, .think-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .experiment-box h4, .activity-box h4, .think-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .fact-grid, .tradition-grid, .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .fact-card, .tradition-card, .grid-item, .sense-card, .comparison-card, .scenario-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .fact-card:hover, .tradition-card:hover, .grid-item:hover, .sense-card:hover, .comparison-card:hover, .scenario-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .fact-card h4, .tradition-card h4, .grid-item h5, .sense-card h4, .comparison-card h4, .scenario-card h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .safety-rules {
+            background: #fef2f2;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .process-steps {
+            background: #f7fafc;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .process-step .number {
+            background: #3b9b9b;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .checklist li::before {
+            color: #3b9b9b;
+        }
+
+        .demo-container {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .demo-placeholder {
+            background: #f7fafc;
+            border: 2px dashed #3b9b9b;
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .use-case, .historical-quote, .quote-box {
+            background: white;
+            border-left: 4px solid #3b9b9b;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .use-case-situation {
+            color: #3b9b9b;
+        }
+
+        /* My Notes Tab - Clean Formatting */
+        #notes-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        #notes-content .content-section {
+            margin-bottom: 2rem;
+        }
+
+        #notes-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a202c !important;
+            margin: 0 0 0.75rem 0;
+            line-height: 1.3;
+        }
+
+        #notes-content h3 {
+            font-size: 1.375rem;
+            font-weight: 600;
+            color: #1a202c !important;
+            margin: 1.5rem 0 0.75rem 0;
+            line-height: 1.4;
+        }
+
+        #notes-content .story-box,
+        #notes-content .info-box,
+        #notes-content .think-box,
+        #notes-content .activity-box {
+            padding: 1.25rem;
+            margin: 1rem 0;
+            background: #f7fafc !important;
+            border-radius: 8px;
+            border-left: 4px solid #3b9b9b !important;
+        }
+
+        #notes-content p[style*="background"] {
+            background: #f0f9ff !important;
+            padding: 1rem !important;
+            border-radius: 6px !important;
+            margin: 0.75rem 0 !important;
+            border-left: 3px solid #3b9b9b !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="platform-logo-text">🎓</div>
+                    <h1 class="platform-title">Kalike</h1>
+                </div>
+                <nav class="header-nav">
+                    <a href="index.html" class="nav-btn">Home</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chapter Hero -->
+            <div class="chapter-hero" style="background: white; color: #1a202c; padding: 2rem 2rem; text-align: center; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 5px solid #3b9b9b;">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">🏔️ A Shelter so High!</h1>
+                <p style="font-size: 1rem; opacity: 0.95;">Journey through Ladakh and Kashmir to explore houses adapted to different climates</p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="chapter-tabs">
+                <button class="tab-button active" onclick="switchTab('learn')">📖 Learn</button>
+                <button class="tab-button" onclick="switchTab('tutor')">🤖 AI Tutor</button>
+                <button class="tab-button" onclick="switchTab('practice')">🎮 Practice</button>
+                <button class="tab-button" onclick="switchTab('test')">📝 Test</button>
+                <button class="tab-button" onclick="switchTab('notes')">✍️ My Notes</button>
+            </div>
+
+            <!-- Learn Tab -->
+            <div id="learn-tab" class="tab-content active">
+                <div id="content-container"></div>
+            </div>
+
+            <!-- AI Tutor Tab -->
+            <div id="tutor-tab" class="tab-content">
+                <div class="content-section">
+                    <h3>🤖 AI Tutor - Shelter and Climate Guide</h3>
+                    <p>Your personal guide to understanding houses, climate adaptation, and Ladakh!</p>
+                    <div id="tutor-container"></div>
+                </div>
+            </div>
+
+            <!-- Practice Tab -->
+            <div id="practice-tab" class="tab-content">
+                <div class="content-section">
+                    <h3>🎮 Interactive Demos</h3>
+                    <p>Explore houses, climate, and high altitude living through interactive simulations!</p>
+                    <div id="demos-container"></div>
+                </div>
+            </div>
+
+            <!-- Test Tab -->
+            <div id="test-tab" class="tab-content">
+                <div class="content-section">
+                    <h3>📝 Chapter Quiz</h3>
+                    <p>Test your knowledge about shelters, climate adaptation, and Ladakh!</p>
+                    <div id="quiz-container"></div>
+                </div>
+            </div>
+
+            <!-- My Notes Tab -->
+            <div id="notes-tab" class="tab-content">
+                <h2>✍️ My Notes - A Shelter So High!</h2>
+                <p>Explore how people adapt their homes to extreme climates in Ladakh and Kashmir!</p>
+
+                <div style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #3b82f6; margin: 1.5rem 0;">
+                    <h4 style="color: #1e40af; margin-top: 0;">🏔️ Ladakh - The Cold Desert Marvel!</h4>
+                    <p><strong>What makes Ladakh special:</strong></p>
+                    <ul>
+                        <li><strong>Altitude:</strong> 3000-5000 meters above sea level - higher than most mountains!</li>
+                        <li><strong>Cold desert:</strong> Gets almost NO rain (like hot deserts), but freezing cold instead</li>
+                        <li><strong>Extreme temperatures:</strong> Can drop to -40°C in winter!</li>
+                        <li><strong>Strong winds:</strong> Up to 70 km/hr - imagine constant storm-force winds</li>
+                        <li><strong>Thin air:</strong> Less oxygen - hard to breathe for visitors</li>
+                        <li><strong>Snow-capped mountains:</strong> Surrounded by Himalayas and Karakoram ranges</li>
+                    </ul>
+                    <p><strong>Challenge:</strong> How do you build a house that keeps you warm when it's -40°C outside with howling winds?</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #d97706; margin: 1.5rem 0;">
+                    <h4 style="color: #92400e; margin-top: 0;">🏠 Tashi's House - Engineered for Extreme Cold!</h4>
+                    <p><strong>Smart design features:</strong></p>
+                    <p><strong>Walls:</strong></p>
+                    <ul>
+                        <li>Made of stones stacked together (strong, stable)</li>
+                        <li>Coated with thick mud and lime (insulation - traps heat inside)</li>
+                        <li>Very thick walls act like a blanket around the house</li>
+                    </ul>
+                    <p><strong>Ground Floor:</strong></p>
+                    <ul>
+                        <li>Used for storing animals (goats, yaks, sheep)</li>
+                        <li><strong>Why?</strong> Animal body heat rises up, warming the floor above!</li>
+                        <li>Also stores fodder (animal food) and fuel</li>
+                    </ul>
+                    <p><strong>First Floor (Living area):</strong></p>
+                    <ul>
+                        <li>Kitchen, bedrooms, prayer room</li>
+                        <li>Small windows (less heat escapes!)</li>
+                        <li>Flat roof for drying vegetables in summer</li>
+                    </ul>
+                    <p><strong>Heating:</strong></p>
+                    <ul>
+                        <li>Bukhari (traditional stove) burns wood/dung cakes</li>
+                        <li>One bukhari can warm entire house if well-insulated</li>
+                        <li>Family gathers around it in winter</li>
+                    </ul>
+                    <p><strong>Why this works:</strong> Thick walls + small windows + animal heat below + bukhari = cozy warm house even when it's freezing outside!</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #6366f1; margin: 1.5rem 0;">
+                    <h4 style="color: #3730a3; margin-top: 0;">⛺ Changpa Tribe - Nomadic Life at 5000 Meters!</h4>
+                    <p>The Changpa people live even HIGHER - at 5000m (that's higher than most airplane cruising altitudes!)</p>
+                    <p><strong>Why are they nomadic?</strong></p>
+                    <ul>
+                        <li>They herd pashmina goats and sheep</li>
+                        <li>Must move to find fresh grass for animals to eat</li>
+                        <li>Winter: Lower areas (still 3000-4000m!)</li>
+                        <li>Summer: Higher pastures with new grass</li>
+                    </ul>
+                    <p><strong>Rebo - The Mobile Home:</strong></p>
+                    <ul>
+                        <li>Tent made of yak hair and wool - waterproof and warm</li>
+                        <li>Can be packed and moved on yak backs</li>
+                        <li>Set up in 1-2 hours - instant home!</li>
+                        <li>Fireplace in center with smoke hole on top</li>
+                        <li>Thick rugs on ground for warmth</li>
+                    </ul>
+                    <p><strong>Pashmina - Softer than silk:</strong></p>
+                    <ul>
+                        <li>Pashmina goats grow ultra-fine wool to survive cold</li>
+                        <li>This wool is the famous "pashmina" - world's finest!</li>
+                        <li>Used to make expensive shawls and scarves</li>
+                        <li>One shawl can cost lakhs of rupees!</li>
+                    </ul>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #10b981; margin: 1.5rem 0;">
+                    <h4 style="color: #065f46; margin-top: 0;">🌊 Kashmir - Houses on Water and Mountains!</h4>
+                    <p><strong>Dal Lake Houseboats:</strong></p>
+                    <ul>
+                        <li>Entire houses built ON the lake - they float!</li>
+                        <li>Made of wood (cedar - doesn't rot in water)</li>
+                        <li>Beautifully carved windows and furniture</li>
+                        <li>Complete with bedrooms, kitchen, bathrooms</li>
+                        <li><strong>Why?</strong> Limited land + tourism + traditional lifestyle</li>
+                        <li>You can row a shikara (small boat) right to your door!</li>
+                    </ul>
+                    <p><strong>Mountain Houses:</strong></p>
+                    <ul>
+                        <li>Built on slopes with slanted roofs</li>
+                        <li><strong>Why slanted?</strong> Heavy snow slides off instead of crushing roof!</li>
+                        <li>Made of wood and stone - good insulation</li>
+                        <li>Multiple stories built into hillside</li>
+                    </ul>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0;">
+                    <h4 style="color: #9f1239; margin-top: 0;">🌍 Houses Around India - Climate Adaptations</h4>
+                    <p><strong>Rajasthan (Hot Desert):</strong></p>
+                    <ul>
+                        <li>Thick walls keep heat OUT during day</li>
+                        <li>Small windows reduce hot air entry</li>
+                        <li>Flat roofs for sleeping in cool nights</li>
+                        <li>Light colors reflect sunlight</li>
+                    </ul>
+                    <p><strong>Assam (Heavy Rainfall):</strong></p>
+                    <ul>
+                        <li>Houses on stilts (bamboo poles)</li>
+                        <li><strong>Why?</strong> Protection from floods during monsoon</li>
+                        <li>Sloping roofs for rain to run off</li>
+                        <li>Bamboo walls allow air flow (prevents humidity buildup)</li>
+                    </ul>
+                    <p><strong>Kerala (Hot & Humid Coast):</strong></p>
+                    <ul>
+                        <li>Sloping tiled roofs (heavy monsoon rains)</li>
+                        <li>Open verandahs for air circulation</li>
+                        <li>Many windows for cross-ventilation</li>
+                        <li>Built to stay cool naturally</li>
+                    </ul>
+                    <p><strong>The Pattern:</strong> People don't fight nature - they work WITH it! House design follows climate needs.</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #c5cae9 0%, #9fa8da 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #3f51b5; margin: 1.5rem 0;">
+                    <h4 style="color: #1a237e; margin-top: 0;">🎓 Key Takeaways - Shelter Wisdom</h4>
+                    <ul>
+                        <li><strong>Ladakh is a cold desert:</strong> High altitude, almost no rain, extreme cold, strong winds</li>
+                        <li><strong>Thick walls & small windows:</strong> Trap heat inside houses in Ladakh</li>
+                        <li><strong>Animals warm houses:</strong> Kept on ground floor, their heat rises to warm upper floor</li>
+                        <li><strong>Changpa are nomads:</strong> Move with their pashmina goats, live in portable rebo tents</li>
+                        <li><strong>Pashmina wool:</strong> World's finest, from goats adapted to extreme cold</li>
+                        <li><strong>Kashmir houseboats:</strong> Floating homes on Dal Lake, made of carved wood</li>
+                        <li><strong>Slanted roofs:</strong> In snowy areas, allow snow to slide off</li>
+                        <li><strong>Climate shapes architecture:</strong> Hot areas: thick walls keep heat out; Cold areas: thick walls keep heat in</li>
+                        <li><strong>Traditional wisdom:</strong> Generations perfected designs without modern technology</li>
+                    </ul>
+                    <p><strong>Universal truth:</strong> Humans are incredibly adaptable! From -40°C Ladakh to +45°C Rajasthan, from flood-prone Assam to water-scarce deserts - people have learned to build homes that work WITH nature, not against it. Every house tells a story of human ingenuity and environmental adaptation!</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#privacy">Privacy</a>
+                    <a href="#support">Support</a>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2024 Kalike - Making learning interactive and engaging</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module">
+        import { aShelterSoHighContent } from './content/grades/grade-5/subjects/science/chapters/a-shelter-so-high.js';
+
+        let tutorInitialized = false;
+        let demosInitialized = false;
+        let quizInitialized = false;
+
+        // Tab switching
+        window.switchTab = function(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+
+            // Initialize components on first view
+            if (tabName === 'tutor' && !tutorInitialized) {
+                initializeTutor();
+                tutorInitialized = true;
+            } else if (tabName === 'practice' && !demosInitialized) {
+                initializeDemos();
+                demosInitialized = true;
+            } else if (tabName === 'test' && !quizInitialized) {
+                initializeQuiz();
+                quizInitialized = true;
+            }
+        };
+
+        // Render Learn content
+        function renderLearnContent() {
+            const container = document.getElementById('content-container');
+
+            aShelterSoHighContent.sections.forEach(section => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'content-section';
+                sectionDiv.id = section.id;
+
+                let html = `<h3>${section.title}</h3>`;
+
+                section.content.forEach(item => {
+                    if (item.type === 'text') {
+                        html += `<p>${item.text}</p>`;
+                    } else if (item.type === 'info-box') {
+                        html += `
+                            <div class="info-box">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'highlight-box') {
+                        html += `
+                            <div class="highlight-box">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'warning-box') {
+                        html += `
+                            <div class="warning-box">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'success-box') {
+                        html += `
+                            <div class="success-box">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'list') {
+                        html += '<ul>';
+                        item.items.forEach(li => {
+                            html += `<li>${li}</li>`;
+                        });
+                        html += '</ul>';
+                    } else if (item.type === 'checklist') {
+                        html += '<ul class="checklist">';
+                        item.items.forEach(li => {
+                            html += `<li>${li}</li>`;
+                        });
+                        html += '</ul>';
+                    } else if (item.type === 'grid') {
+                        html += '<div class="house-grid">';
+                        item.items.forEach(card => {
+                            html += `
+                                <div class="house-card">
+                                    <div class="icon">${card.icon}</div>
+                                    <h4>${card.title}</h4>
+                                    <p>${card.description}</p>
+                                </div>
+                            `;
+                        });
+                        html += '</div>';
+                    } else if (item.type === 'journey-map') {
+                        html += `
+                            <div class="journey-path">
+                                <h4>${item.title}</h4>
+                                ${item.route.map((stop, i) => `
+                                    <div class="journey-step">
+                                        <div class="number">${i + 1}</div>
+                                        <div>
+                                            <strong>${stop.place}</strong> - ${stop.state}
+                                            ${stop.distance ? `<br><small>Distance: ${stop.distance}</small>` : ''}
+                                            ${stop.altitude ? `<br><small>Altitude: ${stop.altitude}</small>` : ''}
+                                            <br><small>${stop.description}</small>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    } else if (item.type === 'house-features') {
+                        html += `<h4>${item.title}</h4><div class="house-grid">`;
+                        item.features.forEach(feature => {
+                            html += `
+                                <div class="house-card">
+                                    <h4>${feature.feature}</h4>
+                                    <p>${feature.description}</p>
+                                </div>
+                            `;
+                        });
+                        html += '</div>';
+                    } else if (item.type === 'process') {
+                        html += `<h4>${item.title}</h4>`;
+                        item.steps.forEach(step => {
+                            html += `
+                                <div class="journey-step">
+                                    <div class="number">${step.step}</div>
+                                    <div>
+                                        <strong>${step.title}</strong>
+                                        <br><small>${step.description}</small>
+                                    </div>
+                                </div>
+                            `;
+                        });
+                    } else if (item.type === 'comparison-table') {
+                        html += `
+                            <h4>${item.title}</h4>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        ${item.headers.map(h => `<th>${h}</th>`).join('')}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${item.rows.map(row => `
+                                        <tr>
+                                            ${row.map(cell => `<td>${cell}</td>`).join('')}
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        `;
+                    }
+                });
+
+                sectionDiv.innerHTML = html;
+                container.appendChild(sectionDiv);
+            });
+        }
+
+        // Initialize AI Tutor
+        function initializeTutor() {
+            const container = document.getElementById('tutor-container');
+            const script = document.createElement('script');
+            script.src = 'scripts/ai-tutor-shelter.js';
+            script.onload = () => {
+                if (window.initializeShelterTutor) {
+                    window.initializeShelterTutor();
+                }
+            };
+            document.body.appendChild(script);
+        }
+
+        // Initialize Demos
+        function initializeDemos() {
+            const container = document.getElementById('demos-container');
+
+            aShelterSoHighContent.demos.forEach(demo => {
+                const demoDiv = document.createElement('div');
+                demoDiv.className = 'demo-container';
+                demoDiv.innerHTML = `
+                    <h4>${demo.title}</h4>
+                    <p>${demo.description}</p>
+                    <div class="demo-placeholder" id="${demo.id}">
+                        <p>Loading demo...</p>
+                    </div>
+                `;
+                container.appendChild(demoDiv);
+            });
+
+            // Load demo scripts
+            const demoScripts = [
+                'scripts/house-builder-demo.js',
+                'scripts/altitude-simulator-demo.js',
+                'scripts/india-houses-map-demo.js',
+                'scripts/changpa-life-demo.js'
+            ];
+
+            demoScripts.forEach(src => {
+                const script = document.createElement('script');
+                script.src = src;
+                document.body.appendChild(script);
+            });
+        }
+
+        // Initialize Quiz
+        function initializeQuiz() {
+            const script = document.createElement('script');
+            script.src = 'scripts/quiz-shelter.js';
+            document.body.appendChild(script);
+        }
+
+        // Initialize on load
+        renderLearnContent();
+    </script>
+</body>
+</html>

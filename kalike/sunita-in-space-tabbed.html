@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunita in Space - Kalike Interactive Learning</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Theme Override - Teal Theme -->
+    <style>
+        :root {
+            --primary-color: #3b9b9b !important;
+            --secondary-color: #2c7a7a !important;
+            --accent-color: #4db8b8 !important;
+            --text-dark: #1a202c !important;
+            --text-gray: #4a5568 !important;
+            --light-bg: #f0f9ff !important;
+        }
+
+        body {
+            background: #f8f9fa !important;
+        }
+
+        .chapter-tabs {
+            display: flex;
+            background: white;
+            padding: 0;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: #4a5568;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+        }
+
+        .tab-button:hover {
+            background: #f7fafc;
+        }
+
+        .tab-button.active {
+            background: #3b9b9b;
+            color: white;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .content-section h3 {
+            color: #1a202c;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .story-box, .story-card {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .story-box h4, .story-card h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .info-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .space-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .space-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .demo-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .demo-card h3 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .start-demo-btn {
+            background: #3b9b9b;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .start-demo-btn:hover {
+            background: #2c7a7a;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 2rem auto;
+            padding: 0.75rem 1.5rem;
+            background: #3b9b9b;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #2c7a7a;
+            transform: translateY(-2px);
+        }
+
+        .dialogue-box {
+            background: #f0f9ff;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 0.5rem 0;
+            border-left: 3px solid #3b9b9b;
+        }
+
+        .dialogue-speaker {
+            font-weight: 700;
+            color: #3b9b9b;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="platform-logo-text">🎓</div>
+                    <h1 class="platform-title">Kalike</h1>
+                </div>
+                <nav class="header-nav">
+                    <a href="index.html" class="nav-btn">Home</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="chapter-hero" style="background: white; color: #1a202c; padding: 2rem 2rem; text-align: center; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 5px solid #3b9b9b;">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">🚀 Sunita in Space</h1>
+                <p style="font-size: 1rem; opacity: 0.95;">Explore space, gravity, Earth from above, and the wonders of the universe</p>
+            </div>
+
+            <div class="chapter-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+                <!-- Tab Navigation -->
+                <div class="chapter-tabs">
+                    <button class="tab-button active" data-tab="learn">📚 Learn</button>
+                    <button class="tab-button" data-tab="tutor">🤖 AI Tutor</button>
+                    <button class="tab-button" data-tab="practice">🎮 Practice</button>
+                    <button class="tab-button" data-tab="test">✅ Test</button>
+                    <button class="tab-button" data-tab="notes">✍️ My Notes</button>
+                </div>
+
+                <!-- Learn Tab -->
+                <div id="learn-tab" class="tab-content active">
+                    <section class="content-section">
+                        <h2>🌍 What is Our Earth Really Like?</h2>
+                        <p>Uzaira and Shahmir are playing with a globe, discussing an exciting visit from astronaut Sunita Williams. As they look at the globe, they wonder: if Earth is round like this globe, where exactly are we? And why don't people on the "bottom" fall off?</p>
+
+                        <div class="story-box">
+                            <h4>🗣️ Uzaira and Shahmir's Conversation</h4>
+                            <div class="dialogue-box">
+                                <p><span class="dialogue-speaker">Uzaira:</span> Sunita Williams is visiting our school tomorrow! She spent more than six months in space.</p>
+                            </div>
+                            <div class="dialogue-box">
+                                <p><span class="dialogue-speaker">Shahmir:</span> Where is space on this globe? I can see America and Africa, but where's space?</p>
+                            </div>
+                            <div class="dialogue-box">
+                                <p><span class="dialogue-speaker">Uzaira:</span> The sky, stars, sun, and moon - they are all in space! From her spaceship, Sunita could see Earth looking just like this globe.</p>
+                            </div>
+                            <div class="dialogue-box">
+                                <p><span class="dialogue-speaker">Shahmir:</span> But if we're on the globe like this, we would all fall off! We must be inside the globe.</p>
+                            </div>
+                            <div class="dialogue-box">
+                                <p><span class="dialogue-speaker">Uzaira:</span> If we're inside, then where is the sky, sun, and moon? We must be ON the globe. But then... why doesn't the sea water fall off?</p>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <h4>🤔 Big Questions to Think About</h4>
+                            <ul>
+                                <li>If Earth is round like a globe, how is it that we don't fall off?</li>
+                                <li>Do people in Argentina stand upside down?</li>
+                                <li>Where really is "up" and "down" on Earth?</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><em>These are exactly the questions that puzzled people for thousands of years! Even scientists struggled to understand Earth's shape.</em></p>
+                        </div>
+
+                        <h2>🛸 Sunita's Experiences of Living in Space</h2>
+                        <p>When Sunita Williams came to India, thousands of children got to meet her. She came to fulfill her friend Kalpana Chawla's dream of meeting Indian children. Here's what Sunita shared about life 360 kilometers above Earth:</p>
+
+                        <div class="space-box">
+                            <h4>Amazing Things About Living in Space</h4>
+                            <ul style="line-height: 1.8;">
+                                <li><strong>Floating Everywhere:</strong> We could not sit at one place. We kept floating in the spaceship from one end to another!</li>
+                                <li><strong>Water Blobs:</strong> Water doesn't stay at one place. It floats around as blobs. To wash our face or hands, we had to catch these blobs and wet paper with them.</li>
+                                <li><strong>Floating Food:</strong> We ate very differently there. The real fun was when all of us would float into the dining area and catch the floating food packets!</li>
+                                <li><strong>Standing Hair:</strong> In space there was no need to use a comb. My hair kept standing all the time!</li>
+                                <li><strong>No Walking:</strong> Not being able to walk, we had to get used to floating around. To stay at one place, we had to strap ourselves there.</li>
+                                <li><strong>Papers Float Too:</strong> Papers also had to be stuck to the wall of the spaceship, or they would float away!</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box">
+                            <h4>🚀 Why Does This Happen?</h4>
+                            <p>Sunita went 360 kilometers away from Earth, where Earth's gravitational pull is very weak. At that distance, everything floats! This is called <strong>zero gravity</strong> or <strong>weightlessness</strong>.</p>
+                        </div>
+
+                        <h2>⬇️ The Amazing Force of Gravity</h2>
+                        <p>On Earth, when we throw something up, it comes down. When we throw a ball in the air, it falls back and we can catch it. We don't keep floating around. When we fill a glass or bucket with water, it stays there - it doesn't float around in blobs.</p>
+
+                        <h3>What Makes This Happen?</h3>
+
+                        <div class="story-box">
+                            <h4>🌍 Earth's Special Pull</h4>
+                            <p>It is something special about the Earth that makes this happen! <strong>The Earth pulls everything towards itself.</strong> This pull is what we call gravity.</p>
+                            <p style="margin-top: 1rem;">This is why:</p>
+                            <ul style="line-height: 1.8;">
+                                <li>Children slide <strong>down</strong> the slide, not up</li>
+                                <li>Water flows <strong>downwards</strong> on any slope</li>
+                                <li>People in Argentina don't fall off - Earth pulls them toward its center</li>
+                                <li>The sea water doesn't fall off - it's pulled toward Earth's center</li>
+                                <li>When Sunita's hair wasn't pulled by Earth's gravity, it stood up!</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box">
+                            <h4>🎮 Activity: Classroom Becomes a Spaceship!</h4>
+                            <p><strong>Close your eyes and imagine...</strong></p>
+                            <p>Your class is a spaceship. Zooo...m – in 10 minutes you have entered space! Your spaceship is now going around the Earth. Now imagine:</p>
+                            <ul>
+                                <li>Are you able to sit at one place?</li>
+                                <li>What about your hair?</li>
+                                <li>Oh, look… where are your bags and books going?</li>
+                                <li>And what is your teacher doing? Where is her chalk?</li>
+                                <li>How did you eat your food during the break?</li>
+                                <li>What happened to the ball that you threw up?</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><em>Act out or draw the scene!</em></p>
+                        </div>
+
+                        <h2>🌏 Seeing Earth from Space</h2>
+                        <p>From thousands of years ago, people could only imagine what Earth looked like. Scientists tried hard to find out - how big is the Earth, how does it go around? Today, thanks to photographs from spaceships, we know exactly what Earth looks like from space.</p>
+
+                        <p><strong>Sunita describes her view:</strong> "The earth looks so beautiful and amazing. We could watch it for hours from the window of the spaceship. We could clearly see the curved shape of the earth."</p>
+
+                        <div class="space-box">
+                            <h4>🗺️ Important Discovery: Where Are the Lines, Really?</h4>
+                            <p>"From so far away, one can only make out the land and the sea. One cannot see the different countries. <strong>Division into countries has been done by us. All the lines on the maps are made by us, they are in our minds.</strong> I wish we all think about this. Where are the lines, really?"</p>
+                            <p style="margin-top: 1rem;"><em>Country borders, state boundaries - these lines exist only on paper and in our minds. The Earth itself has no such divisions. We are all living together on one beautiful planet!</em></p>
+                        </div>
+
+                        <h2>🌙 Look at the Sky - The Moon and Stars</h2>
+                        <p>Have you ever looked carefully at the sky at night? The twinkling stars look magical! And sometimes the moon is silvery and bright, while sometimes it is nowhere to be seen in the black sky.</p>
+
+                        <h3>Observing the Moon</h3>
+                        <div class="story-box">
+                            <h4>🌙 Moon Observation Activity</h4>
+                            <p>Look at the moon tonight and draw what it looks like. Then look and draw again after one week, and then after 15 days. You'll notice the moon's shape changes!</p>
+                            <p style="margin-top: 1rem;"><strong>Interesting Facts:</strong></p>
+                            <ul>
+                                <li>The moon doesn't rise at the same time every day - it rises about 50 minutes later each day</li>
+                                <li>Sometimes you can even see the moon in the afternoon!</li>
+                                <li>The moon's shape appears to change over about 30 days</li>
+                                <li>Different cultures have festivals related to moon phases</li>
+                            </ul>
+                        </div>
+
+                        <div class="info-box">
+                            <h4>⭐ What About the Stars?</h4>
+                            <p>When you look at the night sky for 5 minutes carefully, what can you see? If you see something moving, it could be:</p>
+                            <ul>
+                                <li><strong>A star:</strong> Stays in one place, twinkles</li>
+                                <li><strong>A shooting star:</strong> Actually a meteorite that catches fire entering Earth's atmosphere</li>
+                                <li><strong>A satellite:</strong> Moves steadily across the sky - used for TV, phones, weather reports</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><strong>Why don't we see stars during the day?</strong> The sun is so bright that its light drowns out the fainter light of stars. The stars are still there - we just can't see them!</p>
+                        </div>
+
+                        <h2>⭐ Do Your Best and Things Will Work Out!</h2>
+                        <p>When Sunita was five years old, she saw pictures of Neil Armstrong landing on the moon in 1969. Like any child, she was fascinated! But Sunita's path to space wasn't straightforward.</p>
+
+                        <div class="story-box">
+                            <h4>Sunita's Journey to Space</h4>
+                            <ul style="line-height: 1.8;">
+                                <li>As a young girl, she loved sports and swimming - not studies!</li>
+                                <li>After high school, she wanted to become a diver but couldn't get into that course</li>
+                                <li>Instead, she became a helicopter pilot</li>
+                                <li>Later, she discovered that with study and training, she could join the Space Mission</li>
+                                <li>She worked hard and achieved her dream</li>
+                                <li>In 2007, Sunita Williams set a new record for the longest space flight by a woman!</li>
+                            </ul>
+                        </div>
+
+                        <div class="space-box">
+                            <h4>💫 Sunita's Message to All Children</h4>
+                            <p style="font-size: 1.1rem;"><em>"If you want something, but you get something else, do not give up. Do your best, and things will work out!"</em></p>
+                            <p style="margin-top: 1rem;">When asked what she wants to do in the future, Sunita answered: "I want to become a school teacher! So that I could make children understand how science and maths are closely linked to our lives."</p>
+                        </div>
+
+                        <div class="info-box">
+                            <h4>🙏 Remembering Kalpana Chawla</h4>
+                            <p>Sunita came to India to fulfill her friend Kalpana Chawla's dream of meeting Indian children. Kalpana was an Indian-American astronaut who tragically died in the Space Shuttle Columbia disaster. Both Kalpana and Sunita inspire millions of children to dream big and reach for the stars!</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- AI Tutor Tab -->
+                <div id="tutor-tab" class="tab-content">
+                    <section class="content-section">
+                        <h2>🤖 AI Space Tutor</h2>
+                        <p>Your personal guide to understanding space, gravity, and Earth! I can narrate the chapter or answer your questions.</p>
+
+                        <div style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); padding: 2rem; border-radius: 12px; margin: 2rem 0;">
+                            <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                                <button id="start-narration" style="padding: 0.75rem 2rem; background: #1e3a8a; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem;">▶️ Start Narration</button>
+                                <button id="pause-narration" style="padding: 0.75rem 2rem; background: #64748b; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem;" disabled>⏸️ Pause</button>
+                                <button id="stop-narration" style="padding: 0.75rem 2rem; background: #dc2626; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem;" disabled>⏹️ Stop</button>
+                            </div>
+
+                            <div id="chat-window" style="background: white; border-radius: 12px; padding: 1.5rem; min-height: 400px; max-height: 600px; overflow-y: auto; margin-bottom: 1.5rem;">
+                                <div style="margin: 1rem 0; padding: 1rem; background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); border-radius: 12px;">
+                                    <div style="font-weight: 600; color: #1e3a8a; margin-bottom: 0.5rem;">🚀 Space Tutor</div>
+                                    <p style="margin: 0;">Hello! I'm your AI Space Tutor. I can help you explore the wonders of space, gravity, and our beautiful Earth. Click "Start Narration" to hear the chapter, or ask me any questions about astronauts, the moon, stars, or life in space!</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem;">
+                                <input type="text" id="user-question" placeholder="Ask me anything about space and gravity..." style="flex: 1; padding: 0.75rem; border: 2px solid #1e3a8a; border-radius: 8px; font-size: 1rem;">
+                                <button id="ask-btn" style="padding: 0.75rem 2rem; background: #1e3a8a; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem;">Ask 🎤</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Practice Tab -->
+                <div id="practice-tab" class="tab-content">
+                    <section class="content-section">
+                        <h2>🎮 Interactive Space Activities</h2>
+                        <p>Practice what you learned through these fun interactive demos!</p>
+
+                        <div class="demo-grid">
+                            <div class="demo-card">
+                                <h3>⬇️ Gravity Simulator</h3>
+                                <p>Drop objects and see how gravity pulls them down - test Earth vs Space!</p>
+                                <button class="start-demo-btn" onclick="initGravitySimulator()">Start Simulator</button>
+                            </div>
+
+                            <div class="demo-card">
+                                <h3>🌙 Moon Phase Tracker</h3>
+                                <p>Watch the moon change shape over 30 days and learn about moon phases</p>
+                                <button class="start-demo-btn" onclick="initMoonPhases()">Watch Moon</button>
+                            </div>
+
+                            <div class="demo-card">
+                                <h3>🌍 Earth from Space</h3>
+                                <p>Explore how Earth looks from space and understand there are no visible borders</p>
+                                <button class="start-demo-btn" onclick="initEarthViewer()">View Earth</button>
+                            </div>
+
+                            <div class="demo-card">
+                                <h3>🛸 Life in Space Station</h3>
+                                <p>Experience floating in zero gravity and learn how astronauts live</p>
+                                <button class="start-demo-btn" onclick="initSpaceStation()">Enter Station</button>
+                            </div>
+                        </div>
+
+                        <!-- Demo containers will be added here dynamically -->
+                        <div id="gravity-simulator-container"></div>
+                        <div id="moon-phases-container"></div>
+                        <div id="earth-viewer-container"></div>
+                        <div id="space-station-container"></div>
+                    </section>
+                </div>
+
+                <!-- Test Tab -->
+                <div id="test-tab" class="tab-content">
+                    <div id="quiz-container"></div>
+                </div>
+
+                <!-- My Notes Tab -->
+                <div id="notes-tab" class="tab-content">
+                    <h2>✍️ My Notes - Sunita in Space</h2>
+                    <p>Explore the wonders of space, gravity, and our beautiful Earth from an astronaut's perspective!</p>
+
+                    <div class="story-box" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #3b82f6; margin: 1.5rem 0;">
+                        <h4 style="color: #1e40af; margin-top: 0;">🚀 Sunita Williams - Indian-American Space Hero</h4>
+                        <p>Sunita Williams is a NASA astronaut with Indian roots (her father is from Gujarat!). She holds amazing records:</p>
+                        <ul>
+                            <li>Spent <strong>195 days continuously in space</strong> (that's over 6 months!)</li>
+                            <li>Conducted <strong>7 spacewalks</strong> - walking outside the spacecraft in a spacesuit!</li>
+                            <li>Ran the <strong>Boston Marathon in space</strong> on a treadmill while orbiting Earth!</li>
+                            <li>Visited the <strong>International Space Station (ISS)</strong> twice</li>
+                        </ul>
+                        <p><strong>Her connection to India:</strong> She came to India to fulfill her dear friend Kalpana Chawla's dream. Kalpana, the first Indian woman in space, tragically died in the Columbia space shuttle disaster in 2003. Sunita promised to meet Indian children on Kalpana's behalf.</p>
+                        <p><strong>Inspiring message:</strong> "Dream big, work hard, and never give up. Space doesn't care where you're from - it's about your dedication and passion!"</p>
+                    </div>
+
+                    <div class="info-box" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #6366f1; margin: 1.5rem 0;">
+                        <h4 style="color: #3730a3; margin-top: 0;">🌍 Why Doesn't Earth Have "Up" and "Down"?</h4>
+                        <p>This is mind-bending! When Shahmir worried about falling off Earth, he was thinking there's a "top" and "bottom." But in space, there ISN'T!</p>
+                        <p><strong>The Truth:</strong> "Down" is whatever direction gravity pulls you. For you, down is toward Earth's center. For someone in Argentina, down is ALSO toward Earth's center - but they're on the opposite side!</p>
+                        <p><strong>Imagine this:</strong></p>
+                        <ul>
+                            <li>Put a small magnet ball (Earth) in the middle of a room</li>
+                            <li>Put tiny iron pieces all around it - top, bottom, sides</li>
+                            <li>All pieces get pulled toward the center - that's their "down"!</li>
+                            <li>None fall off because they're all being pulled toward the magnet</li>
+                        </ul>
+                        <p><strong>From space:</strong> There's no "up" or "down" - just directions like "toward Earth" or "away from Earth."  Astronauts can be upside-down relative to Earth and feel perfectly normal because there's no gravity to tell them which way is "down"!</p>
+                    </div>
+
+                    <div class="experiment-box" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #d97706; margin: 1.5rem 0;">
+                        <h4 style="color: #92400e; margin-top: 0;">⬇️ Gravity - Earth's Invisible Superpower!</h4>
+                        <p>Gravity is Earth's pull on everything toward its center. It's invisible but SUPER powerful!</p>
+                        <p><strong>What gravity does:</strong></p>
+                        <ul>
+                            <li>✓ Keeps you standing on the ground (not floating away)</li>
+                            <li>✓ Makes things fall down when you drop them</li>
+                            <li>✓ Keeps water in your glass (not floating as blobs)</li>
+                            <li>✓ Holds the moon in orbit around Earth</li>
+                            <li>✓ Keeps air (atmosphere) wrapped around Earth</li>
+                            <li>✓ Makes rivers flow downhill toward sea level</li>
+                        </ul>
+                        <p><strong>How strong is gravity?</strong> Earth's gravity pulls everything with the same acceleration: <strong>9.8 m/s²</strong>. This means if you drop a feather and a bowling ball in a vacuum (no air resistance), they fall at the SAME speed!</p>
+                        <p><strong>Different gravity on different planets:</strong></p>
+                        <ul>
+                            <li><strong>Moon:</strong> 1/6th of Earth's - you could jump 6 times higher!</li>
+                            <li><strong>Mars:</strong> About 1/3rd of Earth's - easier to jump and move</li>
+                            <li><strong>Jupiter:</strong> 2.5 times Earth's - you'd feel super heavy!</li>
+                        </ul>
+                    </div>
+
+                    <div class="story-box" style="background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #0284c7; margin: 1.5rem 0;">
+                        <h4 style="color: #0c4a6e; margin-top: 0;">🛸 Life in "Zero Gravity" - Floating Fun and Challenges!</h4>
+                        <p>Actually, it's not "zero gravity" - it's <strong>microgravity!</strong> At 360 km altitude (ISS height), Earth's gravity is still 90% as strong. So why do astronauts float?</p>
+                        <p><strong>The secret: Free fall!</strong> The ISS is constantly falling toward Earth, but it's also moving forward so fast (28,000 km/hr!) that it keeps missing Earth. This creates continuous free fall = floating feeling!</p>
+                        <p><strong>Daily life challenges:</strong></p>
+                        <ul>
+                            <li><strong>Eating:</strong> Food floats! Astronauts eat from pouches with straws, or sticky foods that don't crumble</li>
+                            <li><strong>Drinking:</strong> Water forms floating blobs. They use special pouches with straws</li>
+                            <li><strong>Sleeping:</strong> Strap into sleeping bags attached to walls (any wall works - there's no "bed" orientation!)</li>
+                            <li><strong>Bathroom:</strong> Special toilet with suction - gravity won't pull waste down!</li>
+                            <li><strong>Exercise:</strong> Must exercise 2 hours daily or bones and muscles weaken without gravity's resistance</li>
+                            <li><strong>Washing:</strong> No showers! Use wet towels and special no-rinse soap</li>
+                        </ul>
+                        <p><strong>Fun parts:</strong> Floating somersaults, floating food races, and hair that naturally stands up!</p>
+                        <p><strong>Difficult parts:</strong> Missing family, feeling nauseated at first (space sickness), and everything needing to be strapped down!</p>
+                    </div>
+
+                    <div class="earth-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #10b981; margin: 1.5rem 0;">
+                        <h4 style="color: #065f46; margin-top: 0;">🌏 Earth from Space - A Perspective-Changing View</h4>
+                        <p>When astronauts see Earth from space, many report a life-changing experience called the <strong>"Overview Effect."</strong></p>
+                        <p><strong>What they see:</strong></p>
+                        <ul>
+                            <li>🌊 <strong>Mostly blue:</strong> 71% of Earth is covered by oceans</li>
+                            <li>☁️ <strong>Swirling white clouds:</strong> Weather systems look like art</li>
+                            <li>🟤 <strong>Brown and green patches:</strong> Land - deserts, forests, mountains</li>
+                            <li>❄️ <strong>White ice caps:</strong> Arctic and Antarctic gleaming bright</li>
+                            <li>✨ <strong>Thin blue line:</strong> Earth's atmosphere - just 100 km thick protecting all life!</li>
+                        </ul>
+                        <p><strong>What they DON'T see:</strong></p>
+                        <ul>
+                            <li>✗ No country borders or boundary lines</li>
+                            <li>✗ No state divisions</li>
+                            <li>✗ No flags or names written anywhere</li>
+                        </ul>
+                        <p><strong>The powerful realization:</strong> "From space, you see Earth as one whole, fragile planet. All those borders we fight over? They only exist in our minds. We're all crewmates on Spaceship Earth!" - Sunita Williams</p>
+                        <p><strong>Think about it:</strong> Rivers flow across borders. Birds migrate across countries. The atmosphere is shared by everyone. Nature doesn't recognize our human-made divisions!</p>
+                    </div>
+
+                    <div class="moon-box" style="background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #a855f7; margin: 1.5rem 0;">
+                        <h4 style="color: #6b21a8; margin-top: 0;">🌙 Moon Phases - The Monthly Dance</h4>
+                        <p>The Moon doesn't actually change shape - it's always a sphere! What changes is how much of the sunlit side we can see from Earth.</p>
+                        <p><strong>The cycle (about 29.5 days):</strong></p>
+                        <ol>
+                            <li><strong>New Moon:</strong> Moon between Earth and Sun - we see the dark side (invisible!)</li>
+                            <li><strong>Waxing Crescent:</strong> Thin slice visible, growing ("waxing" = growing)</li>
+                            <li><strong>First Quarter:</strong> Half moon visible (called "quarter" because it's 1/4 through the cycle)</li>
+                            <li><strong>Waxing Gibbous:</strong> More than half visible, still growing</li>
+                            <li><strong>Full Moon:</strong> Earth between Sun and Moon - we see the fully lit side!</li>
+                            <li><strong>Waning Gibbous:</strong> More than half, but shrinking ("waning" = shrinking)</li>
+                            <li><strong>Last Quarter:</strong> Half moon again</li>
+                            <li><strong>Waning Crescent:</strong> Thin slice, getting smaller, back to New Moon</li>
+                        </ol>
+                        <p><strong>Cool facts:</strong></p>
+                        <ul>
+                            <li>Moon rises about 50 minutes later each day</li>
+                            <li>You can sometimes see the moon during daytime!</li>
+                            <li>Same side of moon always faces Earth (it's tidally locked)</li>
+                            <li>Moon's light is actually reflected sunlight</li>
+                        </ul>
+                        <p><strong>Try this:</strong> Track the moon for 30 days. Draw its shape each night. You'll see the complete cycle!</p>
+                    </div>
+
+                    <div class="hero-box" style="background: linear-gradient(135deg, #ffedd5 0%, #fed7aa 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #ea580c; margin: 1.5rem 0;">
+                        <h4 style="color: #7c2d12; margin-top: 0;">👩‍🚀 Kalpana Chawla - India's Space Pioneer</h4>
+                        <p>Kalpana Chawla was the first Indian-born woman to go to space. Born in Karnal, Haryana, she dreamed of flying since childhood.</p>
+                        <p><strong>Her journey:</strong></p>
+                        <ul>
+                            <li>Studied aerospace engineering despite family wanting her to be a teacher or doctor</li>
+                            <li>Moved to USA for higher studies</li>
+                            <li>Became NASA astronaut in 1997</li>
+                            <li>First spaceflight: 1997 on Columbia (15 days, 10.4 million miles)</li>
+                            <li>Second mission: 2003 on Columbia</li>
+                        </ul>
+                        <p><strong>Tragic end:</strong> On February 1, 2003, Columbia broke apart during re-entry. All 7 astronauts died. Kalpana was only 40 years old.</p>
+                        <p><strong>Her legacy:</strong> "The path from dreams to success does exist. May you have the vision to find it, the courage to get on to it, and the perseverance to follow it." - Kalpana Chawla</p>
+                        <p>She dreamed of visiting India and inspiring Indian children to pursue science and space. Though she couldn't fulfill this dream herself, her friend Sunita Williams did it for her!</p>
+                    </div>
+
+                    <div class="activity-box" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0;">
+                        <h4 style="color: #9f1239; margin-top: 0;">🔬 Try These Space Activities!</h4>
+                        <p><strong>1. Gravity Experiment:</strong></p>
+                        <ul>
+                            <li>Drop different objects from the same height: feather, rock, paper, ball</li>
+                            <li>Which falls fastest? (Hint: Air resistance affects light objects more!)</li>
+                            <li>Try in a place with less air movement - results will be more similar</li>
+                        </ul>
+                        <p><strong>2. Moon Phase Diary:</strong></p>
+                        <ul>
+                            <li>Look at the moon every night for 30 days</li>
+                            <li>Draw its shape in a diary</li>
+                            <li>Note what time it rises and which direction it's in</li>
+                            <li>Can you predict tomorrow's shape?</li>
+                        </ul>
+                        <p><strong>3. Borderless Earth Activity:</strong></p>
+                        <ul>
+                            <li>Look at satellite images of Earth at night (search "Earth at night NASA")</li>
+                            <li>Can you identify countries by their lights alone?</li>
+                            <li>Notice: Rivers, mountains, and coastlines are clear - borders aren't!</li>
+                        </ul>
+                        <p><strong>4. Simulate Microgravity:</strong></p>
+                        <ul>
+                            <li>Fill a water bottle completely (no air bubbles)</li>
+                            <li>Put a small object inside (like a bead)</li>
+                            <li>Seal it and drop the bottle while watching the object</li>
+                            <li>During the fall, the object seems to float! That's free fall = microgravity</li>
+                        </ul>
+                    </div>
+
+                    <div class="summary-box" style="background: linear-gradient(135deg, #dce8f7 0%, #c7d2fe 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #4f46e5; margin: 1.5rem 0;">
+                        <h4 style="color: #312e81; margin-top: 0;">🎓 Key Takeaways - Space Science Wisdom</h4>
+                        <ul>
+                            <li><strong>Earth is round:</strong> Gravity pulls everything toward its center - that's why we don't fall off</li>
+                            <li><strong>No absolute "up" or "down":</strong> These directions are relative to gravity's pull</li>
+                            <li><strong>Gravity is everywhere:</strong> It's what makes things fall, keeps water in place, and holds atmosphere</li>
+                            <li><strong>ISS orbits at 360 km:</strong> Astronauts feel weightless due to continuous free fall while moving forward</li>
+                            <li><strong>Life in space is challenging:</strong> Eating, sleeping, washing all require adaptations</li>
+                            <li><strong>Earth looks borderless from space:</strong> Country divisions are human constructs, not natural features</li>
+                            <li><strong>Moon phases are predictable:</strong> 29.5-day cycle as Moon orbits Earth</li>
+                            <li><strong>Sunita Williams & Kalpana Chawla:</strong> Inspiring space pioneers showing dedication and courage</li>
+                            <li><strong>Overview Effect:</strong> Seeing Earth from space changes perspective - we're all one crew on one planet</li>
+                        </ul>
+                        <p><strong>The ultimate lesson:</strong> Space exploration teaches us science, but also humanity. When you see our tiny, fragile planet floating in vast darkness, you realize we're all in this together. Borders disappear. Differences seem small. What matters is protecting our shared home and working together!</p>
+                    </div>
+                </div>
+
+                <a href="index.html" class="back-link">← Back to Chapters</a>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Kalike - Explore the Universe of Learning</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/ai-tutor-space.js"></script>
+    <script src="scripts/gravity-simulator-demo.js"></script>
+    <script src="scripts/moon-phases-demo.js"></script>
+    <script src="scripts/earth-viewer-demo.js"></script>
+    <script src="scripts/space-station-demo.js"></script>
+    <script src="scripts/quiz-space.js"></script>
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+
+                // Remove active class from all buttons and tabs
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                // Add active class to clicked button and corresponding tab
+                this.classList.add('active');
+                document.getElementById(targetTab + '-tab').classList.add('active');
+
+                // Initialize content based on tab
+                if (targetTab === 'tutor' && !window.aiTutorInitialized) {
+                    initializeSpaceTutor();
+                    window.aiTutorInitialized = true;
+                } else if (targetTab === 'test' && !window.quizInitialized) {
+                    loadSpaceQuiz();
+                    window.quizInitialized = true;
+                }
+            });
+        });
+
+        console.log('🚀 Sunita in Space chapter loaded successfully!');
+    </script>
+</body>
+</html>

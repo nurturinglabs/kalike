@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Experiments with Water - Kalike Interactive Science</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .chapter-tabs {
+            display: flex;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 0;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1.2rem 2rem;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .tab-button:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .tab-button.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Content styling */
+        .story-box {
+            background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #f9a825;
+            margin: 1.5rem 0;
+        }
+
+        .story-box h4 {
+            color: #f57f17;
+            margin-top: 0;
+        }
+
+        .think-box {
+            background: linear-gradient(135deg, #e1bee7 0%, #ce93d8 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #9c27b0;
+            margin: 1.5rem 0;
+        }
+
+        .think-box h4 {
+            color: #6a1b9a;
+            margin-top: 0;
+        }
+
+        .poem-box {
+            background: linear-gradient(135deg, #b3e5fc 0%, #81d4fa 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #0288d1;
+            margin: 1.5rem 0;
+            font-style: italic;
+        }
+
+        .poem-box h4 {
+            color: #01579b;
+            margin-top: 0;
+            font-style: normal;
+        }
+
+        .experiment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .experiment-card {
+            background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .experiment-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .experiment-card h4 {
+            color: #1976d2;
+            margin-top: 0;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e0f7fa 0%, #b2ebf2 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #00acc1;
+            margin: 1.5rem 0;
+        }
+
+        .info-box h4 {
+            color: #006064;
+            margin-top: 0;
+        }
+
+        .info-box.special {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            border-left-color: #43a047;
+        }
+
+        .info-box.special h4 {
+            color: #2e7d32;
+        }
+
+        .experiment-highlight {
+            background: linear-gradient(135deg, #ffe082 0%, #ffd54f 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #ffa000;
+            margin: 1.5rem 0;
+        }
+
+        .experiment-highlight h4 {
+            color: #ff6f00;
+            margin-top: 0;
+        }
+
+        .quick-tips {
+            background: linear-gradient(135deg, #dcedc8 0%, #c5e1a5 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .quick-tips h4 {
+            color: #558b2f;
+            margin-top: 0;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .compare-card {
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .compare-card.dissolves {
+            background: linear-gradient(135deg, #c8e6c9 0%, #a5d6a7 100%);
+            border-left: 4px solid #43a047;
+        }
+
+        .compare-card.dissolves h4 {
+            color: #2e7d32;
+        }
+
+        .compare-card.not-dissolves {
+            background: linear-gradient(135deg, #ffccbc 0%, #ffab91 100%);
+            border-left: 4px solid #e64a19;
+        }
+
+        .compare-card.not-dissolves h4 {
+            color: #bf360c;
+        }
+
+        .process-explanation {
+            background: linear-gradient(135deg, #bbdefb 0%, #90caf9 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .process-explanation h4 {
+            color: #0d47a1;
+            margin-top: 0;
+        }
+
+        .evaporation-examples {
+            background: rgba(255,255,255,0.5);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .historical-box {
+            background: linear-gradient(135deg, #ffecb3 0%, #ffe082 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #f57c00;
+            margin: 1.5rem 0;
+        }
+
+        .historical-box h4 {
+            color: #e65100;
+            margin-top: 0;
+        }
+
+        .salt-making {
+            background: rgba(255,255,255,0.5);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .soap-experiment {
+            background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .soap-experiment h4 {
+            color: #6a1b9a;
+            margin-top: 0;
+        }
+
+        .summary-box {
+            background: linear-gradient(135deg, #c5cae9 0%, #9fa8da 100%);
+            padding: 1.5rem;
+            border-radius: 12px;
+            border-left: 4px solid #3f51b5;
+            margin: 1.5rem 0;
+        }
+
+        .summary-box h4 {
+            color: #1a237e;
+            margin-top: 0;
+        }
+
+        .demo-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin: 2rem 0;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .demo-card {
+            background: linear-gradient(135deg, #fff 0%, #f5f5f5 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .demo-card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .start-demo-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .start-demo-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 2rem 0;
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="platform-logo-text">🎓</div>
+                    <h1 class="platform-title">Kalike</h1>
+                </div>
+                <nav class="header-nav">
+                    <a href="index.html" class="nav-btn">Home</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="chapter-hero" style="background: white; color: #1a202c; padding: 2rem 2rem; text-align: center; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 5px solid #3b9b9b;">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">🔬 Experiments with Water</h1>
+                <p style="font-size: 1rem; opacity: 0.95;">Explore floating, sinking, dissolving, and amazing water properties</p>
+            </div>
+
+            <div class="chapter-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+                <!-- Tab Navigation -->
+                <div class="chapter-tabs">
+                    <button class="tab-button active" data-tab="learn">📚 Learn</button>
+                    <button class="tab-button" data-tab="tutor">🤖 AI Tutor</button>
+                    <button class="tab-button" data-tab="practice">🎮 Practice</button>
+                    <button class="tab-button" data-tab="test">✅ Test</button>
+                    <button class="tab-button" data-tab="notes">✍️ My Notes</button>
+                </div>
+
+                <!-- Learn Tab -->
+                <div id="learn-tab" class="tab-content active">
+                    <section class="content-section">
+                        <h2>What Floats – What Sinks?</h2>
+                        <p>Have you ever wondered why some things float on water while others sink? Let's explore this mystery with Ayesha's story!</p>
+
+                        <div class="story-box">
+                            <h4>🍳 Ayesha's Puri Experiment</h4>
+                            <p>Ayesha was watching her mother make puris. She noticed something interesting - when the puri was first put in hot oil, it sank to the bottom. But as it puffed up, it came up and started floating!</p>
+                            <p>One puri didn't puff up and stayed at the bottom. This made Ayesha curious. She took some dough, rolled it into a ball, flattened it, and put it in water. It sank and stayed there!</p>
+                        </div>
+
+                        <div class="think-box">
+                            <h4>🤔 Think About This:</h4>
+                            <ul>
+                                <li>Would a puffed puri float or sink in water?</li>
+                                <li>What about a steel plate - would it sink or float?</li>
+                                <li>Would a plastic bottle cap sink or float?</li>
+                            </ul>
+                        </div>
+
+                        <div class="poem-box">
+                            <h4>📜 Why, Oh Why?</h4>
+                            <p><em>A wooden boat in water will float,<br>
+                            But a needle will sink!<br>
+                            Why does this happen? Let me think...</em></p>
+
+                            <p><em>An iron ship will also float,<br>
+                            Though it's much heavier than my boat!</em></p>
+
+                            <p><em>But a needle, light as a leaf, thin as a pin,<br>
+                            Will sink right in!<br>
+                            Why does this happen? Let me think...</em></p>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h2>Understanding Floating and Sinking</h2>
+                        <p>Whether something floats or sinks depends on more than just its weight. It also depends on its <strong>shape</strong> and how it <strong>spreads out</strong> in water!</p>
+
+                        <div class="experiment-grid">
+                            <div class="experiment-card">
+                                <h4>🥣 Empty Bowl (Katori)</h4>
+                                <p>An empty bowl floats on water because it has air trapped inside and spreads its weight over a large area.</p>
+                            </div>
+                            <div class="experiment-card">
+                                <h4>📌 Iron Nail</h4>
+                                <p>An iron nail sinks because all its weight is concentrated in a small, dense object.</p>
+                            </div>
+                            <div class="experiment-card">
+                                <h4>🪵 Matchstick</h4>
+                                <p>A matchstick floats because wood is less dense than water - it's light and has tiny air pockets inside.</p>
+                            </div>
+                            <div class="experiment-card">
+                                <h4>🧊 Ice Cube</h4>
+                                <p>Ice floats on water! This is special - ice is actually less dense than liquid water.</p>
+                            </div>
+                        </div>
+
+                        <div class="info-box">
+                            <h4>💡 Amazing Fact!</h4>
+                            <p>A huge iron ship floats even though it's very heavy! Why? Because it's hollow inside - full of air. The shape matters as much as the material!</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h2>The Magic of Salty Water</h2>
+                        <div class="story-box">
+                            <h4>🥚 Ayesha's Egg Surprise</h4>
+                            <p>One morning, Ayesha was asked to boil eggs. She accidentally put too much salt in the water. Something magical happened - the eggs that were at the bottom started to float!</p>
+                        </div>
+
+                        <div class="experiment-highlight">
+                            <h4>🍋 Try This: Float a Lemon!</h4>
+                            <ol>
+                                <li>Take a glass of water and put a lemon in it</li>
+                                <li>The lemon will sink or stay just below the surface</li>
+                                <li>Now add salt, half a spoon at a time, and stir</li>
+                                <li>Watch the lemon slowly rise up and float!</li>
+                            </ol>
+                            <p><strong>Why does this happen?</strong> Salt makes water "heavier" (more dense), making it easier for things to float!</p>
+                        </div>
+
+                        <div class="info-box special">
+                            <h4>🌊 The Dead Sea - Nature's Wonder!</h4>
+                            <p>The Dead Sea is the saltiest body of water on Earth. It has about 300 grams of salt in every liter of water - that's 10 times saltier than ocean water!</p>
+                            <p>Here's the amazing part: Even if you don't know how to swim, you won't drown in the Dead Sea. You'll float on the water as if lying on it! The water is so salty and dense that it easily holds you up.</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h2>What Dissolves - What Doesn't?</h2>
+                        <div class="story-box">
+                            <h4>🍬 Hamid's Sweet Task</h4>
+                            <p>Ayesha's cousin Hamid came to visit. Ammi asked him to dissolve sugar in water for making shakkarpara (a sweet dish). Hamid wanted to finish quickly so he could watch TV!</p>
+                        </div>
+
+                        <div class="quick-tips">
+                            <h4>⚡ Ways to Dissolve Sugar Quickly:</h4>
+                            <ul>
+                                <li>Stir it continuously with a spoon</li>
+                                <li>Use warm water instead of cold water</li>
+                                <li>Break big lumps into smaller pieces</li>
+                                <li>Use powdered sugar instead of crystals</li>
+                            </ul>
+                        </div>
+
+                        <div class="comparison-grid">
+                            <div class="compare-card dissolves">
+                                <h4>✅ Things That Dissolve</h4>
+                                <ul>
+                                    <li><strong>Salt</strong> - Dissolves completely, becomes invisible</li>
+                                    <li><strong>Sugar</strong> - Dissolves and makes water sweet</li>
+                                    <li><strong>Milk powder</strong> - Mixes and dissolves in water</li>
+                                </ul>
+                            </div>
+                            <div class="compare-card not-dissolves">
+                                <h4>❌ Things That Don't Dissolve</h4>
+                                <ul>
+                                    <li><strong>Oil</strong> - Stays as separate droplets</li>
+                                    <li><strong>Chalk powder</strong> - Settles at the bottom</li>
+                                    <li><strong>Soil</strong> - Makes water muddy, then settles</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="think-box">
+                            <h4>🤔 Think About This:</h4>
+                            <p><strong>Q:</strong> Can you see salt after it dissolves in water?</p>
+                            <p><strong>A:</strong> No, you can't see it. But it's still there! Taste the water - it's salty!</p>
+
+                            <p><strong>Q:</strong> Where did the salt go?</p>
+                            <p><strong>A:</strong> The salt broke into tiny, tiny pieces (so small you can't see them) and mixed evenly throughout the water.</p>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h2>Where Did the Water Go?</h2>
+                        <div class="story-box">
+                            <h4>☕ The Disappearing Water</h4>
+                            <p>One day, Ammi put water on the stove to make tea. She got busy and forgot about it. When she came back, most of the water was gone! Where did it go?</p>
+                        </div>
+
+                        <div class="process-explanation">
+                            <h4>💨 Water Turns into Vapor</h4>
+                            <p>When water is heated, it slowly changes into water vapor (an invisible gas) and goes into the air. This is called <strong>evaporation</strong>.</p>
+
+                            <div class="evaporation-examples">
+                                <h5>Where Do We See Evaporation?</h5>
+                                <ul>
+                                    <li>🌞 Wet clothes dry in the sun</li>
+                                    <li>🍃 Puddles disappear after rain</li>
+                                    <li>🧺 Wet hair dries after a bath</li>
+                                    <li>🏖️ Making salt from sea water</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="quick-tips">
+                            <h4>🚀 How to Dry Things Faster:</h4>
+                            <ul>
+                                <li><strong>Sun:</strong> Keep in sunlight - heat makes water evaporate faster</li>
+                                <li><strong>Wind:</strong> Hang in a breezy place - moving air carries vapor away</li>
+                                <li><strong>Spread:</strong> Spread things out - more surface means faster drying</li>
+                                <li><strong>Squeeze:</strong> Remove excess water first - less water to dry</li>
+                            </ul>
+                        </div>
+
+                        <div class="historical-box">
+                            <h4>🇮🇳 Dandi March - Freedom and Salt</h4>
+                            <p>In 1930, the British government had made a law that Indians couldn't make their own salt - even from sea water! They had to buy expensive salt with heavy taxes.</p>
+                            <p>Mahatma Gandhi said, "How can a law stop us from using what nature gives us freely?" He walked from Ahmedabad to Dandi seashore in Gujarat to protest against this unfair law.</p>
+
+                            <div class="salt-making">
+                                <h5>How Salt is Made from Sea Water:</h5>
+                                <ol>
+                                    <li>Collect sea water in shallow beds dug in sand</li>
+                                    <li>Let the water dry in the sun for many days</li>
+                                    <li>Water evaporates, leaving salt crystals behind</li>
+                                    <li>Collect the pure white salt from the ground</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="content-section">
+                        <h2>Other Amazing Water Properties</h2>
+                        <div class="experiment-highlight">
+                            <h4>🏃 Racing Drops</h4>
+                            <p>Ayesha tried a fun experiment! She put drops of different liquids on her tiffin box lid and tilted it:</p>
+                            <ul>
+                                <li><strong>Water drops</strong> - Slid down medium fast</li>
+                                <li><strong>Oil drops</strong> - Slid down fastest! Less sticky to the surface</li>
+                                <li><strong>Sugar solution</strong> - Slid slowly, more thick and sticky</li>
+                            </ul>
+                            <p>Different liquids flow at different speeds because they have different "stickiness" (called viscosity).</p>
+                        </div>
+
+                        <div class="soap-experiment">
+                            <h4>🧼 The Floating Soap Case</h4>
+                            <p>When Ayesha dropped the soap case in water, it floated. When she put the soap inside the case, it still floated! Why?</p>
+                            <p>The plastic case had trapped air inside. This air made it light enough to float, even with the soap added!</p>
+                        </div>
+
+                        <div class="summary-box">
+                            <h4>🎓 What We Learned:</h4>
+                            <ul>
+                                <li>Floating and sinking depends on weight, shape, and how spread out something is</li>
+                                <li>Salty water makes things float more easily</li>
+                                <li>Some things dissolve in water, others don't</li>
+                                <li>Water evaporates (turns to vapor) when heated or left in sun</li>
+                                <li>Different liquids have different properties - thickness, stickiness, etc.</li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- AI Tutor Tab -->
+                <div id="tutor-tab" class="tab-content">
+                    <div id="ai-tutor-container"></div>
+                </div>
+
+                <!-- Practice Tab -->
+                <div id="practice-tab" class="tab-content">
+                    <h2>Interactive Water Experiment Demos</h2>
+                    <p>Try these interactive experiments to explore water's amazing properties!</p>
+
+                    <div class="demo-grid">
+                        <div class="demo-card">
+                            <h3>⚖️ Float or Sink Tester</h3>
+                            <p>Test different objects to see if they float or sink in water</p>
+                            <button class="start-demo-btn" onclick="initFloatSinkDemo()">Start Experiment</button>
+                        </div>
+
+                        <div class="demo-card">
+                            <h3>🧂 Salty Water Magic</h3>
+                            <p>Add salt to water and watch objects float that normally sink!</p>
+                            <button class="start-demo-btn" onclick="initSaltyWaterDemo()">Try Salty Water</button>
+                        </div>
+
+                        <div class="demo-card">
+                            <h3>💧 Dissolving Explorer</h3>
+                            <p>Discover what dissolves in water and what doesn't</p>
+                            <button class="start-demo-btn" onclick="initDissolvingDemo()">Explore Dissolving</button>
+                        </div>
+
+                        <div class="demo-card">
+                            <h3>☀️ Evaporation Simulator</h3>
+                            <p>See how water evaporates under different conditions</p>
+                            <button class="start-demo-btn" onclick="initEvaporationDemo()">Watch Evaporation</button>
+                        </div>
+                    </div>
+
+                    <!-- Demo containers will be added here dynamically -->
+                    <div id="floatsink-demo-container"></div>
+                    <div id="salty-demo-container"></div>
+                    <div id="dissolving-demo-container"></div>
+                    <div id="evaporation-demo-container"></div>
+                </div>
+
+                <!-- Test Tab -->
+                <div id="test-tab" class="tab-content">
+                    <div id="quiz-container"></div>
+                </div>
+
+                <!-- My Notes Tab -->
+                <div id="notes-tab" class="tab-content">
+                    <h2>✍️ My Notes - Experiments with Water</h2>
+                    <p>Deepen your understanding with these fascinating insights about water's amazing properties!</p>
+
+                    <div class="story-box">
+                        <h4>🎯 The Big Ideas About Floating and Sinking</h4>
+                        <p>You might think heavy things sink and light things float - but it's way more interesting than that!</p>
+                        <p><strong>Density is the secret!</strong> Density means how much "stuff" (mass) is packed into a space (volume). When something is less dense than water, it floats. When it's more dense, it sinks.</p>
+                        <p><strong>But wait - there's more!</strong> Shape matters too! A solid ball of iron sinks, but a huge iron ship floats. Why? The ship is hollow - it's full of air, making its <em>average</em> density less than water!</p>
+                        <p>Think of it this way: Imagine you have 10 books. If you stack them all in one tight pile, it's hard to carry. But if you spread them out in a big box, it's easier to lift! That's like how spreading weight helps things float.</p>
+                    </div>
+
+                    <div class="experiment-highlight">
+                        <h4>🍳 Why Ayesha's Puri Floated - The Science</h4>
+                        <p>When Ayesha's mother fried puris, something magical happened with science!</p>
+                        <ul>
+                            <li><strong>Flat dough ball:</strong> Dense, heavy, packed tight → Sinks to bottom</li>
+                            <li><strong>Hot oil makes steam:</strong> Water in dough becomes gas (steam)</li>
+                            <li><strong>Steam gets trapped:</strong> Creates air pocket inside puri</li>
+                            <li><strong>Puffed puri:</strong> Same weight, but much bigger volume → Less dense → Floats up!</li>
+                        </ul>
+                        <p><strong>Try at home:</strong> Next time someone makes pooris or bhature, watch carefully! You'll see the exact moment when the steam puffs it up and it flips to float on top.</p>
+                    </div>
+
+                    <div class="info-box special">
+                        <h4>🧊 Ice Floats - Nature's Life-Saving Mystery!</h4>
+                        <p>Water is weird and wonderful! Almost everything gets smaller (denser) when it freezes. But water expands when it becomes ice!</p>
+                        <p><strong>Why this matters for life on Earth:</strong></p>
+                        <ul>
+                            <li>In winter, lake water freezes from the top down (ice floats!)</li>
+                            <li>The ice layer acts like a blanket, keeping water below from freezing</li>
+                            <li>Fish and underwater creatures stay alive under the ice</li>
+                            <li>If ice sank instead, lakes would freeze solid from bottom to top - killing all life!</li>
+                        </ul>
+                        <p>You can prove this: Put an ice cube in a glass of water. It floats with about 90% underwater and 10% above - just like icebergs in the ocean!</p>
+                    </div>
+
+                    <div class="historical-box">
+                        <h4>🌊 The Dead Sea - Floating Without Trying!</h4>
+                        <p>The Dead Sea has 300 grams of salt per liter - that's <strong>10 times saltier than ocean water</strong>!</p>
+                        <p><strong>Why you float so easily:</strong> When you dissolve salt in water, you're adding more "stuff" to the same volume. This makes the water denser. The denser the water, the easier it is for your body to float!</p>
+                        <p><strong>Fun facts:</strong></p>
+                        <ul>
+                            <li>You can sit up in Dead Sea water and read a book!</li>
+                            <li>It's called "dead" because no fish can live in such salty water</li>
+                            <li>The salt is rich in minerals - good for your skin</li>
+                            <li>It's the lowest point on Earth - 430 meters below sea level!</li>
+                        </ul>
+                        <p><strong>Try this experiment:</strong> Fill a glass with water. Add salt, one spoon at a time, and stir. Put an egg or lemon in. At first it sinks, but as you add more salt (making water denser), it will float up!</p>
+                    </div>
+
+                    <div class="think-box">
+                        <h4>🧪 Understanding Dissolving - Where Did It Go?</h4>
+                        <p>When salt dissolves in water, something amazing happens at a tiny, tiny level!</p>
+                        <p><strong>The molecular dance:</strong></p>
+                        <ol>
+                            <li>Salt is made of sodium and chlorine stuck together in a crystal</li>
+                            <li>Water molecules are like tiny magnets - one end is slightly positive, one end is slightly negative</li>
+                            <li>Water molecules surround the salt crystal and pull it apart</li>
+                            <li>Each tiny piece of salt gets surrounded by water molecules</li>
+                            <li>The salt pieces spread out evenly throughout the water - too small to see!</li>
+                        </ol>
+                        <p><strong>Why sugar dissolves faster when:</strong></p>
+                        <ul>
+                            <li><strong>You stir:</strong> Brings fresh water to touch sugar crystals</li>
+                            <li><strong>Water is warm:</strong> Molecules move faster, bump into sugar more</li>
+                            <li><strong>Sugar is powdered:</strong> More surface area for water to attack!</li>
+                        </ul>
+                    </div>
+
+                    <div class="comparison-grid">
+                        <div class="compare-card dissolves">
+                            <h4>✅ Why These Dissolve</h4>
+                            <ul>
+                                <li><strong>Salt (NaCl):</strong> Ionic - water pulls it apart easily</li>
+                                <li><strong>Sugar (sucrose):</strong> Forms bonds with water molecules</li>
+                                <li><strong>Vinegar, lemon juice:</strong> Acids mix molecularly with water</li>
+                                <li><strong>Milk powder:</strong> Contains soluble proteins and lactose</li>
+                            </ul>
+                            <p><em>Rule of thumb: "Like dissolves like" - water dissolves things with similar molecular properties!</em></p>
+                        </div>
+                        <div class="compare-card not-dissolves">
+                            <h4>❌ Why These Don't Dissolve</h4>
+                            <ul>
+                                <li><strong>Oil:</strong> Made of fat molecules that repel water (hydrophobic)</li>
+                                <li><strong>Chalk (calcium carbonate):</strong> Forms strong bonds water can't break</li>
+                                <li><strong>Plastic:</strong> Long polymer chains water can't separate</li>
+                                <li><strong>Sand/Soil:</strong> Made of rocks - way too strong bonds</li>
+                            </ul>
+                            <p><em>These might mix temporarily (like muddy water), but they'll separate or settle out over time.</em></p>
+                        </div>
+                    </div>
+
+                    <div class="process-explanation">
+                        <h4>💨 Evaporation - The Invisible Escape!</h4>
+                        <p>Water molecules are always moving and jiggling. The warmer they are, the faster they move!</p>
+                        <p><strong>How evaporation works:</strong></p>
+                        <ol>
+                            <li>Water molecules at the surface are moving super fast</li>
+                            <li>Some move so fast they break free from other water molecules</li>
+                            <li>They escape into the air as invisible water vapor (gas)</li>
+                            <li>The remaining water slowly gets less and less</li>
+                        </ol>
+                        <p><strong>Why clothes dry faster when you:</strong></p>
+                        <ul>
+                            <li><strong>Put them in sun:</strong> Heat gives molecules energy to escape faster</li>
+                            <li><strong>Hang them outside:</strong> Wind blows away water vapor molecules, making room for more to evaporate</li>
+                            <li><strong>Spread them out:</strong> More surface area = more molecules can escape at once</li>
+                            <li><strong>Squeeze first:</strong> Less water to evaporate = faster drying!</li>
+                        </ul>
+                    </div>
+
+                    <div class="historical-box">
+                        <h4>🇮🇳 Dandi March 1930 - Science Meets Freedom</h4>
+                        <p>Making salt from sea water is pure science - and it became a symbol of India's freedom!</p>
+                        <p><strong>The salt-making process:</strong></p>
+                        <ol>
+                            <li><strong>Collect sea water:</strong> Dig shallow beds (khadi) along the coast</li>
+                            <li><strong>Let sun evaporate water:</strong> Takes 10-15 days in hot sun</li>
+                            <li><strong>Salt crystals form:</strong> As water evaporates, salt concentration increases until it crystallizes</li>
+                            <li><strong>Harvest white salt:</strong> Scrape up pure salt crystals from the ground</li>
+                        </ol>
+                        <p><strong>Gandhi's genius:</strong> He chose salt because EVERYONE needs it - rich or poor, Hindu or Muslim. By making salt from sea water, he showed that nature's gifts should be free, not controlled by unfair laws!</p>
+                        <p>On April 6, 1930, after walking 385 kilometers over 24 days, Gandhi picked up a lump of salt on Dandi beach and said: "With this, I am shaking the foundations of the British Empire."</p>
+                        <p><strong>Think about it:</strong> A simple science process (evaporation) became a powerful tool for freedom!</p>
+                    </div>
+
+                    <div class="experiment-highlight">
+                        <h4>🏃 Viscosity - Why Different Liquids Flow Differently</h4>
+                        <p>When Ayesha raced different drops, she discovered <strong>viscosity</strong> - how thick and sticky a liquid is!</p>
+                        <p><strong>What makes liquids thick?</strong></p>
+                        <ul>
+                            <li><strong>Water:</strong> Small molecules, slide past each other easily → Low viscosity → Flows fast</li>
+                            <li><strong>Oil:</strong> Bigger molecules, but still slippery → Medium viscosity</li>
+                            <li><strong>Honey:</strong> Complex sugars stick together → High viscosity → Flows slowly</li>
+                            <li><strong>Ketchup:</strong> Super thick until you shake it → Changes viscosity!</li>
+                        </ul>
+                        <p><strong>Try this race at home:</strong></p>
+                        <ol>
+                            <li>Get a clean plate or tray</li>
+                            <li>Put it at a slight angle</li>
+                            <li>Release drops of water, oil, honey, and milk at the same time from the top</li>
+                            <li>Watch which one wins the race to the bottom!</li>
+                            <li>Now try warming the honey - it flows faster when warm because molecules move more!</li>
+                        </ol>
+                    </div>
+
+                    <div class="think-box">
+                        <h4>🤔 Critical Thinking Questions</h4>
+                        <ul>
+                            <li><strong>Q:</strong> If you fill a bowl completely with water, then put an ice cube in it, will water overflow when the ice melts? Why or why not?</li>
+                            <li><strong>Hint:</strong> Think about what you learned about ice being less dense than water!</li>
+                        </ul>
+                        <ul>
+                            <li><strong>Q:</strong> Why do we add salt to water when boiling eggs, but it makes them float when there's too much salt?</li>
+                            <li><strong>Think:</strong> A little salt (for flavor) vs. a LOT of salt (for density)</li>
+                        </ul>
+                        <ul>
+                            <li><strong>Q:</strong> Can you make oil dissolve in water? What could you add?</li>
+                            <li><strong>Hint:</strong> Think about dish soap - it's a special molecule that loves both water AND oil!</li>
+                        </ul>
+                        <ul>
+                            <li><strong>Q:</strong> Why does your wet hand dry faster when you wave it in the air?</li>
+                            <li><strong>Answer:</strong> Moving air carries away water vapor molecules, making space for more to evaporate!</li>
+                        </ul>
+                    </div>
+
+                    <div class="activity-box">
+                        <h4>🔬 Try These Home Experiments!</h4>
+                        <p><strong>1. The Amazing Density Tower:</strong></p>
+                        <ul>
+                            <li>Get a clear glass and slowly layer: honey (bottom), dish soap, water, vegetable oil, rubbing alcohol</li>
+                            <li>Each liquid stays separate because they have different densities!</li>
+                            <li>Now drop small objects like raisin, plastic bead, popcorn - they'll stop at different layers!</li>
+                        </ul>
+                        <p><strong>2. Make Your Own Lava Lamp:</strong></p>
+                        <ul>
+                            <li>Fill a clear bottle ¾ with water, add food coloring</li>
+                            <li>Pour vegetable oil to fill the rest (it floats!)</li>
+                            <li>Drop in half an effervescent tablet (like Alka-Seltzer)</li>
+                            <li>Watch colored bubbles rise and fall - oil and water don't mix!</li>
+                        </ul>
+                        <p><strong>3. Disappearing Trick - Dissolving Race:</strong></p>
+                        <ul>
+                            <li>Get 3 glasses of water - one cold, one room temperature, one warm (not hot!)</li>
+                            <li>Drop one sugar cube in each at the exact same time</li>
+                            <li>Watch which dissolves fastest - you're seeing temperature's effect!</li>
+                        </ul>
+                    </div>
+
+                    <div class="summary-box">
+                        <h4>🎓 Key Takeaways - Water Science Wisdom</h4>
+                        <ul>
+                            <li><strong>Density determines floating:</strong> Less dense than water = floats, more dense = sinks</li>
+                            <li><strong>Shape matters:</strong> Hollow objects trap air, reducing average density</li>
+                            <li><strong>Salt makes water denser:</strong> Easier for things to float in salty water</li>
+                            <li><strong>Dissolving is molecular:</strong> Water breaks substances into tiny invisible pieces</li>
+                            <li><strong>Like dissolves like:</strong> Water dissolves things with similar properties</li>
+                            <li><strong>Evaporation is escape:</strong> Fast-moving molecules break free into air</li>
+                            <li><strong>Heat speeds everything:</strong> Dissolving, evaporating, flowing - all faster when warm!</li>
+                            <li><strong>Viscosity = flow resistance:</strong> Different liquids have different thickness</li>
+                        </ul>
+                        <p><strong>Real-world connections:</strong> Ships float, ice protects lakes, we make salt from sea water, and understanding water helps us cook, clean, and even fight for freedom!</p>
+                    </div>
+                </div>
+
+                <a href="index.html" class="back-link">← Back to Chapters</a>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Kalike - Discover Science Through Experiments</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/ai-tutor-experiments.js"></script>
+    <script src="scripts/float-sink-demo.js"></script>
+    <script src="scripts/salty-water-demo.js"></script>
+    <script src="scripts/dissolving-demo.js"></script>
+    <script src="scripts/evaporation-demo.js"></script>
+    <script src="scripts/quiz-experiments.js"></script>
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+
+                // Remove active class from all buttons and tabs
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                // Add active class to clicked button and corresponding tab
+                this.classList.add('active');
+                document.getElementById(targetTab + '-tab').classList.add('active');
+
+                // Initialize content based on tab
+                if (targetTab === 'tutor' && !window.aiTutorInitialized) {
+                    initAITutor();
+                    window.aiTutorInitialized = true;
+                } else if (targetTab === 'test' && !window.quizInitialized) {
+                    initExperimentsQuiz();
+                    window.quizInitialized = true;
+                }
+            });
+        });
+
+        console.log('🔬 Experiments with Water chapter loaded successfully!');
+    </script>
+</body>
+</html>

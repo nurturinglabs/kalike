@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blow Hot, Blow Cold - Grade 5 Science | Kalike</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <!-- Custom Theme Override - Teal Theme -->
+    <style>
+        :root {
+            --primary-color: #3b9b9b !important;
+            --secondary-color: #2c7a7a !important;
+            --accent-color: #4db8b8 !important;
+            --text-dark: #1a202c !important;
+            --text-gray: #4a5568 !important;
+            --light-bg: #f0f9ff !important;
+        }
+
+        body {
+            background: #f8f9fa !important;
+        }
+
+        .chapter-tabs {
+            display: flex;
+            background: white;
+            padding: 0;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: #4a5568;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+        }
+
+        .tab-button:hover {
+            background: #f7fafc;
+        }
+
+        .tab-button.active {
+            background: #3b9b9b;
+            color: white;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .content-section h3 {
+            color: #1a202c;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .story-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            font-style: italic;
+        }
+
+        .story-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+        }
+
+        .info-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .info-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .warning-box h4 {
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+        }
+
+        .experiment-box, .activity-box, .think-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .experiment-box h4, .activity-box h4, .think-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .fact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .fact-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .fact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .fact-card .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .fact-card h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .safety-rules {
+            background: #fef2f2;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .safety-rules h4 {
+            color: #dc2626;
+            margin-bottom: 1rem;
+        }
+
+        .safety-rules ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .safety-rules li {
+            padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+            position: relative;
+            margin: 0.5rem 0;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .safety-rules li::before {
+            content: '⚠️';
+            position: absolute;
+            left: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .process-steps {
+            background: #f7fafc;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .process-step .number {
+            background: #3b9b9b;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 0.75rem 0.75rem 0.75rem 2.5rem;
+            position: relative;
+            margin: 0.5rem 0;
+        }
+
+        .checklist li::before {
+            content: '✓';
+            position: absolute;
+            left: 0.5rem;
+            color: #3b9b9b;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .grid-item {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-left: 3px solid #3b9b9b;
+        }
+
+        .grid-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .grid-item .icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .grid-item h5 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-container {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .demo-placeholder {
+            background: #f7fafc;
+            border: 2px dashed #3b9b9b;
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .use-cases-table {
+            width: 100%;
+            margin: 1.5rem 0;
+        }
+
+        .use-case {
+            background: white;
+            border-left: 4px solid #3b9b9b;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .use-case-situation {
+            font-weight: 600;
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .use-case-action {
+            color: #16a34a;
+            margin-bottom: 0.25rem;
+        }
+
+        .use-case-reason {
+            color: #6b7280;
+            font-size: 0.9rem;
+            font-style: italic;
+        }
+
+        /* My Notes Tab - Clean Formatting */
+        #notes-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        #notes-content .content-section {
+            margin-bottom: 2rem;
+        }
+
+        #notes-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a202c !important;
+            margin: 0 0 0.75rem 0;
+            line-height: 1.3;
+        }
+
+        #notes-content h3 {
+            font-size: 1.375rem;
+            font-weight: 600;
+            color: #1a202c !important;
+            margin: 1.5rem 0 0.75rem 0;
+            line-height: 1.4;
+        }
+
+        #notes-content .story-box,
+        #notes-content .info-box,
+        #notes-content .think-box,
+        #notes-content .activity-box {
+            padding: 1.25rem;
+            margin: 1rem 0;
+            background: #f7fafc !important;
+            border-radius: 8px;
+            border-left: 4px solid #3b9b9b !important;
+        }
+
+        #notes-content p[style*="background"] {
+            background: #f0f9ff !important;
+            padding: 1rem !important;
+            border-radius: 6px !important;
+            margin: 0.75rem 0 !important;
+            border-left: 3px solid #3b9b9b !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="platform-logo-text">🎓</div>
+                    <h1 class="platform-title">Kalike</h1>
+                </div>
+                <nav class="header-nav">
+                    <a href="index.html" class="nav-btn">Home</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chapter Hero -->
+            <div class="chapter-hero" style="background: white; color: #1a202c; padding: 2rem 2rem; text-align: center; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 5px solid #3b9b9b;">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem; color: #1a202c;">💨 Blow Hot, Blow Cold</h1>
+                <p style="font-size: 1rem; color: #4a5568;">Explore breathing, temperature, and the amazing science of hot and cold air!</p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="chapter-tabs">
+                <button class="tab-button active" onclick="switchTab('learn')">📖 Learn</button>
+                <button class="tab-button" onclick="switchTab('notes')">✍️ My Notes</button>
+                <button class="tab-button" onclick="switchTab('tutor')">🤖 AI Tutor</button>
+                <button class="tab-button" onclick="switchTab('practice')">🎮 Practice</button>
+                <button class="tab-button" onclick="switchTab('test')">📝 Test</button>
+            </div>
+
+            <!-- Learn Tab -->
+            <div id="learn-tab" class="tab-content active">
+                <div id="content-container"></div>
+            </div>
+
+            <!-- My Notes Tab -->
+            <div id="notes-tab" class="tab-content">
+                <div id="notes-content"></div>
+            </div>
+
+            <!-- AI Tutor Tab -->
+            <div id="tutor-tab" class="tab-content">
+                <div class="content-section">
+                    <h3>🤖 AI Tutor - Breathing and Air Guide</h3>
+                    <p>Your personal guide to understanding breathing, temperature, and air movement!</p>
+                    <div id="tutor-container"></div>
+                </div>
+            </div>
+
+            <!-- Practice Tab -->
+            <div id="practice-tab" class="tab-content">
+                <div class="content-section">
+                    <h3>🎮 Interactive Demos</h3>
+                    <p>Explore breathing, temperature, and air through interactive experiments!</p>
+                    <div id="demos-container"></div>
+                </div>
+            </div>
+
+            <!-- Test Tab -->
+            <div id="test-tab" class="tab-content">
+                <div class="content-section">
+                    <h3>📝 Chapter Quiz</h3>
+                    <p>Test your knowledge about breathing, temperature, and air!</p>
+                    <div id="quiz-container"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#privacy">Privacy</a>
+                    <a href="#support">Support</a>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2024 Kalike - Making learning interactive and engaging</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module">
+        import { blowHotBlowColdContent } from './content/grades/grade-5/subjects/science/chapters/blow-hot-blow-cold.js';
+
+        let tutorInitialized = false;
+        let demosInitialized = false;
+        let quizInitialized = false;
+        let notesInitialized = false;
+
+        // Tab switching
+        window.switchTab = function(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+
+            // Initialize components on first view
+            if (tabName === 'notes' && !notesInitialized) {
+                renderNotesContent();
+                notesInitialized = true;
+            } else if (tabName === 'tutor' && !tutorInitialized) {
+                initializeTutor();
+                tutorInitialized = true;
+            } else if (tabName === 'practice' && !demosInitialized) {
+                initializeDemos();
+                demosInitialized = true;
+            } else if (tabName === 'test' && !quizInitialized) {
+                initializeQuiz();
+                quizInitialized = true;
+            }
+        };
+
+        // Render Learn content
+        function renderLearnContent() {
+            const container = document.getElementById('content-container');
+
+            blowHotBlowColdContent.sections.forEach(section => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'content-section';
+                sectionDiv.id = section.id;
+
+                let html = `<h3>${section.title}</h3>`;
+
+                section.content.forEach(item => {
+                    if (item.type === 'text') {
+                        html += `<p>${item.text}</p>`;
+                    } else if (item.type === 'story-box') {
+                        html += `
+                            <div class="story-box">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'info-box') {
+                        html += `
+                            <div class="info-box">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'highlight-box') {
+                        html += `
+                            <div class="highlight-box">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'warning-box') {
+                        html += `
+                            <div class="warning-box">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'experiment-box' || item.type === 'activity-box') {
+                        html += `
+                            <div class="${item.type}">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'question-box') {
+                        html += `
+                            <div class="question-box">
+                                <p><strong>🤔 ${item.question}</strong></p>
+                                ${item.hint ? `<p style="margin-top: 0.5rem; font-style: italic; color: #6366f1;">💡 Hint: ${item.hint}</p>` : ''}
+                            </div>
+                        `;
+                    } else if (item.type === 'fact-cards') {
+                        html += '<div class="fact-grid">';
+                        item.facts.forEach(fact => {
+                            html += `
+                                <div class="fact-card">
+                                    <div class="icon">${fact.icon}</div>
+                                    <h4>${fact.label}</h4>
+                                    <p><strong>${fact.value}</strong></p>
+                                </div>
+                            `;
+                        });
+                        html += '</div>';
+                    } else if (item.type === 'safety-rules') {
+                        html += `
+                            <div class="safety-rules">
+                                <h4>${item.title}</h4>
+                                <ul>
+                                    ${item.rules.map(rule => `<li>${rule}</li>`).join('')}
+                                </ul>
+                            </div>
+                        `;
+                    } else if (item.type === 'process') {
+                        html += `
+                            <div class="process-steps">
+                                <h4>${item.title}</h4>
+                                ${item.steps.map(step => `
+                                    <div class="process-step">
+                                        <div class="number">${step.step}</div>
+                                        <div>
+                                            <strong>${step.title}</strong>
+                                            <p>${step.description}</p>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        `;
+                    } else if (item.type === 'checklist') {
+                        html += `<h4>${item.title}</h4><ul class="checklist">`;
+                        item.items.forEach(li => {
+                            html += `<li>${li}</li>`;
+                        });
+                        html += '</ul>';
+                    } else if (item.type === 'grid') {
+                        html += '<div class="grid">';
+                        item.items.forEach(gridItem => {
+                            html += `
+                                <div class="grid-item">
+                                    <div class="icon">${gridItem.icon}</div>
+                                    <h5>${gridItem.title}</h5>
+                                    <p>${gridItem.description}</p>
+                                </div>
+                            `;
+                        });
+                        html += '</div>';
+                    } else if (item.type === 'use-cases') {
+                        html += '<div class="use-cases-table">';
+                        item.cases.forEach(useCase => {
+                            html += `
+                                <div class="use-case">
+                                    <div class="use-case-situation">${useCase.situation}</div>
+                                    <div class="use-case-action">→ ${useCase.action}</div>
+                                    <div class="use-case-reason">${useCase.reason}</div>
+                                </div>
+                            `;
+                        });
+                        html += '</div>';
+                    }
+                });
+
+                sectionDiv.innerHTML = html;
+                container.appendChild(sectionDiv);
+            });
+        }
+
+        // Render My Notes content
+        function renderNotesContent() {
+            const container = document.getElementById('notes-content');
+            container.innerHTML = `
+                <div class="content-section">
+                    <h2>✍️ My Amazing Discoveries About Breathing!</h2>
+                    <p style="font-style: italic; color: #0284c7; font-size: 1.1em;">
+                        Wow! I just learned that my breath can be both hot AND cold! Let me tell you what blew my mind...
+                    </p>
+                </div>
+
+                <div class="content-section">
+                    <h3>🌬️ The Magic Trick Your Mouth Can Do!</h3>
+                    <div class="story-box">
+                        <p>Here's something SUPER COOL: Try this right now!</p>
+                        <ol style="font-size: 1.1em; line-height: 1.8;">
+                            <li>Open your mouth wide and say "HAAAAA" on your palm 🌡️ → Feels HOT!</li>
+                            <li>Now make your lips small (like whistling) and blow "HOOOO" on your palm ❄️ → Feels COLD!</li>
+                        </ol>
+                        <p><strong>Wait... WHAT?! 🤯</strong></p>
+                        <p>Same air. Same lungs. Same breath. But ONE feels hot and ONE feels cold!</p>
+
+                        <p style="background: #e0f2fe; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🔬 Here's the secret science:</strong><br><br>
+                            When you say "HAAA" with wide mouth → Air comes out SLOWLY → Breath is warm (around 37°C - your body temperature!)<br><br>
+                            When you blow "HOOO" with tiny lips → Air comes out FAST → Fast air evaporates moisture on your skin → Evaporation needs heat → Takes heat from your skin → Feels COLD!
+                        </p>
+
+                        <p>💡 It's like how you feel cool when you step out of a swimming pool! Water evaporates from your skin and cools you down!</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🫁 Your Lungs Are AMAZING Machines!</h3>
+                    <div class="info-box">
+                        <p>Did you know you breathe about <strong>20,000 times</strong> every single day? And you do it without even thinking!</p>
+
+                        <p><strong>Cool Facts About Your Breathing:</strong></p>
+                        <ul style="font-size: 1.05em; line-height: 1.8;">
+                            <li>🏃 When you RUN → You breathe 30-40 times per minute (fast!)</li>
+                            <li>🚶 When you WALK → You breathe 15-20 times per minute (normal)</li>
+                            <li>😴 When you SLEEP → You breathe 12-15 times per minute (slow and peaceful)</li>
+                            <li>🧘 When you're CALM → You breathe even slower and deeper</li>
+                        </ul>
+
+                        <p style="background: #dbeafe; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🎮 Try This Game:</strong><br>
+                            Count how many breaths you take in 1 minute while sitting still. Then jump up and down 20 times and count again! See the difference? Your body is SO SMART - it knows when you need more air!
+                        </p>
+
+                        <p><strong>Why does this happen?</strong></p>
+                        <p>When you exercise, your muscles need more oxygen to make energy. Your brain automatically tells your lungs "BREATHE FASTER!" to get more oxygen. You don't even have to think about it! 🧠➡️🫁</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🎺 Making Music and Sounds with Air!</h3>
+                    <div class="story-box">
+                        <p>Remember the story about Dr. Zakir Hussain playing the tabla and blowing into the mizrab? Air is MAGICAL for making sounds!</p>
+
+                        <p><strong>Think about all these things that need YOUR BREATH:</strong></p>
+                        <ul style="font-size: 1.05em;">
+                            <li>🎵 <strong>Flute</strong> - Blow gently, beautiful music comes out!</li>
+                            <li>🎺 <strong>Trumpet</strong> - Blow with buzzing lips, loud sounds!</li>
+                            <li>🎪 <strong>Balloon</strong> - Fill it with your breath, then let it zoom around the room!</li>
+                            <li>🕯️ <strong>Candle</strong> - One focused blow and the flame goes out!</li>
+                            <li>🗣️ <strong>Your voice</strong> - Air passing through your vocal cords lets you TALK, SING, SHOUT!</li>
+                        </ul>
+
+                        <p style="background: #fef3c7; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🎨 Fun Experiment:</strong><br>
+                            Make a "paper snake" (spiral cut from paper) and hold it above a warm light bulb. Watch it spin! The warm air rises and makes it dance! This is the same reason hot air balloons float up! 🎈
+                        </p>
+
+                        <p><strong>The Science:</strong> Warm air is lighter than cold air, so it rises up! That's why:</p>
+                        <ul>
+                            <li>Smoke goes UP from a candle 🕯️⬆️</li>
+                            <li>Hot air balloons float UP 🎈⬆️</li>
+                            <li>Your paper snake spins when warm air rises ⬆️</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🌡️ Temperature Adventures!</h3>
+                    <div class="think-box">
+                        <p>Temperature is all around us, and it's SO interesting!</p>
+
+                        <p><strong>🧊 Ice Cream Challenge:</strong></p>
+                        <p>Why does ice cream melt faster on a hot day? Because heat from the air moves INTO the cold ice cream! Heat always moves from HOT to COLD places.</p>
+
+                        <p><strong>☕ Hot Chocolate Mystery:</strong></p>
+                        <p>Why does hot chocolate cool down after some time? Because heat from the hot chocolate moves OUT into the cooler air! Same rule!</p>
+
+                        <p style="background: #fecaca; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🔥 Super Important Safety Tip!</strong><br>
+                            NEVER blow on hot oil or fire in a pan! Why?<br><br>
+                            When you blow on a candle → Small flame, your breath easily pushes it out ✅<br><br>
+                            When you blow on hot oil/big fire → The fast air spreads the fire and oil everywhere! Very dangerous! ❌<br><br>
+                            Instead, put a lid on the pan to cut off oxygen. No oxygen = Fire stops! 🛡️
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🌬️ Air Pressure is Like Invisible Magic!</h3>
+                    <div class="info-box">
+                        <p>You can't see air, but it's EVERYWHERE and it can PUSH things!</p>
+
+                        <p><strong>🎪 Cool Experiments You Can Try:</strong></p>
+
+                        <p><strong>1. The Uncrushable Bottle:</strong></p>
+                        <p>Fill a plastic bottle with water. Close the cap TIGHT. Now try to squeeze it... It's hard! Why? The air inside is pushing back! Open the cap and squeeze again - much easier! The air escaped!</p>
+
+                        <p><strong>2. The Straw Challenge:</strong></p>
+                        <p>Put a straw in water. Put your finger on the top hole. Lift the straw - water doesn't fall! Why? Air pressure from below holds the water up! When you remove your finger, air gets in from top, and water falls!</p>
+
+                        <p><strong>3. The Paper That Won't Fall:</strong></p>
+                        <p>Fill a glass completely with water. Put a card on top. Turn it upside down (over a sink!). The card stays! Air pressure from below holds it!</p>
+
+                        <p style="background: #d1fae5; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🌍 Mind-Blowing Fact:</strong><br>
+                            Right now, the air around you is pressing on your body with the weight of a small car! But you don't feel squashed because the air inside your body is pushing out with equal force! It's balanced! ⚖️
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🏃 Why Do We Breathe Faster When We Run?</h3>
+                    <div class="story-box">
+                        <p>Your body is like a super-smart machine that knows exactly what it needs!</p>
+
+                        <p><strong>Here's what happens step-by-step:</strong></p>
+                        <ol style="font-size: 1.05em; line-height: 1.8;">
+                            <li>🏃 You start running</li>
+                            <li>💪 Your leg muscles work harder</li>
+                            <li>⚡ Muscles need MORE energy to keep moving</li>
+                            <li>🔥 To make energy, muscles need OXYGEN (from air)</li>
+                            <li>🫁 Your brain sends a signal: "BREATHE FASTER!"</li>
+                            <li>❤️ Your heart also beats faster to pump oxygen-rich blood to muscles</li>
+                            <li>😮‍💨 You breathe faster and deeper automatically!</li>
+                        </ol>
+
+                        <p>It's teamwork! Your brain, lungs, heart, and muscles all work together! 🧠+🫁+❤️+💪 = Amazing You!</p>
+
+                        <p style="background: #e0e7ff; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🤔 Think About This:</strong><br>
+                            Athletes train their bodies to use oxygen better. That's why they can run longer without getting tired! Olympic runners can run FAST for a long time because their hearts and lungs are super efficient! 🏅
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🎯 Real-Life Uses of Hot & Cold Air</h3>
+                    <div class="activity-box">
+                        <p><strong>Understanding hot and cold air helps us in SO many ways:</strong></p>
+
+                        <p><strong>❄️ Air Conditioners:</strong></p>
+                        <p>They blow COLD air into your room. Cold air is heavier, so it sinks down and cools the whole room! That's why AC vents are up high on walls!</p>
+
+                        <p><strong>🔥 Heaters:</strong></p>
+                        <p>They make WARM air. Warm air is lighter, so it rises up and spreads around the room! That's why heaters work better when placed low!</p>
+
+                        <p><strong>🍕 Pizza Ovens:</strong></p>
+                        <p>Hot air inside cooks the pizza! The air is REALLY hot (like 300°C!) and it cooks the pizza evenly from all sides!</p>
+
+                        <p><strong>🏔️ Mountains & Weather:</strong></p>
+                        <p>Warm air rises up mountains. As it goes higher, it cools down. Cool air can't hold as much water, so it rains! That's why one side of a mountain is green (rainy) and the other side can be dry!</p>
+
+                        <p><strong>🌊 Sea Breeze:</strong></p>
+                        <p>During day: Land gets hot → Air above land rises → Cool air from sea rushes in → You feel cool breeze at the beach! 😎<br>
+                        During night: Sea is warmer → Air rises from sea → Breeze blows from land to sea!</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🔍 Questions That Made Me Curious...</h3>
+                    <div class="think-box">
+                        <p><strong>1.</strong> If I breathe out carbon dioxide (which plants need), and plants breathe out oxygen (which I need), are we best friends with trees? 🌳🤝👤</p>
+
+                        <p><strong>2.</strong> Why can't we breathe underwater like fish? Fish have gills that take oxygen FROM water. We have lungs that take oxygen FROM air. Different tools for different homes! 🐠</p>
+
+                        <p><strong>3.</strong> Can we run out of air on Earth? Not really! Plants make oxygen, we make carbon dioxide, plants use carbon dioxide to make oxygen - it's a perfect cycle! But if we cut all trees... uh oh! 😰 That's why we must protect forests!</p>
+
+                        <p><strong>4.</strong> Why do we yawn? Scientists think it's to get more oxygen or to cool down our brain! When you're tired or bored, your brain needs a fresh oxygen boost! 🥱</p>
+
+                        <p><strong>5.</strong> How do astronauts breathe in space? They carry oxygen tanks! There's no air in space, so they need to bring their own. That's why spacesuits are so important! 🚀</p>
+
+                        <p><strong>6.</strong> Why does my breath make fog on a cold day? Your breath has water vapor (invisible). When it hits cold air, the water vapor turns into tiny water droplets you CAN see - that's the fog! Same reason bathroom mirrors fog up after a hot shower! 🌫️</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🎮 Fun Challenges to Try at Home!</h3>
+                    <div class="activity-box">
+                        <p><strong>🎯 Challenge 1: Breath Power Test</strong></p>
+                        <p>Line up 5 candles (with adult supervision!). Can you blow them all out with ONE breath? Try from different distances! (Stay safe - tie back hair, no loose clothes!)</p>
+
+                        <p><strong>🎯 Challenge 2: Hot vs Cold Race</strong></p>
+                        <p>Put ice cube on two plates. Blow hot breath (HAAA) on one, cold breath (HOOO) on the other. Which melts faster? (Spoiler: Hot breath wins!)</p>
+
+                        <p><strong>🎯 Challenge 3: Breath Hold Competition</strong></p>
+                        <p>How long can you hold your breath while sitting still? Now try after jumping 10 times. Is it easier or harder? Why? (Hint: Your body needs oxygen after exercise!)</p>
+
+                        <p><strong>🎯 Challenge 4: Straw Music</strong></p>
+                        <p>Cut the end of a straw into a V-shape. Blow into it hard. It makes a funny sound! You're making the straw vibrate - same idea as instruments!</p>
+
+                        <p><strong>🎯 Challenge 5: Bubble Science</strong></p>
+                        <p>Blow bubbles! Notice how they float? Your breath is warm, so bubbles rise! When they cool down, they fall. It's a mini hot-air balloon! 🫧</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>💎 What I Learned That Changed How I See The World</h3>
+                    <div class="story-box" style="background: linear-gradient(135deg, #0ea5e9, #0284c7); color: white; padding: 25px;">
+                        <p style="font-size: 1.2em; margin: 0;"><strong>Every breath is a miracle! 🌟</strong></p>
+
+                        <p style="margin-top: 15px;">Think about it:</p>
+                        <ul style="margin-top: 15px; line-height: 1.8;">
+                            <li>The same air you breathe was breathed by dinosaurs millions of years ago! 🦕</li>
+                            <li>Every breath connects you to trees that made that oxygen 🌳</li>
+                            <li>Your body automatically adjusts your breathing whether you're sleeping, playing, or studying - without you thinking about it! 🤯</li>
+                            <li>Air is invisible, but it's POWERFUL - it can make sounds, move objects, cool you down, warm you up!</li>
+                        </ul>
+
+                        <p style="margin-top: 15px; font-size: 1.1em;">The next time you blow on hot soup to cool it, or blow up a balloon for a party, or watch a kite fly in the wind...</p>
+
+                        <p style="margin-top: 15px; font-style: italic; font-size: 1.15em;"><strong>Remember: You're seeing SCIENCE in action!</strong> 🔬✨</p>
+
+                        <p style="margin-top: 15px;">And the coolest part? You don't need fancy equipment. Your own breath, your own lungs, your own body - they're already the most amazing science lab ever! 🧪💙</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize AI Tutor
+        function initializeTutor() {
+            const container = document.getElementById('tutor-container');
+            const script = document.createElement('script');
+            script.src = 'scripts/ai-tutor-breath.js';
+            script.onload = () => {
+                if (window.initializeBreathTutor) {
+                    window.initializeBreathTutor();
+                }
+            };
+            document.body.appendChild(script);
+        }
+
+        // Initialize Demos
+        function initializeDemos() {
+            const container = document.getElementById('demos-container');
+
+            blowHotBlowColdContent.demos.forEach(demo => {
+                const demoDiv = document.createElement('div');
+                demoDiv.className = 'demo-container';
+                demoDiv.innerHTML = `
+                    <h4>${demo.title}</h4>
+                    <p>${demo.description}</p>
+                    <div class="demo-placeholder" id="${demo.id}">
+                        <p>Loading demo...</p>
+                    </div>
+                `;
+                container.appendChild(demoDiv);
+            });
+
+            // Load demo scripts
+            const demoScripts = [
+                'scripts/breath-temperature-demo.js',
+                'scripts/breathing-simulator-demo.js',
+                'scripts/paper-snake-demo.js',
+                'scripts/musical-breath-demo.js'
+            ];
+
+            demoScripts.forEach(src => {
+                const script = document.createElement('script');
+                script.src = src;
+                document.body.appendChild(script);
+            });
+        }
+
+        // Initialize Quiz
+        function initializeQuiz() {
+            const script = document.createElement('script');
+            script.src = 'scripts/quiz-breath.js';
+            document.body.appendChild(script);
+        }
+
+        // Initialize on load
+        renderLearnContent();
+    </script>
+</body>
+</html>

@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What if it Finishes...? - Grade 5 Science | Kalike</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <!-- Custom Theme Override - Teal Theme -->
+    <style>
+        :root {
+            --primary-color: #3b9b9b !important;
+            --secondary-color: #2c7a7a !important;
+            --accent-color: #4db8b8 !important;
+            --text-dark: #1a202c !important;
+            --text-gray: #4a5568 !important;
+            --light-bg: #f0f9ff !important;
+        }
+
+        body {
+            background: #f8f9fa !important;
+        }
+
+        .chapter-tabs {
+            display: flex;
+            background: white;
+            padding: 0;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: #4a5568;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+        }
+
+        .tab-button:hover {
+            background: #f7fafc;
+        }
+
+        .tab-button.active {
+            background: #3b9b9b;
+            color: white;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .content-section h3 {
+            color: #1a202c;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .story-box, .story-card {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .story-box h4, .story-card h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .info-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .highlight-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .highlight-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .warning-box {
+            background: #fef2f2;
+            border-left: 4px solid #dc2626;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .warning-box h4 {
+            color: #dc2626;
+            margin-bottom: 0.5rem;
+        }
+
+        .experiment-box, .activity-box, .think-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .experiment-box h4, .activity-box h4, .think-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .question-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .fact-grid, .tradition-grid, .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .fact-card, .tradition-card, .grid-item, .sense-card, .comparison-card, .scenario-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .fact-card:hover, .tradition-card:hover, .grid-item:hover, .sense-card:hover, .comparison-card:hover, .scenario-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .fact-card h4, .tradition-card h4, .grid-item h5, .sense-card h4, .comparison-card h4, .scenario-card h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .safety-rules {
+            background: #fef2f2;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .process-steps {
+            background: #f7fafc;
+            padding: 2rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .process-step .number {
+            background: #3b9b9b;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .checklist li::before {
+            color: #3b9b9b;
+        }
+
+        .demo-container {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .demo-placeholder {
+            background: #f7fafc;
+            border: 2px dashed #3b9b9b;
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin: 1rem 0;
+        }
+
+        .use-case, .historical-quote, .quote-box {
+            background: white;
+            border-left: 4px solid #3b9b9b;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .use-case-situation {
+            color: #3b9b9b;
+        }
+
+        /* My Notes Tab - Clean Formatting */
+        #notes-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        #notes-content .content-section {
+            margin-bottom: 2rem;
+        }
+
+        #notes-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a202c !important;
+            margin: 0 0 0.75rem 0;
+            line-height: 1.3;
+        }
+
+        #notes-content h3 {
+            font-size: 1.375rem;
+            font-weight: 600;
+            color: #1a202c !important;
+            margin: 1.5rem 0 0.75rem 0;
+            line-height: 1.4;
+        }
+
+        #notes-content .story-box,
+        #notes-content .info-box,
+        #notes-content .think-box,
+        #notes-content .activity-box {
+            padding: 1.25rem;
+            margin: 1rem 0;
+            background: #f7fafc !important;
+            border-radius: 8px;
+            border-left: 4px solid #3b9b9b !important;
+        }
+
+        #notes-content p[style*="background"] {
+            background: #f0f9ff !important;
+            padding: 1rem !important;
+            border-radius: 6px !important;
+            margin: 0.75rem 0 !important;
+            border-left: 3px solid #3b9b9b !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="platform-logo-text">🎓</div>
+                    <h1 class="platform-title">Kalike</h1>
+                </div>
+                <nav class="header-nav">
+                    <a href="index.html" class="nav-btn">Home</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Chapter Hero -->
+            <div class="chapter-hero" style="background: white; color: #1a202c; padding: 2rem 2rem; text-align: center; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 5px solid #3b9b9b;">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">⛽ What if it Finishes...?</h1>
+                <p style="font-size: 1rem; opacity: 0.95;">Discover fuel conservation, petroleum resources, and sustainable energy</p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="chapter-tabs">
+                <button class="tab-button active" onclick="switchTab('learn')">📖 Learn</button>
+                <button class="tab-button" onclick="switchTab('tutor')">🤖 AI Tutor</button>
+                <button class="tab-button" onclick="switchTab('practice')">🎮 Practice</button>
+                <button class="tab-button" onclick="switchTab('test')">📝 Test</button>
+                <button class="tab-button" onclick="switchTab('notes')">✍️ My Notes</button>
+            </div>
+
+            <!-- Learn Tab -->
+            <div id="learn-tab" class="tab-content active">
+                <div id="content-container"></div>
+            </div>
+
+            <!-- AI Tutor Tab -->
+            <div id="tutor-tab" class="tab-content">
+                <div class="content-section">
+                    <h3>🤖 AI Tutor - Fuel Conservation Guide</h3>
+                    <p>Your personal guide to understanding fuel conservation and sustainable energy!</p>
+                    <div id="tutor-container"></div>
+                </div>
+            </div>
+
+            <!-- Practice Tab -->
+            <div id="practice-tab" class="tab-content">
+                <div class="content-section">
+                    <h3>🎮 Interactive Demos</h3>
+                    <p>Explore fuel consumption, pollution, and conservation through interactive simulations!</p>
+                    <div id="demos-container"></div>
+                </div>
+            </div>
+
+            <!-- Test Tab -->
+            <div id="test-tab" class="tab-content">
+                <div class="content-section">
+                    <h3>📝 Chapter Quiz</h3>
+                    <p>Test your knowledge about fuel conservation and petroleum!</p>
+                    <div id="quiz-container"></div>
+                </div>
+            </div>
+
+            <!-- My Notes Tab -->
+            <div id="notes-tab" class="tab-content">
+                <h2>✍️ My Notes - What If It Finishes?</h2>
+                <p>Understand petroleum, conservation, and our energy future!</p>
+
+                <div class="info-box" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #d97706; margin: 1.5rem 0;">
+                    <h4 style="color: #92400e; margin-top: 0;">🛢️ Petroleum - Ancient Sunlight in a Bottle!</h4>
+                    <p>Petroleum is literally energy from the sun, stored millions of years ago! Here's the amazing story:</p>
+                    <p><strong>How it formed (over 100-300 million years!):</strong></p>
+                    <ol>
+                        <li><strong>Ancient seas:</strong> Tiny ocean plants (plankton) and animals lived in ancient oceans</li>
+                        <li><strong>Death and burial:</strong> When they died, they sank to the ocean floor</li>
+                        <li><strong>Layers upon layers:</strong> Sand and mud covered them, layer after layer, for millions of years</li>
+                        <li><strong>Pressure and heat:</strong> Weight of rocks created enormous pressure and heat (50-100°C)</li>
+                        <li><strong>Chemical transformation:</strong> Under these extreme conditions, organic material slowly turned into petroleum</li>
+                        <li><strong>Migration:</strong> Oil moved through porous rocks until trapped under impermeable rock layers</li>
+                    </ol>
+                    <p><strong>Why it's non-renewable:</strong> It took 100+ MILLION years to form. We're using it in just a few hundred years. Once it's gone, we'd have to wait millions more years for nature to make more!</p>
+                    <p><strong>Fun fact:</strong> Petroleum literally means "rock oil" (petra = rock, oleum = oil in Latin)</p>
+                </div>
+
+                <div class="uses-box" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #3b82f6; margin: 1.5rem 0;">
+                    <h4 style="color: #1e40af; margin-top: 0;">🏭 Petroleum Products - Way More Than Just Fuel!</h4>
+                    <p>When crude oil is refined, it creates HUNDREDS of products:</p>
+                    <p><strong>Transportation Fuels:</strong></p>
+                    <ul>
+                        <li>⛽ <strong>Petrol (Gasoline):</strong> Cars, motorcycles, scooters</li>
+                        <li>🚛 <strong>Diesel:</strong> Trucks, buses, trains, ships, some cars</li>
+                        <li>✈️ <strong>Aviation fuel:</strong> Airplanes and jets</li>
+                        <li>🔥 <strong>Kerosene:</strong> Cooking (some rural areas), jet fuel, heating</li>
+                    </ul>
+                    <p><strong>Home & Cooking:</strong></p>
+                    <ul>
+                        <li>🍳 <strong>LPG (Cooking Gas):</strong> The gas cylinder in your kitchen!</li>
+                        <li>🕯️ <strong>Wax:</strong> Candles, polish, cosmetics</li>
+                    </ul>
+                    <p><strong>Everyday Products (Petrochemicals):</strong></p>
+                    <ul>
+                        <li>🧴 <strong>Plastics:</strong> Bottles, bags, toys, containers, phone cases</li>
+                        <li>🎨 <strong>Paints & Varnishes:</strong> Wall paint, wood finish</li>
+                        <li>🧪 <strong>Detergents & Soaps:</strong> Cleaning products</li>
+                        <li>💊 <strong>Medicines:</strong> Aspirin, antibiotics (many use petroleum derivatives)</li>
+                        <li>👕 <strong>Synthetic fabrics:</strong> Polyester, nylon, acrylic</li>
+                        <li>🎾 <strong>Rubber products:</strong> Tires, shoes, sports equipment</li>
+                        <li>💄 <strong>Cosmetics:</strong> Lipstick, lotions, perfumes</li>
+                    </ul>
+                    <p><strong>Look around challenge:</strong> Find 10 items in your room made from petroleum. You'll be surprised how many there are!</p>
+                </div>
+
+                <div class="crisis-box" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #ef4444; margin: 1.5rem 0;">
+                    <h4 style="color: #991b1b; margin-top: 0;">⚠️ The Crisis - Why "What If It Finishes?" Matters</h4>
+                    <p><strong>Fossil fuels are running out:</strong></p>
+                    <ul>
+                        <li>At current usage rates, proven oil reserves might last only 40-50 more years</li>
+                        <li>Natural gas: ~50-60 years</li>
+                        <li>Coal: ~100-150 years</li>
+                    </ul>
+                    <p><strong>Rising prices:</strong> As oil becomes scarcer, prices increase. This affects:</p>
+                    <ul>
+                        <li>💰 Transportation costs (bus, train, airplane tickets)</li>
+                        <li>🍅 Food prices (farming equipment, transport needs fuel)</li>
+                        <li>📦 Product costs (manufacturing and shipping use petroleum)</li>
+                        <li>⚡ Electricity (some power plants use oil/gas)</li>
+                    </ul>
+                    <p><strong>Environmental impact:</strong></p>
+                    <ul>
+                        <li>🌡️ <strong>Climate change:</strong> Burning fossil fuels releases CO₂, warming the planet</li>
+                        <li>🏭 <strong>Air pollution:</strong> Vehicle exhaust causes smog, respiratory problems</li>
+                        <li>🌊 <strong>Oil spills:</strong> Devastating to marine life and coastlines</li>
+                        <li>⛰️ <strong>Habitat destruction:</strong> Drilling disrupts ecosystems</li>
+                    </ul>
+                    <p><strong>Dependence danger:</strong> Countries without oil depend on others, creating political tensions and economic vulnerability.</p>
+                </div>
+
+                <div class="conservation-box" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #10b981; margin: 1.5rem 0;">
+                    <h4 style="color: #065f46; margin-top: 0;">💚 Fuel Conservation - Every Drop Counts!</h4>
+                    <p><strong>Simple ways YOU can help:</strong></p>
+                    <p><strong>Transportation choices:</strong></p>
+                    <ul>
+                        <li>🚶 <strong>Walk or cycle:</strong> For short distances (healthier too!)</li>
+                        <li>🚌 <strong>Public transport:</strong> One bus replaces 30-40 cars!</li>
+                        <li>🚗 <strong>Carpool:</strong> Share rides with friends, neighbors</li>
+                        <li>🛴 <strong>Combine trips:</strong> Do multiple errands in one journey</li>
+                    </ul>
+                    <p><strong>At home:</strong></p>
+                    <ul>
+                        <li>💡 <strong>Save electricity:</strong> Turn off lights/fans/AC when not needed (electricity often uses fossil fuels)</li>
+                        <li>🔥 <strong>Efficient cooking:</strong> Use pressure cooker (saves LPG), keep lids on pots</li>
+                        <li>♻️ <strong>Reduce plastic use:</strong> Carry cloth bags, use steel bottles (plastic = petroleum)</li>
+                        <li>🌡️ <strong>Smart heating/cooling:</strong> Dress appropriately instead of always using AC/heater</li>
+                    </ul>
+                    <p><strong>Spread awareness:</strong></p>
+                    <ul>
+                        <li>📢 Tell family about fuel conservation</li>
+                        <li>✅ Remind parents to switch off car engine at long red lights</li>
+                        <li>🎒 Reduce, reuse, recycle plastic items</li>
+                    </ul>
+                </div>
+
+                <div class="alternatives-box" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #6366f1; margin: 1.5rem 0;">
+                    <h4 style="color: #3730a3; margin-top: 0;">🌞 Alternative Energy - The Future Is Bright!</h4>
+                    <p><strong>Renewable Energy Sources (will never run out!):</strong></p>
+                    <p><strong>1. Solar Power ☀️</strong></p>
+                    <ul>
+                        <li>Captures sunlight using solar panels</li>
+                        <li>Powers homes, water heaters, street lights</li>
+                        <li><strong>Pros:</strong> Unlimited, no pollution, free after installation</li>
+                        <li><strong>Cons:</strong> Expensive setup, doesn't work at night without batteries</li>
+                    </ul>
+                    <p><strong>2. Wind Energy 💨</strong></p>
+                    <ul>
+                        <li>Wind turbines convert wind into electricity</li>
+                        <li>Large wind farms generate massive power</li>
+                        <li><strong>Pros:</strong> Clean, renewable, low running costs</li>
+                        <li><strong>Cons:</strong> Only works where it's windy, can affect birds</li>
+                    </ul>
+                    <p><strong>3. Hydroelectric Power 💧</strong></p>
+                    <ul>
+                        <li>Dams use flowing water to generate electricity</li>
+                        <li>India has many hydro plants (Bhakra Nangal, Tehri)</li>
+                        <li><strong>Pros:</strong> Reliable, large-scale, also helps irrigation</li>
+                        <li><strong>Cons:</strong> Displaces communities, affects river ecosystems</li>
+                    </ul>
+                    <p><strong>4. CNG (Compressed Natural Gas) 🚕</strong></p>
+                    <ul>
+                        <li>Cleaner than petrol/diesel</li>
+                        <li>Many buses, autos, taxis use CNG</li>
+                        <li><strong>Pros:</strong> Less pollution, cheaper than petrol</li>
+                        <li><strong>Cons:</strong> Still a fossil fuel (will run out eventually)</li>
+                    </ul>
+                    <p><strong>5. Electric Vehicles (EVs) 🔋</strong></p>
+                    <ul>
+                        <li>Run on batteries, no petrol/diesel needed</li>
+                        <li>Growing rapidly - Tesla, Tata Nexon EV, Ola scooters</li>
+                        <li><strong>Pros:</strong> Zero direct emissions, quiet, low running costs</li>
+                        <li><strong>Cons:</strong> Expensive, need charging infrastructure</li>
+                    </ul>
+                    <p><strong>6. Biofuels 🌾</strong></p>
+                    <ul>
+                        <li>Made from plants, crops, agricultural waste</li>
+                        <li>Ethanol (from sugarcane) mixed in petrol in India</li>
+                        <li><strong>Pros:</strong> Renewable, uses waste products</li>
+                        <li><strong>Cons:</strong> Can compete with food crops for land</li>
+                    </ul>
+                </div>
+
+                <div class="action-box" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0;">
+                    <h4 style="color: #9f1239; margin-top: 0;">✅ 30-Day Fuel Conservation Challenge!</h4>
+                    <p><strong>Week 1: Transportation</strong></p>
+                    <ul>
+                        <li>Walk/cycle to nearby places instead of taking vehicle</li>
+                        <li>Count how many car trips your family combines into one</li>
+                        <li>Track: How many kilometers did you save?</li>
+                    </ul>
+                    <p><strong>Week 2: Electricity</strong></p>
+                    <ul>
+                        <li>Turn off lights, fans when leaving room</li>
+                        <li>Unplug chargers when not in use</li>
+                        <li>Use natural light during daytime</li>
+                        <li>Track: How much did your electricity bill reduce?</li>
+                    </ul>
+                    <p><strong>Week 3: Plastic Reduction</strong></p>
+                    <ul>
+                        <li>Use cloth bags for shopping</li>
+                        <li>Carry steel water bottle</li>
+                        <li>Avoid single-use plastics</li>
+                        <li>Track: How many plastic items did you refuse?</li>
+                    </ul>
+                    <p><strong>Week 4: Spread Awareness</strong></p>
+                    <ul>
+                        <li>Teach 5 people about fuel conservation</li>
+                        <li>Make a poster about alternative energy</li>
+                        <li>Calculate your family's "carbon footprint"</li>
+                    </ul>
+                    <p><strong>Reward yourself:</strong> You've made a real difference for the planet!</p>
+                </div>
+
+                <div class="summary-box" style="background: linear-gradient(135deg, #c5cae9 0%, #9fa8da 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #3f51b5; margin: 1.5rem 0;">
+                    <h4 style="color: #1a237e; margin-top: 0;">🎓 Key Takeaways - Energy Wisdom</h4>
+                    <ul>
+                        <li><strong>Petroleum formation:</strong> Took 100+ million years from ancient sea life</li>
+                        <li><strong>Non-renewable:</strong> Once finished, will take millions of years to form again</li>
+                        <li><strong>Multiple uses:</strong> Transportation fuel, plastics, medicines, fabrics, and 1000+ products</li>
+                        <li><strong>Running out:</strong> Oil reserves may last only 40-50 more years at current usage</li>
+                        <li><strong>Environmental cost:</strong> Burning fossil fuels causes climate change and pollution</li>
+                        <li><strong>Rising prices:</strong> Scarcity increases costs for transportation, food, products</li>
+                        <li><strong>Conservation is essential:</strong> Walk, cycle, use public transport, save electricity</li>
+                        <li><strong>Renewable alternatives exist:</strong> Solar, wind, hydro, biofuels, EVs are the future</li>
+                        <li><strong>Individual actions matter:</strong> Small changes by millions of people = huge impact</li>
+                    </ul>
+                    <p><strong>The ultimate truth:</strong> We don't inherit the Earth from our ancestors - we borrow it from our children. Every liter of fuel we save today ensures a better tomorrow for everyone. The question isn't "What if it finishes?" but "What will WE do before it finishes?"</p>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#about">About</a>
+                    <a href="#privacy">Privacy</a>
+                    <a href="#support">Support</a>
+                </div>
+                <div class="footer-info">
+                    <p>&copy; 2024 Kalike - Making learning interactive and engaging</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script type="module">
+        import { whatIfItFinishesContent } from './content/grades/grade-5/subjects/science/chapters/what-if-it-finishes.js';
+
+        let tutorInitialized = false;
+        let demosInitialized = false;
+        let quizInitialized = false;
+
+        // Tab switching
+        window.switchTab = function(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+
+            // Initialize components on first view
+            if (tabName === 'tutor' && !tutorInitialized) {
+                initializeTutor();
+                tutorInitialized = true;
+            } else if (tabName === 'practice' && !demosInitialized) {
+                initializeDemos();
+                demosInitialized = true;
+            } else if (tabName === 'test' && !quizInitialized) {
+                initializeQuiz();
+                quizInitialized = true;
+            }
+        };
+
+        // Render Learn content
+        function renderLearnContent() {
+            const container = document.getElementById('content-container');
+
+            whatIfItFinishesContent.sections.forEach(section => {
+                const sectionDiv = document.createElement('div');
+                sectionDiv.className = 'content-section';
+                sectionDiv.id = section.id;
+
+                let html = `<h3>${section.title}</h3>`;
+
+                section.content.forEach(item => {
+                    if (item.type === 'text') {
+                        html += `<p>${item.text}</p>`;
+                    } else if (item.type === 'info-box') {
+                        html += `
+                            <div class="info-box">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'highlight-box') {
+                        html += `
+                            <div class="highlight-box">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'warning-box') {
+                        html += `
+                            <div class="warning-box">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'success-box') {
+                        html += `
+                            <div class="success-box">
+                                <h4>${item.title}</h4>
+                                <p>${item.content}</p>
+                            </div>
+                        `;
+                    } else if (item.type === 'list') {
+                        html += '<ul>';
+                        item.items.forEach(li => {
+                            html += `<li>${li}</li>`;
+                        });
+                        html += '</ul>';
+                    } else if (item.type === 'checklist') {
+                        html += '<ul class="checklist">';
+                        item.items.forEach(li => {
+                            html += `<li>${li}</li>`;
+                        });
+                        html += '</ul>';
+                    } else if (item.type === 'grid') {
+                        html += '<div class="fuel-grid">';
+                        item.items.forEach(card => {
+                            html += `
+                                <div class="fuel-card">
+                                    <div class="icon">${card.icon}</div>
+                                    <h4>${card.title}</h4>
+                                    <p>${card.description}</p>
+                                </div>
+                            `;
+                        });
+                        html += '</div>';
+                    } else if (item.type === 'data-table') {
+                        html += `
+                            <h4>${item.title}</h4>
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        ${item.headers.map(h => `<th>${h}</th>`).join('')}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${item.rows.map(row => `
+                                        <tr>
+                                            ${row.map(cell => `<td>${cell}</td>`).join('')}
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        `;
+                    } else if (item.type === 'data-visualization') {
+                        html += `
+                            <h4>${item.title}</h4>
+                            <p>${item.description}</p>
+                            <div class="demo-placeholder">
+                                <p>📊 Interactive chart will be displayed in the Practice tab</p>
+                            </div>
+                        `;
+                    }
+                });
+
+                sectionDiv.innerHTML = html;
+                container.appendChild(sectionDiv);
+            });
+        }
+
+        // Initialize AI Tutor
+        function initializeTutor() {
+            const container = document.getElementById('tutor-container');
+            const script = document.createElement('script');
+            script.src = 'scripts/ai-tutor-fuel.js';
+            script.onload = () => {
+                if (window.initializeFuelTutor) {
+                    window.initializeFuelTutor();
+                }
+            };
+            document.body.appendChild(script);
+        }
+
+        // Initialize Demos
+        function initializeDemos() {
+            const container = document.getElementById('demos-container');
+
+            whatIfItFinishesContent.demos.forEach(demo => {
+                const demoDiv = document.createElement('div');
+                demoDiv.className = 'demo-container';
+                demoDiv.innerHTML = `
+                    <h4>${demo.title}</h4>
+                    <p>${demo.description}</p>
+                    <div class="demo-placeholder" id="${demo.id}">
+                        <p>Loading demo...</p>
+                    </div>
+                `;
+                container.appendChild(demoDiv);
+            });
+
+            // Load demo scripts
+            const demoScripts = [
+                'scripts/fuel-calculator-demo.js',
+                'scripts/pollution-meter-demo.js',
+                'scripts/fuel-trends-demo.js',
+                'scripts/conservation-impact-demo.js'
+            ];
+
+            demoScripts.forEach(src => {
+                const script = document.createElement('script');
+                script.src = src;
+                document.body.appendChild(script);
+            });
+        }
+
+        // Initialize Quiz
+        function initializeQuiz() {
+            const script = document.createElement('script');
+            script.src = 'scripts/quiz-fuel.js';
+            document.body.appendChild(script);
+        }
+
+        // Initialize on load
+        renderLearnContent();
+    </script>
+</body>
+</html>

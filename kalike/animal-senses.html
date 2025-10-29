@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Senses - Grade 5 Science | Kalike</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <!-- Header -->
+    <header id="main-header" class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="platform-logo-text">🎓</div>
+                <h1 class="platform-title">Kalike</h1>
+            </div>
+            <nav class="header-nav">
+                <button onclick="window.location.href='index.html'" class="nav-btn" type="button">← Back to Chapters</button>
+                <button id="progress-btn" class="nav-btn" type="button">My Progress</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Chapter Header -->
+        <div style="max-width: 1000px; margin: 0 auto;">
+            <div class="chapter-header-content">
+                <h1>🦅 Super Senses</h1>
+                <div class="chapter-subtitle">Discover how animals use their amazing senses to survive and thrive</div>
+
+                <div class="chapter-meta">
+                    <div class="meta-item">⏱️ 25-30 minutes</div>
+                    <div class="meta-item">📚 Beginner</div>
+                    <div class="meta-item">🎮 8 Activities</div>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="chapterProgress" style="width: 5%"></div>
+                    </div>
+                    <div class="progress-text" id="progressText">5% Complete</div>
+                </div>
+            </div>
+
+            <!-- Section 1: Introduction -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2><span class="section-number">1</span> Amazing Animal Experiences</h2>
+                </div>
+                <p class="section-intro">Have you ever wondered why animals seem to know things we don't? Let's explore real situations that show how animals have "super powers" compared to humans!</p>
+
+                <div class="story-scenarios">
+                    <div class="scenario-card">
+                        <div class="scenario-icon">🐕</div>
+                        <h4>The Sleeping Dog Mystery</h4>
+                        <p>As you walked softly past a sleeping dog, its ears shot up instantly. Even in deep sleep, the dog heard your quiet footsteps from far away!</p>
+                        <div class="scenario-fact">Dogs can hear sounds 4 times fainter than humans can detect!</div>
+                    </div>
+
+                    <div class="scenario-card">
+                        <div class="scenario-icon">🦅</div>
+                        <h4>The Eagle's Sharp Eyes</h4>
+                        <p>While eating in the playground, an eagle swooped down and snatched your roti. It spotted this small piece of food from hundreds of meters up in the sky!</p>
+                        <div class="scenario-fact">Eagles can see a mouse from 3 kilometers away!</div>
+                    </div>
+
+                    <div class="scenario-card">
+                        <div class="scenario-icon">🐜</div>
+                        <h4>The Sweet Discovery</h4>
+                        <p>You dropped a tiny piece of candy. Within minutes, dozens of ants appeared from nowhere and formed a perfect line to carry it away!</p>
+                        <div class="scenario-fact">Ants can smell food from 10 times farther than humans!</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Ant Communication Demo -->
+            <div class="content-section highlighted">
+                <div class="section-header">
+                    <h2><span class="section-number">2</span> 🐜 The Secret Language of Ants</h2>
+                </div>
+                <p class="section-description">Ants are master communicators who use invisible chemical messages called <strong>pheromones</strong>. These are like secret smells that only ants can detect and understand!</p>
+
+                <div class="science-explanation">
+                    <h4>🧪 The Science of Pheromones</h4>
+                    <p>Pheromones are chemical compounds that ants produce in special glands. Different pheromones mean different things - some say "food this way," others warn "danger!" Scientists have discovered that ants can create over 20 different chemical messages!</p>
+                </div>
+
+                <!-- Interactive Ant Demo -->
+                <div class="demo-container">
+                    <h4 style="text-align: center; margin-bottom: 1rem;">🎮 Interactive Ant Communication Demo</h4>
+                    <div class="ant-demo-area">
+                        <div class="ant-home">🏠 Ant Nest</div>
+                        <div class="food-source">🍬 Food</div>
+                        <div class="trail-path" id="trail-path"></div>
+                        <div class="scout-ant" id="scout-ant">🐜</div>
+                        <div id="pheromone-indicators" class="pheromone-indicators"></div>
+                        <div id="worker-ants" style="position: absolute; width: 100%; height: 100%; pointer-events: none;"></div>
+                    </div>
+
+                    <div class="demo-controls">
+                        <button class="btn-primary" id="ant-demo-start">🚀 Start Ant Communication</button>
+                        <button class="btn-secondary" id="ant-demo-reset">🔄 Reset Demo</button>
+                    </div>
+
+                    <div class="demo-explanation" id="ant-explanation">
+                        Watch how ants use chemical communication to work as a team!
+                    </div>
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <h4 style="color: #4299e1; margin-bottom: 1rem;">🔬 Try These Experiments at Home:</h4>
+                    <div style="display: grid; gap: 1rem;">
+                        <div style="background: white; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #38a169;">
+                            <strong>Experiment 1: Block the Path</strong>
+                            <p>Place a small obstacle in an ant trail → Ants will find a way around and create a new chemical trail!</p>
+                        </div>
+                        <div style="background: white; padding: 1rem; border-radius: 0.5rem; border-left: 4px solid #ed8936;">
+                            <strong>Experiment 2: Wash Away Trails</strong>
+                            <p>Gently spray water on an ant trail → Ants get confused and search for the lost scent!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 3: Eagle Vision Comparison -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2><span class="section-number">3</span> 🦅 Super Vision Powers</h2>
+                </div>
+                <p class="section-description">Birds have some of the most advanced vision systems in the animal kingdom. Their eyes are specially designed for their lifestyle!</p>
+
+                <div class="amazing-facts">
+                    <h4>Amazing Vision Facts:</h4>
+                    <ul>
+                        <li>🦅 <strong>Predator Birds (Hawks, Eagles):</strong> Eyes face forward for precise hunting focus</li>
+                        <li>🐦 <strong>Prey Birds (Pigeons, Chickens):</strong> Eyes on sides of head to watch for danger from all directions</li>
+                        <li>🦉 <strong>Owls:</strong> Cannot move their eyes, so they turn their necks 270 degrees!</li>
+                        <li>🔍 <strong>Eagles:</strong> See 8 times sharper than humans - can spot a rabbit from 2 miles away!</li>
+                        <li>🌈 <strong>Hummingbirds:</strong> See ultraviolet colors that are invisible to humans!</li>
+                    </ul>
+                </div>
+
+                <!-- Vision Comparison Interactive -->
+                <div class="vision-comparison">
+                    <h4 style="text-align: center; margin-bottom: 1.5rem;">👁️ Compare Human vs Eagle Vision</h4>
+
+                    <div class="comparison-controls">
+                        <label for="vision-distance-slider">Distance from target: <span id="distance-value">10 meters</span></label>
+                        <input type="range" id="vision-distance-slider" min="2" max="100" value="10" style="width: 100%; max-width: 400px;">
+                    </div>
+
+                    <div class="vision-views">
+                        <div class="view-box">
+                            <h5>👤 Human Vision</h5>
+                            <div class="view-content">
+                                <div class="target-object" id="human-vision-target" style="font-size: 2rem;">🐭</div>
+                            </div>
+                        </div>
+                        <div class="view-box">
+                            <h5>🦅 Eagle Vision</h5>
+                            <div class="view-content">
+                                <div class="target-object" id="eagle-vision-target" style="font-size: 2rem;">🐭</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vision-explanation" id="vision-explanation">
+                        Move the slider to see how vision changes with distance!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Hearing Abilities -->
+            <div class="content-section highlighted">
+                <div class="section-header">
+                    <h2><span class="section-number">4</span> 👂 Amazing Hearing Abilities</h2>
+                </div>
+                <p class="section-description">Animals have much better hearing than humans, but you can improve your hearing with simple tricks!</p>
+
+                <div class="experiment-content">
+                    <div class="hearing-experiment">
+                        <h4>🎧 The Cupped Hands Experiment</h4>
+                        <p>Cup your hands behind your ears and listen. Sounds become clearer because you're collecting more sound waves - just like animal ears do naturally!</p>
+
+                        <ol style="padding-left: 1.5rem; margin: 1rem 0;">
+                            <li>Find a quiet place with some distant sounds</li>
+                            <li>Listen normally and notice what you can hear</li>
+                            <li>Cup both hands behind your ears like satellite dishes</li>
+                            <li>Notice how sounds become clearer and louder!</li>
+                        </ol>
+
+                        <div class="experiment-demo" style="text-align: center; margin: 1.5rem 0;">
+                            <button class="btn-primary" id="hearing-test-start">🎧 Start Hearing Test</button>
+                        </div>
+
+                        <div class="experiment-results" id="hearing-test-results"></div>
+                    </div>
+
+                    <div class="animal-hearing-facts">
+                        <h4>🌟 Animal Hearing Super Powers:</h4>
+                        <ul>
+                            <li>🐘 <strong>Elephants:</strong> Hear sounds too low for humans to detect</li>
+                            <li>🦇 <strong>Bats:</strong> Use echolocation - they "see" with sound!</li>
+                            <li>🐕 <strong>Dogs:</strong> Hear high-pitched sounds we can't hear</li>
+                            <li>🐍 <strong>Snakes:</strong> Have no ears but feel sound vibrations through their bodies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4.5: Bat Echolocation Demo -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2><span class="section-number">4.5</span> 🦇 Bat Echolocation: Seeing with Sound</h2>
+                </div>
+                <p class="section-description">Bats have one of the most amazing abilities in nature - they can "see" in complete darkness using sound! This is called echolocation.</p>
+
+                <div class="science-explanation">
+                    <h4>🧪 How Echolocation Works</h4>
+                    <p>Bats emit high-frequency sounds (20,000-200,000 Hz - far above what humans can hear!) and listen for the echoes. Their brain processes these echoes to create a detailed 3D "sound picture" of their surroundings. They can detect objects as thin as a human hair!</p>
+                </div>
+
+                <div class="demo-container">
+                    <h4 style="text-align: center; margin-bottom: 1rem;">🎮 Interactive Bat Echolocation Demo</h4>
+                    <div class="ant-demo-area" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+                        <div style="position: absolute; left: 10%; top: 50%; transform: translateY(-50%); font-size: 2rem; z-index: 10;" id="demo-bat">🦇</div>
+                        <div style="position: absolute; right: 20%; top: 30%; font-size: 1.5rem;">🌳</div>
+                        <div style="position: absolute; right: 30%; top: 60%; font-size: 1.5rem;">🪨</div>
+                        <div id="bat-sound-waves" style="position: absolute; width: 100%; height: 100%;"></div>
+                        <div id="bat-obstacles" style="position: absolute; width: 100%; height: 100%;"></div>
+                    </div>
+
+                    <div class="demo-controls">
+                        <button class="btn-primary" id="bat-demo-start">🚀 Start Bat Echolocation</button>
+                        <button class="btn-secondary" id="bat-demo-reset">🔄 Reset Demo</button>
+                    </div>
+
+                    <div class="demo-explanation" id="bat-explanation">
+                        Watch how bats use sound to "see" in the dark!
+                    </div>
+                </div>
+
+                <div class="amazing-facts" style="margin-top: 2rem;">
+                    <h4>Incredible Bat Facts:</h4>
+                    <ul>
+                        <li>🦇 Some bats can detect objects 0.2mm thin - thinner than a grain of rice!</li>
+                        <li>🎯 Bats can identify different insect species by their wing beat patterns</li>
+                        <li>⚡ Bats emit up to 200 calls per second when closing in on prey</li>
+                        <li>🧠 Bat echolocation is so precise they can navigate through dense forests at full speed</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 4.6: Dolphin Sonar Demo -->
+            <div class="content-section highlighted">
+                <div class="section-header">
+                    <h2><span class="section-number">4.6</span> 🐬 Dolphin Sonar: Nature's Perfect Hunter</h2>
+                </div>
+                <p class="section-description">Dolphins use sophisticated sonar (similar to bats' echolocation) to hunt fish and navigate underwater. Their sonar is so advanced that it can detect a quarter-sized object from 70 meters away!</p>
+
+                <div class="science-explanation">
+                    <h4>🧪 The Science of Dolphin Sonar</h4>
+                    <p>Dolphins produce rapid clicking sounds (up to 1,000 clicks per second!) in their nasal passages. These clicks travel through water and bounce back from objects. Dolphins can determine an object's size, shape, distance, speed, and even internal structure - like detecting if a fish is pregnant!</p>
+                </div>
+
+                <div class="demo-container">
+                    <h4 style="text-align: center; margin-bottom: 1rem;">🎮 Interactive Dolphin Sonar Demo</h4>
+                    <div class="ant-demo-area" style="background: linear-gradient(135deg, #0a4d68 0%, #088395 100%);">
+                        <div style="position: absolute; left: 10%; top: 50%; transform: translateY(-50%); font-size: 2rem; z-index: 10;" id="demo-dolphin">🐬</div>
+                        <div style="position: absolute; left: 55%; top: 45%; transform: translateY(-50%); font-size: 1.5rem;" id="target-fish">🐟</div>
+                        <div style="position: absolute; right: 20%; top: 25%; font-size: 1.2rem; opacity: 0.5;">🪸</div>
+                        <div style="position: absolute; right: 15%; top: 70%; font-size: 1.2rem; opacity: 0.5;">🌿</div>
+                        <div id="dolphin-sonar-waves" style="position: absolute; width: 100%; height: 100%;"></div>
+                    </div>
+
+                    <div class="demo-controls">
+                        <button class="btn-primary" id="dolphin-demo-start">🚀 Start Dolphin Sonar</button>
+                        <button class="btn-secondary" id="dolphin-demo-reset">🔄 Reset Demo</button>
+                    </div>
+
+                    <div class="demo-explanation" id="dolphin-explanation">
+                        Watch how dolphins use sonar to hunt underwater!
+                    </div>
+                </div>
+
+                <div class="amazing-facts" style="margin-top: 2rem;">
+                    <h4>Amazing Dolphin Sonar Facts:</h4>
+                    <ul>
+                        <li>🐬 Dolphins can echolocate objects up to 100 meters away in murky water</li>
+                        <li>🎯 They can tell the difference between objects that differ by less than 1 millimeter</li>
+                        <li>🧠 Dolphins' sonar is so precise, the US Navy has studied it for underwater detection systems</li>
+                        <li>⚡ A dolphin can determine if a fish is healthy or sick using only sonar</li>
+                        <li>🌊 Unlike bats, dolphins use sonar in water which travels 4.5 times faster than in air!</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Section 5: Conservation -->
+            <div class="content-section">
+                <div class="section-header">
+                    <h2><span class="section-number">5</span> 🌍 Protecting Animals and Their Super Senses</h2>
+                </div>
+                <p class="section-description">Even with all their amazing abilities, many animals face serious threats from human activities. Here's how we can help protect them and their habitats!</p>
+
+                <div class="conservation-content">
+                    <div class="threats-grid">
+                        <h4>⚠️ Major Threats to Wildlife:</h4>
+                        <div class="threat-cards">
+                            <div class="threat-card">
+                                <div class="threat-icon">🏗️</div>
+                                <h5>Habitat Loss</h5>
+                                <p>Forests cut down for buildings and farms</p>
+                            </div>
+                            <div class="threat-card">
+                                <div class="threat-icon">🎯</div>
+                                <h5>Hunting & Poaching</h5>
+                                <p>Animals killed for fur, tusks, and body parts</p>
+                            </div>
+                            <div class="threat-card">
+                                <div class="threat-icon">🏭</div>
+                                <h5>Pollution</h5>
+                                <p>Chemicals and noise damage animal senses</p>
+                            </div>
+                            <div class="threat-card">
+                                <div class="threat-icon">🌡️</div>
+                                <h5>Climate Change</h5>
+                                <p>Temperature changes affect food and shelter</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="conservation-pledge">
+                        <h4>🌱 Make Your Conservation Pledge!</h4>
+                        <p>Check each commitment you're willing to make to protect wildlife:</p>
+
+                        <div class="pledge-items">
+                            <label class="pledge-item">
+                                <input type="checkbox" class="pledge-checkbox">
+                                <span>I will respect all animals and their habitats</span>
+                            </label>
+                            <label class="pledge-item">
+                                <input type="checkbox" class="pledge-checkbox">
+                                <span>I will learn more about wildlife and share knowledge</span>
+                            </label>
+                            <label class="pledge-item">
+                                <input type="checkbox" class="pledge-checkbox">
+                                <span>I will reduce waste and pollution in my daily life</span>
+                            </label>
+                            <label class="pledge-item">
+                                <input type="checkbox" class="pledge-checkbox">
+                                <span>I will support wildlife conservation efforts</span>
+                            </label>
+                            <label class="pledge-item">
+                                <input type="checkbox" class="pledge-checkbox">
+                                <span>I will teach others about the importance of animal senses</span>
+                            </label>
+                        </div>
+
+                        <div class="pledge-result" id="pledge-result"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 6: Quiz -->
+            <div class="content-section highlighted">
+                <div class="section-header">
+                    <h2><span class="section-number">6</span> 🧠 Super Senses Knowledge Challenge</h2>
+                </div>
+                <p class="section-description">Test your understanding of animal super senses! These questions test both facts and your understanding of concepts.</p>
+
+                <div class="quiz-content" id="quiz-container">
+                    <!-- Question 1 -->
+                    <div class="quiz-question active" data-question="0">
+                        <div class="question-counter">Question 1 of 5</div>
+                        <h4>What are pheromones and how do ants use them?</h4>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-question="0" data-option="0" data-correct="false">Sounds that ants make to call for help</button>
+                            <button class="quiz-option" data-question="0" data-option="1" data-correct="true">Chemical signals that ants leave to communicate with other ants</button>
+                            <button class="quiz-option" data-question="0" data-option="2" data-correct="false">Bright colors that ants use to scare predators</button>
+                            <button class="quiz-option" data-question="0" data-option="3" data-correct="false">Physical movements that ants use to dance</button>
+                        </div>
+                        <div class="quiz-feedback" style="display: none;"></div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="quiz-question" data-question="1">
+                        <div class="question-counter">Question 2 of 5</div>
+                        <h4>Why do predator birds (like eagles) have eyes facing forward while prey birds (like pigeons) have eyes on the sides of their heads?</h4>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-question="1" data-option="0" data-correct="false">Forward eyes look more beautiful and scary</button>
+                            <button class="quiz-option" data-question="1" data-option="1" data-correct="true">Forward eyes help focus precisely on prey, while side eyes watch for danger from all directions</button>
+                            <button class="quiz-option" data-question="1" data-option="2" data-correct="false">It's just a random difference with no purpose</button>
+                            <button class="quiz-option" data-question="1" data-option="3" data-correct="false">Side eyes help birds fly faster</button>
+                        </div>
+                        <div class="quiz-feedback" style="display: none;"></div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="quiz-question" data-question="2">
+                        <div class="question-counter">Question 3 of 5</div>
+                        <h4>Based on the Andaman Islands tsunami story, what can we learn about animal senses?</h4>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-question="2" data-option="0" data-correct="false">Animals are just naturally afraid of water</button>
+                            <button class="quiz-option" data-question="2" data-option="1" data-correct="true">Animals can detect environmental changes before humans and serve as natural early warning systems</button>
+                            <button class="quiz-option" data-question="2" data-option="2" data-correct="false">Animals have psychic powers to predict the future</button>
+                            <button class="quiz-option" data-question="2" data-option="3" data-correct="false">The story is just a myth with no scientific basis</button>
+                        </div>
+                        <div class="quiz-feedback" style="display: none;"></div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="quiz-question" data-question="3">
+                        <div class="question-counter">Question 4 of 5</div>
+                        <h4>If you were designing a robot to help find people trapped in earthquakes, which animal sense would be most important to copy and why?</h4>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-question="3" data-option="0" data-correct="false">Eagle eyesight because robots need to see far</button>
+                            <button class="quiz-option" data-question="3" data-option="1" data-correct="true">Dog smell because it can detect specific human scents even under rubble</button>
+                            <button class="quiz-option" data-question="3" data-option="2" data-correct="false">Tiger hearing because trapped people make noise</button>
+                            <button class="quiz-option" data-question="3" data-option="3" data-correct="false">Ant pheromones because robots could leave trails</button>
+                        </div>
+                        <div class="quiz-feedback" style="display: none;"></div>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="quiz-question" data-question="4">
+                        <div class="question-counter">Question 5 of 5</div>
+                        <h4>Why do different animals need different amounts of sleep, and what does this teach us about survival?</h4>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-question="4" data-option="0" data-correct="false">Bigger animals always need more sleep than smaller animals</button>
+                            <button class="quiz-option" data-question="4" data-option="1" data-correct="false">All animals should sleep the same amount as humans</button>
+                            <button class="quiz-option" data-question="4" data-option="2" data-correct="true">Sleep needs depend on an animal's lifestyle, diet, and survival requirements - predators and prey have different needs</button>
+                            <button class="quiz-option" data-question="4" data-option="3" data-correct="false">Sleep patterns are random and don't affect survival</button>
+                        </div>
+                        <div class="quiz-feedback" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <!-- Quiz Results -->
+                <div class="quiz-results" id="quiz-results" style="display: none;">
+                    <h3>🏆 Quiz Complete!</h3>
+                    <div class="quiz-score">
+                        <div class="score-display">
+                            <span class="score-text">Your Score:</span>
+                            <span class="score-number final-score">0/5</span>
+                        </div>
+                        <div class="score-message"></div>
+                    </div>
+                    <button class="btn-primary" onclick="window.location.href='index.html'" style="margin-top: 2rem;">← Back to Chapters</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Achievement Notification -->
+    <div id="achievementNotification" class="achievement-notification"></div>
+
+    <!-- Footer -->
+    <footer id="main-footer" class="main-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <p>&copy; 2024 Kalike - Making learning interactive and engaging</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="scripts/chapter-interactivity.js"></script>
+</body>
+</html>

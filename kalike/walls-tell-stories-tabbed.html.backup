@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore Golconda Fort's history, architecture, and ancient engineering">
+    <title>Walls Tell Stories - Kalike</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles/main.css">
+
+    <style>
+        :root {
+            --primary-color: #d97706;
+            --secondary-color: #92400e;
+            --accent-color: #fbbf24;
+            --bg-gradient: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+        }
+
+        .chapter-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+
+        /* Compact Hero Banner */
+        .hero-banner {
+            background: linear-gradient(135deg, rgba(217, 119, 6, 0.95), rgba(146, 64, 14, 0.95)),
+                        url('assets/images/golconda-fort-banner.jpg') center/cover;
+            color: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        .hero-banner h1 {
+            font-size: 2rem;
+            margin: 0 0 0.5rem 0;
+            font-weight: 700;
+        }
+
+        .hero-banner p {
+            font-size: 1rem;
+            margin: 0;
+            opacity: 0.95;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            transition: background 0.3s;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Tab Navigation */
+        .tab-navigation {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 0.5rem;
+            border-radius: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--secondary-color);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .tab-button:hover {
+            background: rgba(217, 119, 6, 0.1);
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+        }
+
+        /* Tab Content */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Content Cards */
+        .content-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-card h2 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .content-card h3 {
+            color: var(--secondary-color);
+            font-size: 1.3rem;
+            margin-top: 1.5rem;
+        }
+
+        .content-card p {
+            line-height: 1.7;
+            color: #4a5568;
+            margin: 1rem 0;
+        }
+
+        .content-card ul, .content-card ol {
+            line-height: 1.8;
+            color: #4a5568;
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+        }
+
+        .content-card li {
+            margin: 0.5rem 0;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0.5rem;
+            font-weight: 500;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: var(--accent-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 1rem 0 1rem 1.5rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 1.5rem;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: 3px solid #fef3c7;
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .timeline-event {
+            color: #4a5568;
+            margin-top: 0.25rem;
+        }
+
+        /* Demo Grid */
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .demo-card {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(217, 119, 6, 0.2);
+            border-color: var(--accent-color);
+        }
+
+        .demo-card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.2rem;
+        }
+
+        .demo-card p {
+            color: #718096;
+            font-size: 0.95rem;
+            margin: 0.5rem 0 0 0;
+        }
+
+        .demo-container {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin: 1rem 0;
+        }
+
+        /* Canvas Styling */
+        canvas {
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            display: block;
+            margin: 1rem auto;
+            background: #f7fafc;
+        }
+
+        /* Placeholder Styles */
+        .placeholder {
+            text-align: center;
+            padding: 3rem 1rem;
+            color: #a0aec0;
+        }
+
+        .placeholder-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* AI Tutor Styles */
+        .tutor-container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .tutor-controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+
+        .tutor-btn {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .tutor-btn.primary {
+            background: var(--primary-color);
+        }
+
+        .tutor-btn.secondary {
+            background: #64748b;
+        }
+
+        .tutor-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .tutor-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .chat-window {
+            background: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            min-height: 400px;
+            max-height: 600px;
+            overflow-y: auto;
+            margin: 1.5rem 0;
+        }
+
+        .chat-message {
+            margin: 1rem 0;
+            padding: 1rem;
+            border-radius: 0.75rem;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .chat-message.tutor {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            margin-right: 2rem;
+        }
+
+        .chat-message.user {
+            background: #e0f2fe;
+            margin-left: 2rem;
+        }
+
+        .message-label {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .voice-input {
+            display: flex;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .voice-input input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .voice-input input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="chapter-container">
+        <a href="index.html" class="back-link">← Back to Chapters</a>
+
+        <!-- Compact Hero Banner -->
+        <div class="hero-banner">
+            <h1>🏰 Walls Tell Stories</h1>
+            <p>Discover the secrets of Golconda Fort and ancient Indian architecture</p>
+        </div>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation">
+            <button class="tab-button active" onclick="switchTab('learn')">📚 Learn</button>
+            <button class="tab-button" onclick="switchTab('tutor')">🤖 AI Tutor</button>
+            <button class="tab-button" onclick="switchTab('practice')">🎮 Practice</button>
+            <button class="tab-button" onclick="switchTab('test')">📝 Test</button>
+        </div>
+
+        <!-- Learn Tab Content -->
+        <div id="learn-tab" class="tab-content active">
+            <!-- Fort Visit -->
+            <div class="content-card">
+                <h2>🚶 A Visit to Golconda Fort</h2>
+                <p>Imagine walking through massive gates with iron spikes, surrounded by thick stone walls that have stood for over 800 years! Golconda Fort in Hyderabad is not just a collection of old buildings—it's a complete town frozen in time, telling us stories of kings, battles, and brilliant engineering.</p>
+
+                <p>When children visit Golconda Fort with their didi (who studies history), they discover something amazing: this wasn't just a fortress for soldiers. Inside these mighty walls were beautiful palaces, lush gardens, bustling factories, and even fields where crops were grown!</p>
+
+                <div class="highlight-box">
+                    🔍 <strong>Key Discovery:</strong> A fort was like a complete self-sufficient city, where thousands of people lived, worked, and defended themselves from enemies.
+                </div>
+            </div>
+
+            <!-- Fort Architecture -->
+            <div class="content-card">
+                <h2>🏛️ The Fort's Mighty Architecture</h2>
+                <p>Golconda Fort was built with incredible attention to defense and security. Let's explore its amazing architectural features:</p>
+
+                <ul>
+                    <li><strong>Thick Walls:</strong> The fort walls are extremely thick—so thick that enemies couldn't break through them even with powerful weapons!</li>
+                    <li><strong>87 Bastions (Burj):</strong> These are large protruding structures along the walls where soldiers could stand and watch for enemies from all directions</li>
+                    <li><strong>Huge Gates with Iron Spikes:</strong> The gates were reinforced with iron spikes to prevent enemy elephants from breaking them down</li>
+                    <li><strong>Deep Ditches:</strong> Around the fort were deep ditches that made it difficult for enemies to reach the walls</li>
+                    <li><strong>Strategic Design:</strong> The fort was built on a hill, giving defenders a height advantage to spot approaching enemies</li>
+                </ul>
+
+                <div class="highlight-box">
+                    💡 <strong>Engineering Marvel:</strong> The architects designed the fort so that a clap at the entrance could be heard at the highest point—a clever early warning system!
+                </div>
+            </div>
+
+            <!-- Historical Timeline -->
+            <div class="content-card">
+                <h2>📜 History of Golconda Fort</h2>
+                <p>Every stone in Golconda Fort has witnessed centuries of history. Here's the fascinating timeline:</p>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-year">1200 CE</div>
+                        <div class="timeline-event">The fort was first built using mud and simple materials by local rulers</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1518-1687</div>
+                        <div class="timeline-event">The Qutubshahi Sultans ruled from Golconda, transforming it into a magnificent fortress city with granite walls and beautiful palaces</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">1687</div>
+                        <div class="timeline-event">After an 8-month siege, Aurangzeb finally conquered the fort, ending the Qutubshahi dynasty</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-year">Present Day</div>
+                        <div class="timeline-event">Now a UNESCO World Heritage Site and major tourist attraction, preserving India's rich history</div>
+                    </div>
+                </div>
+
+                <p>The Qutubshahi Sultans were known for their love of art, architecture, and culture. They built not just for war, but for beauty and comfort too!</p>
+            </div>
+
+            <!-- Life Inside the Fort -->
+            <div class="content-card">
+                <h2>🌳 Life Inside the Fort</h2>
+                <p>Golconda Fort wasn't just about defense—it was a thriving city! Let's peek inside:</p>
+
+                <h3>The Sultan's Palace</h3>
+                <p>Two-story buildings with fine carvings, beautiful fountains on terraces, and cool rooms designed to beat the summer heat. The palace had separate quarters for the royal family, ministers, and servants.</p>
+
+                <h3>Gardens and Fields</h3>
+                <p>Lush gardens with fruit trees and flowers made the fort beautiful. Fields inside grew food for the people living there.</p>
+
+                <h3>Factories and Workshops</h3>
+                <p>Golconda was famous for diamond trading! Artisans worked in workshops making jewelry, weapons, and beautiful crafts.</p>
+
+                <h3>Markets and Homes</h3>
+                <p>Thousands of people lived inside, including soldiers, servants, merchants, and their families. Markets buzzed with activity.</p>
+
+                <div class="highlight-box">
+                    🏘️ <strong>Fun Fact:</strong> At its peak, over 50,000 people lived inside Golconda Fort—it was like a complete city with everything needed for daily life!
+                </div>
+            </div>
+
+            <!-- Defense System -->
+            <div class="content-card">
+                <h2>🛡️ The Unbreakable Defense</h2>
+                <p>Why was Golconda Fort so difficult to conquer? Let's understand its brilliant defense system:</p>
+
+                <h3>The 8-Month Siege</h3>
+                <p>When Aurangzeb attacked Golconda Fort with a massive army, he couldn't break through! His soldiers tried for 8 whole months but failed to breach the fort's defenses.</p>
+
+                <ul>
+                    <li><strong>Strategic Bastions:</strong> The 87 bastions meant soldiers could watch every direction. No enemy could approach without being spotted</li>
+                    <li><strong>Multiple Gates:</strong> The fort had several gates, each heavily guarded. Even if enemies broke one gate, more awaited them</li>
+                    <li><strong>Height Advantage:</strong> Built on a hill, defenders could see enemies from far away and shoot arrows or pour hot oil from above</li>
+                    <li><strong>Water Supply:</strong> The fort had its own water management system, so defenders could survive long sieges</li>
+                    <li><strong>Thick Walls:</strong> Enemy cannons and battering rams couldn't break these massive walls</li>
+                </ul>
+
+                <div class="highlight-box">
+                    ⚔️ <strong>Historical Note:</strong> Golconda finally fell not because of broken walls, but because someone from inside opened the gates for Aurangzeb's army—proving that the fort's design was truly impenetrable!
+                </div>
+            </div>
+
+            <!-- Water System -->
+            <div class="content-card">
+                <h2>💧 Ancient Water Management</h2>
+                <p>One of the most amazing features of Golconda Fort is how they managed water—without any electricity or modern motors!</p>
+
+                <h3>The Challenge</h3>
+                <p>The Sultan's palace was at the top of the hill, but water sources were at the bottom. How do you lift thousands of liters of water up a steep hill every day?</p>
+
+                <h3>The Ingenious Solution</h3>
+                <p>The engineers designed a system using:</p>
+                <ul>
+                    <li><strong>Bullocks (Persian Wheels):</strong> Strong bulls walked in circles, turning large wheels</li>
+                    <li><strong>Connected Wheels:</strong> These wheels were connected to a system of smaller wheels</li>
+                    <li><strong>Clay Pipes:</strong> Water traveled through clay pipes embedded in the walls</li>
+                    <li><strong>Step System:</strong> Water was lifted in stages—from one level to the next—until it reached the top</li>
+                    <li><strong>Storage Tanks:</strong> At the top, water was stored in large tanks for daily use</li>
+                </ul>
+
+                <div class="highlight-box">
+                    🌟 <strong>Engineering Genius:</strong> This water system worked for hundreds of years without electricity! It shows how ancient engineers used simple machines (wheels, pulleys, and animal power) to solve complex problems.
+                </div>
+            </div>
+
+            <!-- Map Reading -->
+            <div class="content-card">
+                <h2>🗺️ Reading the Fort Map</h2>
+                <p>When you visit a fort, a map helps you explore! Let's learn about maps and directions:</p>
+
+                <h3>The Four Main Directions</h3>
+                <p>Maps always show four cardinal directions—North (N), South (S), East (E), and West (W). The sun rises in the East and sets in the West!</p>
+
+                <h3>Finding Your Way</h3>
+                <p>In the fort map, you can locate important places:</p>
+                <ul>
+                    <li>The main <strong>entrance gate</strong> (usually in one direction)</li>
+                    <li>The <strong>Sultan's palace</strong> (often at the highest point)</li>
+                    <li>The <strong>bastions</strong> (marked at regular intervals along walls)</li>
+                    <li>The <strong>gardens and wells</strong> (water sources)</li>
+                    <li>The <strong>museum</strong> (where artifacts are displayed)</li>
+                </ul>
+
+                <h3>Map Symbols</h3>
+                <p>Maps use symbols to show different things—a small house icon for buildings, trees for gardens, and special marks for historical sites.</p>
+
+                <div class="highlight-box">
+                    🧭 <strong>Try This:</strong> When you visit any historical place, get a map at the entrance. Can you find where you are and plan your route to different attractions?
+                </div>
+            </div>
+
+            <!-- Museum Artifacts -->
+            <div class="content-card">
+                <h2>🏺 Treasures from the Past</h2>
+                <p>The Golconda Fort Museum houses amazing artifacts that tell us about life hundreds of years ago:</p>
+
+                <h3>Archaeological Excavations</h3>
+                <p>When archaeologists dug around the fort, they found:</p>
+                <ul>
+                    <li><strong>Clay Pots:</strong> Used for storing water, grain, and cooking. Some had beautiful designs!</li>
+                    <li><strong>Jewelry:</strong> Gold and silver ornaments worn by queens and nobles</li>
+                    <li><strong>Weapons:</strong> Swords, shields, and arrowheads used by soldiers</li>
+                    <li><strong>Coins:</strong> Old currency showing the faces of Sultans who ruled</li>
+                    <li><strong>Stone Carvings:</strong> Pieces of decorated walls and pillars</li>
+                    <li><strong>Tools:</strong> Instruments used by craftsmen and farmers</li>
+                </ul>
+
+                <h3>What Artifacts Teach Us</h3>
+                <p>Each object is like a piece of a puzzle. A broken pot tells us what people ate. A sword shows us how battles were fought. Jewelry reveals fashion and art preferences!</p>
+
+                <div class="highlight-box">
+                    🔬 <strong>Archaeology Connection:</strong> Archaeologists are like time detectives—they carefully dig, clean, and study old objects to understand how people lived in the past.
+                </div>
+            </div>
+
+            <!-- Wars and Territory -->
+            <div class="content-card">
+                <h2>⚔️ Why Did Kings Fight Wars?</h2>
+                <p>Throughout history, rulers fought wars to expand their kingdoms. But why? Let's understand:</p>
+
+                <ul>
+                    <li><strong>More Land:</strong> More territory meant more farmers, more crops, and more wealth for the kingdom</li>
+                    <li><strong>Resources:</strong> Some regions had gold mines, diamond mines, or fertile soil. Controlling these meant power</li>
+                    <li><strong>Trade Routes:</strong> Forts near trade routes could charge taxes on merchants, increasing revenue</li>
+                    <li><strong>Strategic Advantage:</strong> Capturing hilltop forts like Golconda gave military advantage over enemies</li>
+                    <li><strong>Prestige and Power:</strong> Powerful rulers wanted to be remembered as great conquerors</li>
+                </ul>
+
+                <h3>The Cost of War</h3>
+                <p>But wars also brought suffering—destroyed homes, lost lives, and disrupted peaceful life. That's why today, countries try to solve disputes through dialogue and cooperation instead of fighting.</p>
+
+                <div class="highlight-box">
+                    🕊️ <strong>Modern Perspective:</strong> Today, we preserve forts like Golconda not as symbols of war, but as monuments to human creativity, engineering brilliance, and cultural heritage that belongs to all of humanity.
+                </div>
+            </div>
+
+            <!-- Preservation -->
+            <div class="content-card">
+                <h2>🏛️ Preserving Our Heritage</h2>
+                <p>Golconda Fort is over 800 years old! How do we make sure it lasts for future generations?</p>
+
+                <h3>Why Preserve Historical Sites?</h3>
+                <ul>
+                    <li>They teach us about our ancestors and their achievements</li>
+                    <li>They inspire us with ancient engineering and artistic skills</li>
+                    <li>They give us a sense of identity and pride in our culture</li>
+                    <li>They attract tourists, creating jobs and supporting local communities</li>
+                    <li>They are irreplaceable—once destroyed, they're lost forever</li>
+                </ul>
+
+                <h3>How We Preserve</h3>
+                <p>Organizations like the Archaeological Survey of India (ASI) and UNESCO:</p>
+                <ul>
+                    <li>Repair damaged walls and structures using traditional techniques</li>
+                    <li>Prevent people from writing or carving on ancient walls</li>
+                    <li>Control visitor numbers to reduce wear and tear</li>
+                    <li>Document and photograph everything for historical records</li>
+                    <li>Educate visitors about the site's significance</li>
+                </ul>
+
+                <div class="highlight-box">
+                    💚 <strong>You Can Help:</strong> When you visit historical sites, don't litter, don't touch or damage old structures, and follow all rules. Every visitor is a guardian of our shared heritage!
+                </div>
+            </div>
+
+            <!-- Summary -->
+            <div class="content-card">
+                <h2>📝 What We Learned About Golconda Fort</h2>
+                <ul>
+                    <li>Golconda Fort was built over 800 years ago and transformed by the Qutubshahi Sultans into a magnificent fortress city</li>
+                    <li>The fort's architecture included 87 bastions, thick walls, iron-spiked gates, and deep ditches for defense</li>
+                    <li>Inside the fort was a complete city with palaces, gardens, factories, fields, and homes for thousands of people</li>
+                    <li>Ancient engineers designed an ingenious water-lifting system using bullocks and wheels to supply water to the hilltop</li>
+                    <li>The fort withstood an 8-month siege by Aurangzeb, proving its excellent defensive design</li>
+                    <li>Archaeological artifacts like pottery, jewelry, and weapons help us understand life in the past</li>
+                    <li>Map reading skills using cardinal directions help us navigate historical sites and understand their layout</li>
+                    <li>Preserving historical heritage is important for learning, cultural identity, and inspiring future generations</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- AI Tutor Tab Content -->
+        <div id="tutor-tab" class="tab-content">
+            <div class="content-card tutor-container">
+                <h2>🤖 AI History Tutor</h2>
+                <p>Your personal guide to understanding Golconda Fort's fascinating history and architecture! I can narrate the chapter or answer your questions.</p>
+
+                <div class="tutor-controls">
+                    <button id="start-narration" class="tutor-btn primary">▶️ Start Narration</button>
+                    <button id="pause-narration" class="tutor-btn secondary" disabled>⏸️ Pause</button>
+                    <button id="stop-narration" class="tutor-btn secondary" disabled>⏹️ Stop</button>
+                </div>
+
+                <div id="chat-window" class="chat-window">
+                    <div class="chat-message tutor">
+                        <div class="message-label">🏰 History Tutor</div>
+                        <p>Hello! I'm your AI History Tutor. I can help you explore Golconda Fort's amazing history and architecture. Click "Start Narration" to hear the chapter, or ask me any questions about forts, ancient engineering, or historical preservation!</p>
+                    </div>
+                </div>
+
+                <div class="voice-input">
+                    <input type="text" id="user-question" placeholder="Ask me anything about Golconda Fort...">
+                    <button id="ask-btn" class="tutor-btn primary">Ask 🎤</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Practice Tab Content -->
+        <div id="practice-tab" class="tab-content">
+            <div class="content-card">
+                <h2>🎮 Interactive Activities</h2>
+                <p>Practice what you learned through these fun interactive demos!</p>
+
+                <div class="demo-grid">
+                    <div class="demo-card" onclick="loadDemo('fort-explorer')">
+                        <h3>🏰 Explore the Fort</h3>
+                        <p>Navigate through Golconda Fort and discover its key features</p>
+                    </div>
+
+                    <div class="demo-card" onclick="loadDemo('bastion-defense')">
+                        <h3>🛡️ Defend the Bastion</h3>
+                        <p>Learn how soldiers used bastions to defend against enemies</p>
+                    </div>
+
+                    <div class="demo-card" onclick="loadDemo('water-system')">
+                        <h3>💧 Water Lifting System</h3>
+                        <p>See how ancient engineers lifted water to the hilltop palace</p>
+                    </div>
+
+                    <div class="demo-card" onclick="loadDemo('map-directions')">
+                        <h3>🗺️ Map Direction Finder</h3>
+                        <p>Practice reading maps and finding directions in the fort</p>
+                    </div>
+                </div>
+
+                <div id="demo-area"></div>
+            </div>
+        </div>
+
+        <!-- Test Tab Content -->
+        <div id="test-tab" class="tab-content">
+            <div class="content-card">
+                <h2>📝 Test Your Knowledge</h2>
+                <p>Ready to test what you've learned about Golconda Fort? Take the quiz!</p>
+
+                <div id="quiz-container"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab Switching Logic -->
+    <script>
+        let currentDemo = null;
+
+        function switchTab(tabName) {
+            // Update tab buttons
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Update tab content
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+
+            // Initialize content based on tab
+            if (tabName === 'tutor' && !window.tutorInitialized) {
+                initializeTutor();
+                window.tutorInitialized = true;
+            } else if (tabName === 'test' && !window.quizInitialized) {
+                initializeQuiz();
+                window.quizInitialized = true;
+            }
+        }
+
+        function initializeTutor() {
+            // AI Tutor will be loaded from external script
+            if (typeof initializeAITutor === 'function') {
+                initializeAITutor();
+            }
+        }
+
+        function initializeQuiz() {
+            // Quiz will be loaded from external script
+            if (typeof loadQuiz === 'function') {
+                loadQuiz();
+            }
+        }
+
+        function loadDemo(demoName) {
+            const demoArea = document.getElementById('demo-area');
+
+            // Clear previous demo
+            if (currentDemo) {
+                demoArea.innerHTML = '';
+            }
+
+            currentDemo = demoName;
+
+            // Create demo container
+            const container = document.createElement('div');
+            container.className = 'demo-container';
+            container.id = `${demoName}-container`;
+            demoArea.appendChild(container);
+
+            // Initialize the specific demo
+            switch(demoName) {
+                case 'fort-explorer':
+                    if (typeof initFortExplorer === 'function') initFortExplorer();
+                    break;
+                case 'bastion-defense':
+                    if (typeof initBastionDefense === 'function') initBastionDefense();
+                    break;
+                case 'water-system':
+                    if (typeof initWaterSystem === 'function') initWaterSystem();
+                    break;
+                case 'map-directions':
+                    if (typeof initMapDirections === 'function') initMapDirections();
+                    break;
+            }
+        }
+    </script>
+
+    <!-- Load external scripts for demos -->
+    <script src="scripts/ai-tutor-walls.js"></script>
+    <script src="scripts/fort-explorer-demo.js"></script>
+    <script src="scripts/bastion-defense-demo.js"></script>
+    <script src="scripts/water-system-demo.js"></script>
+    <script src="scripts/map-directions-demo.js"></script>
+    <script src="scripts/quiz-walls.js"></script>
+</body>
+</html>

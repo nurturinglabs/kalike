@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walls Tell Stories - Kalike Interactive Learning</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom Theme Override - Teal Theme -->
+    <style>
+        :root {
+            --primary-color: #3b9b9b !important;
+            --secondary-color: #2c7a7a !important;
+            --accent-color: #4db8b8 !important;
+            --text-dark: #1a202c !important;
+            --text-gray: #4a5568 !important;
+            --light-bg: #f0f9ff !important;
+        }
+
+        body {
+            background: #f8f9fa !important;
+        }
+
+        .chapter-tabs {
+            display: flex;
+            background: white;
+            padding: 0;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: #4a5568;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+        }
+
+        .tab-button:hover {
+            background: #f7fafc;
+        }
+
+        .tab-button.active {
+            background: #3b9b9b;
+            color: white;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .content-section h3 {
+            color: #1a202c;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .story-box, .story-card {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .story-box h4, .story-card h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .info-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .timeline-box h4 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .demo-card {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .demo-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .demo-card h3 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+
+        .start-demo-btn {
+            background: #3b9b9b;
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .start-demo-btn:hover {
+            background: #2c7a7a;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin: 2rem auto;
+            padding: 0.75rem 1.5rem;
+            background: #3b9b9b;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #2c7a7a;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <header class="main-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="platform-logo-text">🎓</div>
+                    <h1 class="platform-title">Kalike</h1>
+                </div>
+                <nav class="header-nav">
+                    <a href="index.html" class="nav-btn">Home</a>
+                </nav>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="chapter-hero" style="background: white; color: #1a202c; padding: 2rem 2rem; text-align: center; border-radius: 12px; margin-bottom: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-left: 5px solid #3b9b9b;">
+                <h1 style="font-size: 2rem; margin-bottom: 0.5rem;">🏰 Walls Tell Stories</h1>
+                <p style="font-size: 1rem; opacity: 0.95;">Explore Golconda Fort's history, architecture, and ancient engineering</p>
+            </div>
+
+            <div class="chapter-container" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+                <!-- Tab Navigation -->
+                <div class="chapter-tabs">
+                    <button class="tab-button active" data-tab="learn">📚 Learn</button>
+                    <button class="tab-button" data-tab="tutor">🤖 AI Tutor</button>
+                    <button class="tab-button" data-tab="practice">🎮 Practice</button>
+                    <button class="tab-button" data-tab="test">✅ Test</button>
+                    <button class="tab-button" data-tab="notes">✍️ My Notes</button>
+                </div>
+
+                <!-- Learn Tab -->
+                <div id="learn-tab" class="tab-content active">
+                    <section class="content-section">
+                        <h2>🚶 A Visit to Golconda Fort</h2>
+                        <p>Imagine walking through massive gates with iron spikes, surrounded by thick stone walls that have stood for over 800 years! Golconda Fort in Hyderabad is not just a collection of old buildings—it's a complete town frozen in time, telling us stories of kings, battles, and brilliant engineering.</p>
+
+                        <div class="story-box">
+                            <h4>🏛️ A Living City</h4>
+                            <p>When children visit Golconda Fort with their didi (who studies history), they discover something amazing: this wasn't just a fortress for soldiers. Inside these mighty walls were beautiful palaces, lush gardens, bustling factories, and even fields where crops were grown!</p>
+                        </div>
+
+                        <div class="info-box">
+                            <h4>🔍 Key Discovery</h4>
+                            <p>A fort was like a complete self-sufficient city, where thousands of people lived, worked, and defended themselves from enemies. At its peak, over 50,000 people called Golconda Fort their home!</p>
+                        </div>
+
+                        <h2>🏛️ The Fort's Mighty Architecture</h2>
+                        <p>Golconda Fort was built with incredible attention to defense and security. Let's explore its amazing architectural features:</p>
+
+                        <ul style="line-height: 1.8; margin: 1.5rem 0;">
+                            <li><strong>Thick Walls:</strong> The fort walls are extremely thick—so thick that enemies couldn't break through them even with powerful weapons!</li>
+                            <li><strong>87 Bastions (Burj):</strong> These are large protruding structures along the walls where soldiers could stand and watch for enemies from all directions</li>
+                            <li><strong>Huge Gates with Iron Spikes:</strong> The gates were reinforced with iron spikes to prevent enemy elephants from breaking them down</li>
+                            <li><strong>Deep Ditches:</strong> Around the fort were deep ditches that made it difficult for enemies to reach the walls</li>
+                            <li><strong>Strategic Design:</strong> The fort was built on a hill, giving defenders a height advantage to spot approaching enemies</li>
+                        </ul>
+
+                        <div class="story-box">
+                            <h4>💡 Engineering Marvel</h4>
+                            <p>The architects designed the fort so that a clap at the entrance could be heard at the highest point—a clever early warning system without any electronics!</p>
+                        </div>
+
+                        <h2>📜 History of Golconda Fort</h2>
+                        <p>Every stone in Golconda Fort has witnessed centuries of history. Here's the fascinating timeline:</p>
+
+                        <div class="timeline-box">
+                            <h4>Historical Timeline</h4>
+                            <ul style="line-height: 2;">
+                                <li><strong>1200 CE:</strong> The fort was first built using mud and simple materials by local rulers</li>
+                                <li><strong>1518-1687:</strong> The Qutubshahi Sultans ruled from Golconda, transforming it into a magnificent fortress city with granite walls and beautiful palaces</li>
+                                <li><strong>1687:</strong> After an 8-month siege, Aurangzeb finally conquered the fort, ending the Qutubshahi dynasty</li>
+                                <li><strong>Present Day:</strong> Now a UNESCO World Heritage Site and major tourist attraction, preserving India's rich history</li>
+                            </ul>
+                        </div>
+
+                        <h2>🌳 Life Inside the Fort</h2>
+                        <p>Golconda Fort wasn't just about defense—it was a thriving city!</p>
+
+                        <h3>The Sultan's Palace</h3>
+                        <p>Two-story buildings with fine carvings, beautiful fountains on terraces, and cool rooms designed to beat the summer heat. The palace had separate quarters for the royal family, ministers, and servants.</p>
+
+                        <h3>Gardens and Fields</h3>
+                        <p>Lush gardens with fruit trees and flowers made the fort beautiful. Fields inside grew food for the people living there.</p>
+
+                        <h3>Workshops and Markets</h3>
+                        <p>Golconda was famous for diamond trading! Artisans worked in workshops making jewelry, weapons, and beautiful crafts. Markets buzzed with activity as thousands of people bought and sold goods daily.</p>
+
+                        <h2>🛡️ The Unbreakable Defense</h2>
+                        <p>Why was Golconda Fort so difficult to conquer?</p>
+
+                        <div class="info-box">
+                            <h4>⚔️ The 8-Month Siege</h4>
+                            <p>When Aurangzeb attacked Golconda Fort with a massive army, he couldn't break through! His soldiers tried for 8 whole months but failed to breach the fort's defenses.</p>
+                            <p><strong>How it finally fell:</strong> The fort only fell when someone from inside betrayed the defenders and opened the gates for Aurangzeb's army—proving that the fort's design was truly impenetrable!</p>
+                        </div>
+
+                        <h2>💧 Ancient Water Management</h2>
+                        <p>One of the most amazing features of Golconda Fort is how they managed water—without any electricity or modern motors!</p>
+
+                        <div class="story-box">
+                            <h4>The Challenge</h4>
+                            <p>The Sultan's palace was at the top of the hill, but water sources were at the bottom. How do you lift thousands of liters of water up a steep hill every day?</p>
+                        </div>
+
+                        <div class="info-box">
+                            <h4>🌟 The Ingenious Solution</h4>
+                            <p>The engineers designed a system using:</p>
+                            <ul>
+                                <li><strong>Bullocks (Persian Wheels):</strong> Strong bulls walked in circles, turning large wheels</li>
+                                <li><strong>Connected Wheels:</strong> These wheels were connected to a system of smaller wheels</li>
+                                <li><strong>Clay Pipes:</strong> Water traveled through clay pipes embedded in the walls</li>
+                                <li><strong>Step System:</strong> Water was lifted in stages—from one level to the next—until it reached the top</li>
+                                <li><strong>Storage Tanks:</strong> At the top, water was stored in large tanks for daily use</li>
+                            </ul>
+                            <p style="margin-top: 1rem;"><em>This water system worked for hundreds of years without electricity! It shows how ancient engineers used simple machines (wheels, pulleys, and animal power) to solve complex problems.</em></p>
+                        </div>
+
+                        <h2>🗺️ Reading Maps and Directions</h2>
+                        <p>When you visit a fort, a map helps you explore! Let's learn about maps and directions:</p>
+
+                        <h3>The Four Main Directions</h3>
+                        <p>Maps always show four cardinal directions—North (N), South (S), East (E), and West (W). The sun rises in the East and sets in the West!</p>
+
+                        <div class="story-box">
+                            <h4>🧭 Try This</h4>
+                            <p>When you visit any historical place, get a map at the entrance. Can you find where you are and plan your route to different attractions? In the fort map, you can locate the main entrance gate, the Sultan's palace (often at the highest point), the bastions, gardens and wells, and the museum!</p>
+                        </div>
+
+                        <h2>🏺 Treasures from the Past</h2>
+                        <p>The Golconda Fort Museum houses amazing artifacts that tell us about life hundreds of years ago. When archaeologists dug around the fort, they found:</p>
+
+                        <ul style="line-height: 1.8; margin: 1.5rem 0;">
+                            <li><strong>Clay Pots:</strong> Used for storing water, grain, and cooking. Some had beautiful designs!</li>
+                            <li><strong>Jewelry:</strong> Gold and silver ornaments worn by queens and nobles</li>
+                            <li><strong>Weapons:</strong> Swords, shields, and arrowheads used by soldiers</li>
+                            <li><strong>Coins:</strong> Old currency showing the faces of Sultans who ruled</li>
+                            <li><strong>Stone Carvings:</strong> Pieces of decorated walls and pillars</li>
+                            <li><strong>Tools:</strong> Instruments used by craftsmen and farmers</li>
+                        </ul>
+
+                        <div class="info-box">
+                            <h4>🔬 Archaeology Connection</h4>
+                            <p>Archaeologists are like time detectives—they carefully dig, clean, and study old objects to understand how people lived in the past. Each artifact is like a piece of a puzzle!</p>
+                        </div>
+
+                        <h2>🏛️ Preserving Our Heritage</h2>
+                        <p>Golconda Fort is over 800 years old! How do we make sure it lasts for future generations?</p>
+
+                        <h3>Why Preserve Historical Sites?</h3>
+                        <ul style="line-height: 1.8; margin: 1.5rem 0;">
+                            <li>They teach us about our ancestors and their achievements</li>
+                            <li>They inspire us with ancient engineering and artistic skills</li>
+                            <li>They give us a sense of identity and pride in our culture</li>
+                            <li>They attract tourists, creating jobs and supporting local communities</li>
+                            <li>They are irreplaceable—once destroyed, they're lost forever</li>
+                        </ul>
+
+                        <div class="story-box">
+                            <h4>💚 You Can Help</h4>
+                            <p>When you visit historical sites, don't litter, don't touch or damage old structures, and follow all rules. Every visitor is a guardian of our shared heritage!</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- AI Tutor Tab -->
+                <div id="tutor-tab" class="tab-content">
+                    <section class="content-section">
+                        <h2>🤖 AI History Tutor</h2>
+                        <p>Your personal guide to understanding Golconda Fort's fascinating history and architecture! I can narrate the chapter or answer your questions.</p>
+
+                        <div style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 2rem; border-radius: 12px; margin: 2rem 0;">
+                            <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1.5rem; flex-wrap: wrap;">
+                                <button id="start-narration" style="padding: 0.75rem 2rem; background: #d97706; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem;">▶️ Start Narration</button>
+                                <button id="pause-narration" style="padding: 0.75rem 2rem; background: #64748b; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem;" disabled>⏸️ Pause</button>
+                                <button id="stop-narration" style="padding: 0.75rem 2rem; background: #dc2626; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem;" disabled>⏹️ Stop</button>
+                            </div>
+
+                            <div id="chat-window" style="background: white; border-radius: 12px; padding: 1.5rem; min-height: 400px; max-height: 600px; overflow-y: auto; margin-bottom: 1.5rem;">
+                                <div style="margin: 1rem 0; padding: 1rem; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 12px;">
+                                    <div style="font-weight: 600; color: #92400e; margin-bottom: 0.5rem;">🏰 History Tutor</div>
+                                    <p style="margin: 0;">Hello! I'm your AI History Tutor. I can help you explore Golconda Fort's amazing history and architecture. Click "Start Narration" to hear the chapter, or ask me any questions about forts, ancient engineering, or historical preservation!</p>
+                                </div>
+                            </div>
+
+                            <div style="display: flex; gap: 1rem;">
+                                <input type="text" id="user-question" placeholder="Ask me anything about Golconda Fort..." style="flex: 1; padding: 0.75rem; border: 2px solid #d97706; border-radius: 8px; font-size: 1rem;">
+                                <button id="ask-btn" style="padding: 0.75rem 2rem; background: #d97706; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 1rem;">Ask 🎤</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Practice Tab -->
+                <div id="practice-tab" class="tab-content">
+                    <section class="content-section">
+                        <h2>🎮 Interactive Activities</h2>
+                        <p>Practice what you learned through these fun interactive demos!</p>
+
+                        <div class="demo-grid">
+                            <div class="demo-card">
+                                <h3>🏰 Explore the Fort</h3>
+                                <p>Navigate through Golconda Fort and discover its key features</p>
+                                <button class="start-demo-btn" onclick="initFortExplorer()">Start Exploring</button>
+                            </div>
+
+                            <div class="demo-card">
+                                <h3>🛡️ Defend the Bastion</h3>
+                                <p>Learn how soldiers used bastions to defend against enemies</p>
+                                <button class="start-demo-btn" onclick="initBastionDefense()">Start Defense</button>
+                            </div>
+
+                            <div class="demo-card">
+                                <h3>💧 Water Lifting System</h3>
+                                <p>See how ancient engineers lifted water to the hilltop palace</p>
+                                <button class="start-demo-btn" onclick="initWaterSystem()">Watch System</button>
+                            </div>
+
+                            <div class="demo-card">
+                                <h3>🗺️ Map Direction Finder</h3>
+                                <p>Practice reading maps and finding directions in the fort</p>
+                                <button class="start-demo-btn" onclick="initMapDirections()">Practice Directions</button>
+                            </div>
+                        </div>
+
+                        <!-- Demo containers will be added here dynamically -->
+                        <div id="fort-explorer-container"></div>
+                        <div id="bastion-defense-container"></div>
+                        <div id="water-system-container"></div>
+                        <div id="map-directions-container"></div>
+                    </section>
+                </div>
+
+                <!-- Test Tab -->
+                <div id="test-tab" class="tab-content">
+                    <div id="quiz-container"></div>
+                </div>
+
+                <!-- My Notes Tab -->
+                <div id="notes-tab" class="tab-content">
+                    <h2>✍️ My Notes - Walls Tell Stories</h2>
+                    <p>Dive deeper into the amazing history, architecture, and engineering of Golconda Fort!</p>
+
+                    <div class="story-box">
+                        <h4>🏰 More Than Just a Fort - It Was a Complete City!</h4>
+                        <p>When we think "fort," we might imagine just thick walls and soldiers. But Golconda was like a mini-country!</p>
+                        <p><strong>Imagine this:</strong> 50,000 people lived inside these walls - that's like a whole town! They had:</p>
+                        <ul>
+                            <li>🏛️ <strong>Royal palaces</strong> with beautiful fountains and cool terraces</li>
+                            <li>🌳 <strong>Gardens and orchards</strong> growing fruits and flowers</li>
+                            <li>🌾 <strong>Agricultural fields</strong> inside the fort growing food</li>
+                            <li>💎 <strong>Diamond workshops</strong> - Golconda was FAMOUS for diamonds!</li>
+                            <li>🏪 <strong>Bustling markets</strong> where people bought and sold goods</li>
+                            <li>🏠 <strong>Houses for families</strong> - not just soldiers, but merchants, craftspeople, teachers, and children!</li>
+                        </ul>
+                        <p><strong>Self-sufficiency was key:</strong> During an attack or siege, the fort needed to survive for months without outside help. So they had everything inside - water systems, food production, workshops making weapons and tools, and even entertainment!</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>🛡️ The 87 Bastions - Eyes Everywhere!</h4>
+                        <p>Bastions (called "burj" in Urdu/Hindi) were one of the smartest defensive features. Here's why they're brilliant:</p>
+                        <p><strong>The Problem:</strong> If you just have a straight wall, enemies can hide against it. Soldiers inside can't see what's happening right below them!</p>
+                        <p><strong>The Solution:</strong> Build bastions - structures that stick OUT from the wall!</p>
+                        <p><strong>Why bastions work:</strong></p>
+                        <ul>
+                            <li>✓ <strong>360° vision:</strong> Soldiers in one bastion could see along the wall in BOTH directions</li>
+                            <li>✓ <strong>Crossfire:</strong> Two neighboring bastions could shoot arrows at the same enemy from different angles</li>
+                            <li>✓ <strong>No blind spots:</strong> Every inch of the wall was visible from at least one bastion</li>
+                            <li>✓ <strong>Early warning:</strong> Bastions rose high, letting soldiers see enemies approaching from far away</li>
+                        </ul>
+                        <p><strong>Fun math:</strong> Golconda's walls were about 10 km long with 87 bastions. That means there was a bastion about every 115 meters - soldiers were never far from a lookout point!</p>
+                    </div>
+
+                    <div class="timeline-box">
+                        <h4>📜 The Qutubshahi Dynasty - Builders and Dreamers</h4>
+                        <p>The Qutubshahi Sultans ruled from 1518 to 1687 (169 years!) and they didn't just defend - they created beauty!</p>
+                        <p><strong>What made them special:</strong></p>
+                        <ul>
+                            <li>🎨 <strong>Patrons of art:</strong> They invited poets, musicians, and artists to their court</li>
+                            <li>🏗️ <strong>Master builders:</strong> They built not just forts, but beautiful tombs, mosques, and gardens</li>
+                            <li>💎 <strong>Diamond traders:</strong> Golconda diamonds were legendary - the famous Koh-i-Noor diamond came from here!</li>
+                            <li>🌏 <strong>International traders:</strong> They traded with Persia, Arabia, and European countries</li>
+                            <li>📚 <strong>Educated rulers:</strong> Many Sultans were scholars who valued learning and science</li>
+                        </ul>
+                        <p><strong>The Qutubshahi Tombs</strong> near Golconda are architectural masterpieces - each one is like a small palace! They show how much these rulers valued beauty alongside strength.</p>
+                    </div>
+
+                    <div class="engineering-box" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #3b82f6; margin: 1.5rem 0;">
+                        <h4 style="color: #1e40af; margin-top: 0;">💧 Water System - Ancient Hydraulic Engineering Genius!</h4>
+                        <p>This is one of the coolest parts! How do you get water from the bottom of a hill to the top - without electricity, without motors, without pumps?</p>
+                        <p><strong>The Challenge:</strong></p>
+                        <ul>
+                            <li>Sultan's palace at top of hill (about 120 meters high - that's like a 40-story building!)</li>
+                            <li>Water sources at the bottom</li>
+                            <li>Need thousands of liters daily for drinking, bathing, fountains, gardens</li>
+                        </ul>
+                        <p><strong>The Persian Wheel System (also called Saqiya):</strong></p>
+                        <ol>
+                            <li><strong>Step 1 - Animal Power:</strong> Bullocks (strong bulls) walked in circles, blindfolded so they wouldn't get dizzy</li>
+                            <li><strong>Step 2 - Gear System:</strong> The circular movement turned a large horizontal wheel</li>
+                            <li><strong>Step 3 - Vertical Lift:</strong> This wheel connected to a vertical wheel with buckets attached</li>
+                            <li><strong>Step 4 - Bucket Chain:</strong> Buckets went down empty, scooped up water, came up full, and dumped into a trough</li>
+                            <li><strong>Step 5 - Step-by-Step:</strong> Water moved through several stations, each lifting it higher</li>
+                            <li><strong>Step 6 - Clay Pipes:</strong> At the top, water flowed through clay pipes hidden in the walls to reach the palace</li>
+                        </ol>
+                        <p><strong>Why this is brilliant:</strong></p>
+                        <ul>
+                            <li>Uses renewable energy (animal power - bulls need to eat and rest anyway!)</li>
+                            <li>Simple mechanics - wheels, ropes, buckets (things that rarely break)</li>
+                            <li>No complex technology to fail during a siege</li>
+                            <li>Worked reliably for hundreds of years!</li>
+                        </ul>
+                        <p><strong>Modern connection:</strong> This is the same principle as modern escalators or conveyor belts - continuous circular motion moving things from one level to another!</p>
+                    </div>
+
+                    <div class="story-box">
+                        <h4>⚔️ The 8-Month Siege - A Story of Endurance</h4>
+                        <p>In 1687, Emperor Aurangzeb wanted to conquer all of South India. Golconda Fort was his final target.</p>
+                        <p><strong>Aurangzeb's massive army arrived:</strong></p>
+                        <ul>
+                            <li>Thousands of soldiers surrounded the fort</li>
+                            <li>Powerful cannons bombarded the walls</li>
+                            <li>They cut off all roads and supplies from outside</li>
+                        </ul>
+                        <p><strong>But the fort held strong!</strong> For 8 whole months:</p>
+                        <ul>
+                            <li>✓ Thick walls withstood cannon fire</li>
+                            <li>✓ The water system kept supplying fresh water</li>
+                            <li>✓ Stored grain and food kept people fed</li>
+                            <li>✓ Soldiers defended from 87 bastions</li>
+                            <li>✓ The design prevented enemies from getting close</li>
+                        </ul>
+                        <p><strong>How did it finally fall?</strong> Not by breaking the walls! Someone inside (some say a traitor, some say after negotiations) opened the gates. This proves that Golconda's architecture and design were TRULY impenetrable!</p>
+                        <p><strong>Lesson:</strong> The strongest fortress is only as strong as the trust and unity of the people inside. Physical strength + human trust = real security.</p>
+                    </div>
+
+                    <div class="info-box">
+                        <h4>🗺️ Map Reading Skills - Navigate Like an Explorer!</h4>
+                        <p>Maps are like magical papers that shrink the real world so you can see it all at once!</p>
+                        <p><strong>Cardinal Directions - The Four Friends:</strong></p>
+                        <ul>
+                            <li><strong>North (N):</strong> If you stand facing the North Star at night, that's North!</li>
+                            <li><strong>South (S):</strong> Exactly opposite of North</li>
+                            <li><strong>East (E):</strong> Where the sun rises in the morning (remember: "E for Early sun")</li>
+                            <li><strong>West (W):</strong> Where the sun sets in the evening</li>
+                        </ul>
+                        <p><strong>How to use directions on a fort map:</strong></p>
+                        <ol>
+                            <li>Find the compass rose (usually shows N, S, E, W)</li>
+                            <li>Locate your current position ("You are here" marker)</li>
+                            <li>Find where you want to go</li>
+                            <li>Use directions to describe the path: "Go north towards the main gate, then turn east..."</li>
+                        </ol>
+                        <p><strong>Practice tip:</strong> Next time you go somewhere new, ask for a map! Try to navigate using it. It's like a treasure hunt where the treasure is learning!</p>
+                    </div>
+
+                    <div class="think-box" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #6366f1; margin: 1.5rem 0;">
+                        <h4 style="color: #3730a3; margin-top: 0;">🏺 Archaeology - Reading Stories from Broken Pots!</h4>
+                        <p>Archaeologists are time detectives! When they find a broken pot, they don't just see trash - they see a story!</p>
+                        <p><strong>What one clay pot can tell us:</strong></p>
+                        <ul>
+                            <li><strong>Shape & Size:</strong> Was it for storing grain? Carrying water? Cooking?</li>
+                            <li><strong>Decorations:</strong> What patterns did people like? What symbols were important to them?</li>
+                            <li><strong>Material:</strong> What kind of clay? This tells where it was made!</li>
+                            <li><strong>Residue inside:</strong> Scientists can analyze tiny particles to know what food was cooked!</li>
+                            <li><strong>Age:</strong> Using Carbon-14 dating, they can tell how old it is (even thousands of years!)</li>
+                            <li><strong>Context:</strong> Where was it found? In a palace (rich people) or outside walls (common folk)?</li>
+                        </ul>
+                        <p><strong>Other artifacts found at Golconda:</strong></p>
+                        <ul>
+                            <li>💍 <strong>Jewelry:</strong> Shows fashion, wealth, and metalworking skills</li>
+                            <li>⚔️ <strong>Weapons:</strong> Tells about battles, military technology, and threats they faced</li>
+                            <li>🪙 <strong>Coins:</strong> Shows trade, economy, and which rulers were in power</li>
+                            <li>🏺 <strong>Stone carvings:</strong> Reveals art styles, religious beliefs, and important events</li>
+                            <li>🔧 <strong>Tools:</strong> Shows what work people did - farming, crafting, building</li>
+                        </ul>
+                        <p><strong>Try this thought experiment:</strong> If someone found YOUR room 500 years from now, what would your things tell them about you? Your books show what you like to learn. Your toys show how you play. Your clothes show the weather where you live!</p>
+                    </div>
+
+                    <div class="story-box">
+                        <h4>👑 Why Did Kings Fight for Territory?</h4>
+                        <p>Wars weren't (and shouldn't be) about just wanting more land. Let's understand the historical reasons:</p>
+                        <p><strong>Economic Reasons:</strong></p>
+                        <ul>
+                            <li><strong>Tax revenue:</strong> More land = more farmers = more crops = more taxes collected</li>
+                            <li><strong>Resources:</strong> Some areas had gold mines, diamond mines, or fertile soil</li>
+                            <li><strong>Trade control:</strong> Forts along trade routes could charge fees from merchants</li>
+                        </ul>
+                        <p><strong>Strategic Reasons:</strong></p>
+                        <ul>
+                            <li><strong>Defense:</strong> Hilltop forts like Golconda provided protection and early warning</li>
+                            <li><strong>Buffer zones:</strong> Controlling land around your kingdom kept enemies far from your capital</li>
+                        </ul>
+                        <p><strong>Political Reasons:</strong></p>
+                        <ul>
+                            <li><strong>Power:</strong> Large empires were respected and feared</li>
+                            <li><strong>Legacy:</strong> Kings wanted to be remembered as great conquerors</li>
+                        </ul>
+                        <p><strong>The human cost:</strong> But wars caused terrible suffering - families lost loved ones, homes were destroyed, crops burned, and peaceful life disrupted.</p>
+                        <p><strong>Today's world:</strong> We've learned that cooperation works better than conquest. Countries solve disputes through dialogue, treaties, and international law (like the United Nations). We preserve forts not as war tools, but as reminders of human creativity and history we should never repeat!</p>
+                    </div>
+
+                    <div class="heritage-box" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #ec4899; margin: 1.5rem 0;">
+                        <h4 style="color: #9f1239; margin-top: 0;">💚 Preserving Heritage - Why Should We Care?</h4>
+                        <p>Golconda Fort is over 800 years old. Why spend money preserving old buildings when we could build new things?</p>
+                        <p><strong>Because heritage is priceless:</strong></p>
+                        <ul>
+                            <li>📚 <strong>Living Textbooks:</strong> Forts teach history better than any book - you can TOUCH the walls, WALK the paths, FEEL the history!</li>
+                            <li>🎓 <strong>Engineering Lessons:</strong> Ancient builders solved problems without modern technology - we can learn from their innovations!</li>
+                            <li>🌟 <strong>Cultural Identity:</strong> These monuments remind us where we come from and make us proud of our heritage</li>
+                            <li>💼 <strong>Economic Value:</strong> Tourism creates jobs for guides, shopkeepers, hotels, and restaurants</li>
+                            <li>🎨 <strong>Artistic Inspiration:</strong> Beautiful architecture inspires artists, architects, and designers today</li>
+                            <li>⏳ <strong>Irreplaceable:</strong> Once destroyed, they're gone FOREVER - no amount of money can recreate authentic history</li>
+                        </ul>
+                        <p><strong>Organizations protecting our heritage:</strong></p>
+                        <ul>
+                            <li><strong>ASI (Archaeological Survey of India):</strong> Government body that maintains and protects monuments across India</li>
+                            <li><strong>UNESCO:</strong> Makes important sites "World Heritage Sites" to ensure global protection</li>
+                            <li><strong>INTACH:</strong> Works to preserve India's natural and cultural heritage</li>
+                        </ul>
+                        <p><strong>YOU can be a heritage guardian:</strong></p>
+                        <ul>
+                            <li>✓ Don't litter at historical sites</li>
+                            <li>✓ Never write or carve on ancient walls</li>
+                            <li>✓ Follow all rules and guidelines</li>
+                            <li>✓ Learn about the place before visiting - respect its history</li>
+                            <li>✓ Share what you learn with friends and family</li>
+                            <li>✓ Report any damage you see to authorities</li>
+                        </ul>
+                    </div>
+
+                    <div class="activity-box" style="background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%); padding: 1.5rem; border-radius: 12px; margin: 1.5rem 0;">
+                        <h4 style="color: #166534; margin-top: 0;">🔍 Fun Activities to Try!</h4>
+                        <p><strong>1. Build Your Own Fort Model:</strong></p>
+                        <ul>
+                            <li>Use cardboard, clay, or Lego blocks</li>
+                            <li>Include: walls, bastions, gates, and a palace</li>
+                            <li>Add a moat (water ditch) around it</li>
+                            <li>Test it: Can your toy soldiers defend it from different angles?</li>
+                        </ul>
+                        <p><strong>2. Water Lifting Experiment:</strong></p>
+                        <ul>
+                            <li>Get a bucket of water (bottom floor) and an empty container (upper floor)</li>
+                            <li>Challenge: Move water upstairs using only a rope and small cup</li>
+                            <li>Time yourself - how long does it take?</li>
+                            <li>Now imagine doing this for a whole palace - that's why the Persian wheel was genius!</li>
+                        </ul>
+                        <p><strong>3. Direction Detective Game:</strong></p>
+                        <ul>
+                            <li>Stand outside on a sunny day around noon</li>
+                            <li>Put a stick in the ground and mark where its shadow falls (that points roughly North!)</li>
+                            <li>Now mark East (sunrise direction), West (sunset), and South</li>
+                            <li>Use these to navigate: "The big tree is to the East of my house..."</li>
+                        </ul>
+                        <p><strong>4. Artifact Archaeology:</strong></p>
+                        <ul>
+                            <li>Find some old objects at home (with permission!) - old coins, photos, tools</li>
+                            <li>Pretend you're an archaeologist from the future</li>
+                            <li>What do these objects tell you about your family's life?</li>
+                            <li>Write a "research report" describing each artifact and its story!</li>
+                        </ul>
+                    </div>
+
+                    <div class="summary-box" style="background: linear-gradient(135deg, #c5cae9 0%, #9fa8da 100%); padding: 1.5rem; border-radius: 12px; border-left: 4px solid #3f51b5; margin: 1.5rem 0;">
+                        <h4 style="color: #1a237e; margin-top: 0;">🎓 Key Takeaways - What We Learned</h4>
+                        <ul>
+                            <li><strong>Golconda was a fortress-city:</strong> Not just military, but a complete town with 50,000 residents, markets, workshops, and farms</li>
+                            <li><strong>87 Bastions provided 360° defense:</strong> Smart architectural design eliminated blind spots and enabled crossfire</li>
+                            <li><strong>Qutubshahi Sultans (1518-1687):</strong> Built magnificent structures, traded diamonds, and valued art and culture</li>
+                            <li><strong>Persian Wheel water system:</strong> Ingenious use of animal power, gears, and buckets to lift water up steep hills without electricity</li>
+                            <li><strong>8-month siege proved design excellence:</strong> Fort only fell when gates were opened from inside, not by breaking walls</li>
+                            <li><strong>Map reading uses cardinal directions:</strong> N-S-E-W help us navigate and understand spatial relationships</li>
+                            <li><strong>Archaeology reveals past lives:</strong> Artifacts like pottery, jewelry, and tools tell stories of how people lived centuries ago</li>
+                            <li><strong>Heritage preservation is essential:</strong> Historical sites teach us, inspire us, and connect us to our roots</li>
+                            <li><strong>Modern perspective on war:</strong> Today we value cooperation over conquest and preserve forts as cultural treasures</li>
+                        </ul>
+                        <p><strong>The big lesson:</strong> Every wall, every stone, every broken pot at Golconda tells a story of human ingenuity, resilience, and creativity. When we preserve and study these monuments, we're not just looking backward - we're learning lessons for building a better future!</p>
+                    </div>
+                </div>
+
+                <a href="index.html" class="back-link">← Back to Chapters</a>
+            </div>
+        </main>
+
+        <footer class="main-footer">
+            <div class="footer-content">
+                <p>&copy; 2024 Kalike - Discover History Through Exploration</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="scripts/ai-tutor-walls.js"></script>
+    <script src="scripts/fort-explorer-demo.js"></script>
+    <script src="scripts/bastion-defense-demo.js"></script>
+    <script src="scripts/water-system-demo.js"></script>
+    <script src="scripts/map-directions-demo.js"></script>
+    <script src="scripts/quiz-walls.js"></script>
+    <script>
+        // Tab switching functionality
+        document.querySelectorAll('.tab-button').forEach(button => {
+            button.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+
+                // Remove active class from all buttons and tabs
+                document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                // Add active class to clicked button and corresponding tab
+                this.classList.add('active');
+                document.getElementById(targetTab + '-tab').classList.add('active');
+
+                // Initialize content based on tab
+                if (targetTab === 'tutor' && !window.aiTutorInitialized) {
+                    initializeAITutor();
+                    window.aiTutorInitialized = true;
+                } else if (targetTab === 'test' && !window.quizInitialized) {
+                    loadQuiz();
+                    window.quizInitialized = true;
+                }
+            });
+        });
+
+        console.log('🏰 Walls Tell Stories chapter loaded successfully!');
+    </script>
+</body>
+</html>

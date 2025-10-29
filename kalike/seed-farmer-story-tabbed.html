@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter 12: A Seed Tells a Farmer's Story - ಕಲಿಕೆ</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        :root {
+            --primary-color: #3b9b9b;
+            --secondary-color: #2c7a7a;
+            --accent-color: #4db8b8;
+            --light-bg: #f0f9ff;
+            --card-bg: #ffffff;
+            --text-dark: #1a202c;
+            --text-gray: #4a5568;
+        }
+
+        body {
+            background: #f8f9fa;
+            margin: 0;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+        }
+
+        .chapter-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .chapter-header {
+            background: white;
+            color: var(--text-dark);
+            padding: 3rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .chapter-header h1 {
+            margin: 0 0 0.5rem 0;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.3;
+        }
+
+        .chapter-header h1 .highlight {
+            color: var(--primary-color);
+        }
+
+        .chapter-meta {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            background: var(--light-bg);
+            color: var(--text-gray);
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            background: white;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .tab-button {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            background: transparent;
+            color: var(--text-gray);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .tab-button:hover {
+            background: var(--light-bg);
+            color: var(--primary-color);
+        }
+
+        .tab-button.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            min-height: 500px;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            margin-bottom: 2.5rem;
+        }
+
+        .content-section h2 {
+            color: var(--text-dark);
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-bg);
+        }
+
+        .story-box, .info-box, .highlight-box, .warning-box, .reflection-box,
+        .quote-box, .case-study-box, .practical-tip, .news-report, .think-box, .activity-box {
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1.5rem;
+            background: #f7fafc;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .story-box, .info-box, .highlight-box, .warning-box, .reflection-box,
+        .quote-box, .case-study-box, .practical-tip, .news-report, .think-box, .activity-box {
+            color: var(--text-dark);
+        }
+
+        .story-box h3, .info-box h3, .highlight-box h3, .warning-box h3,
+        .reflection-box h3, .quote-box h3, .case-study-box h3,
+        .practical-tip h3, .news-report h3, .think-box h3, .activity-box h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .quote-box {
+            font-style: italic;
+            font-size: 1.1em;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+        }
+
+        .news-report {
+            font-family: 'Georgia', serif;
+        }
+
+        .news-report .report-date {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            overflow-x: auto;
+            display: block;
+        }
+
+        .comparison-table table {
+            width: 100%;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: var(--light-bg);
+        }
+
+        .process-steps {
+            counter-reset: step-counter;
+        }
+
+        .process-step {
+            position: relative;
+            padding: 20px 20px 20px 60px;
+            margin: 15px 0;
+            background: white;
+            border-radius: 10px;
+            border-left: 5px solid var(--accent-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .process-step::before {
+            counter-increment: step-counter;
+            content: counter(step-counter);
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .process-step h4 {
+            margin: 0 0 8px 0;
+            color: var(--primary-color);
+        }
+
+        .process-step .technology {
+            color: #6b7280;
+            font-size: 0.9em;
+            font-style: italic;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .demo-card {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .demo-card:hover {
+            background: var(--light-bg);
+            border-left-width: 6px;
+        }
+
+        .demo-card h3 {
+            color: var(--primary-color);
+            margin: 0.75rem 0;
+            font-size: 1.25rem;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            background: var(--secondary-color);
+        }
+
+        #tutor-content, #demos-content, #quiz-content {
+            min-height: 400px;
+        }
+
+        /* AI Tutor, Practice, Quiz styling */
+        #tutor-content h2, #demos-content h2, #quiz-content h2 {
+            color: var(--text-dark);
+            font-size: 1.75rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light-bg);
+        }
+
+        #tutor-content p, #demos-content p, #quiz-content p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .ai-chat-container, .quiz-container {
+            background: #f7fafc;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+    </style>
+</head>
+<body>
+    <div class="chapter-container">
+        <div class="chapter-header">
+            <h1>🌾 Chapter 12: A Seed Tells a Farmer's Story</h1>
+            <p>Discover the changes in Indian farming through the eyes of a bajra seed stored since 1940</p>
+            <div class="chapter-meta">
+                <span class="meta-item">📚 Grade 5 Science</span>
+                <span class="meta-item">⏱️ 30-35 minutes</span>
+                <span class="meta-item">🌾 Agriculture & Progress</span>
+            </div>
+        </div>
+
+        <div class="tabs-container">
+            <button class="tab-button active" onclick="switchTab('learn')">📖 Learn</button>
+            <button class="tab-button" onclick="switchTab('notes')">✍️ My Notes</button>
+            <button class="tab-button" onclick="switchTab('tutor')">🤖 AI Tutor</button>
+            <button class="tab-button" onclick="switchTab('practice')">🎮 Practice</button>
+            <button class="tab-button" onclick="switchTab('test')">📝 Test</button>
+        </div>
+
+        <div id="learn-tab" class="tab-content active">
+            <div id="learn-content"></div>
+            <button onclick="window.location.href='index.html'" class="back-button">← Back to Chapters</button>
+        </div>
+
+        <div id="notes-tab" class="tab-content">
+            <div id="notes-content"></div>
+            <button onclick="window.location.href='index.html'" class="back-button">← Back to Chapters</button>
+        </div>
+
+        <div id="tutor-tab" class="tab-content">
+            <div id="tutor-content">
+                <p>Loading AI Tutor...</p>
+            </div>
+        </div>
+
+        <div id="practice-tab" class="tab-content">
+            <div id="demos-content">
+                <p>Loading interactive demos...</p>
+            </div>
+        </div>
+
+        <div id="test-tab" class="tab-content">
+            <div id="quiz-content">
+                <p>Loading quiz...</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { seedFarmerStoryContent } from './content/grades/grade-5/subjects/science/chapters/seed-farmer-story.js';
+
+        let tutorInitialized = false;
+        let demosInitialized = false;
+        let quizInitialized = false;
+
+        let notesInitialized = false;
+
+        window.switchTab = function(tabName) {
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(tabName + '-tab').classList.add('active');
+
+            if (tabName === 'notes' && !notesInitialized) {
+                renderNotesContent();
+                notesInitialized = true;
+            } else if (tabName === 'tutor' && !tutorInitialized) {
+                initializeTutor();
+                tutorInitialized = true;
+            } else if (tabName === 'practice' && !demosInitialized) {
+                initializeDemos();
+                demosInitialized = true;
+            } else if (tabName === 'test' && !quizInitialized) {
+                initializeQuiz();
+                quizInitialized = true;
+            }
+        };
+
+        function renderLearnContent() {
+            const container = document.getElementById('learn-content');
+            let html = '';
+
+            seedFarmerStoryContent.sections.forEach(section => {
+                html += `<div class="content-section">`;
+                html += `<h2>${section.title}</h2>`;
+
+                section.content.forEach(item => {
+                    if (item.type === 'story-box' || item.type === 'info-box' || item.type === 'highlight-box' ||
+                        item.type === 'warning-box' || item.type === 'reflection-box' || item.type === 'quote-box' ||
+                        item.type === 'case-study-box' || item.type === 'practical-tip' || item.type === 'problem-box') {
+                        html += `<div class="${item.type}">`;
+                        if (item.title) html += `<h3>${item.title}</h3>`;
+                        html += `<div>${item.content.replace(/\n/g, '<br>')}</div>`;
+                        html += `</div>`;
+                    } else if (item.type === 'news-report') {
+                        html += `<div class="${item.type}">`;
+                        html += `<h3>${item.title}</h3>`;
+                        html += `<div class="report-date">${item.date}</div>`;
+                        html += `<div>${item.content.replace(/\n/g, '<br>')}</div>`;
+                        html += `</div>`;
+                    } else if (item.type === 'comparison-table') {
+                        html += `<div class="comparison-table">`;
+                        html += `<h3>${item.title}</h3>`;
+                        html += `<table>`;
+                        html += `<tr>${item.headers.map(h => `<th>${h}</th>`).join('')}</tr>`;
+                        item.rows.forEach(row => {
+                            html += `<tr>${row.map(cell => `<td>${cell}</td>`).join('')}</tr>`;
+                        });
+                        html += `</table></div>`;
+                    } else if (item.type === 'process-steps') {
+                        html += `<div class="process-steps">`;
+                        html += `<h3>${item.title}</h3>`;
+                        item.steps.forEach(step => {
+                            html += `<div class="process-step">`;
+                            html += `<h4>${step.title}</h4>`;
+                            html += `<p>${step.description}</p>`;
+                            html += `<div class="technology">Technology: ${step.technology}</div>`;
+                            html += `</div>`;
+                        });
+                        html += `</div>`;
+                    } else if (item.type === 'comparison-box') {
+                        html += `<div class="comparison-box">`;
+                        html += `<h3>${item.title}</h3>`;
+                        html += `<div>${item.content.replace(/\n/g, '<br>')}</div>`;
+                        html += `</div>`;
+                    }
+                });
+
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function renderNotesContent() {
+            const container = document.getElementById('notes-content');
+            container.innerHTML = `
+                <style>
+                    /* Clean Professional Design - Book Layout Style */
+                    #notes-content {
+                        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+                        max-width: 900px;
+                        margin: 0 auto;
+                        padding: 2rem 1.5rem;
+                        background: #ffffff;
+                        color: #2d3748;
+                    }
+
+                    #notes-content .content-section {
+                        margin-bottom: 2rem;
+                    }
+
+                    /* Main heading with color accent */
+                    #notes-content h2 {
+                        font-size: 2rem;
+                        font-weight: 700;
+                        color: #1a202c;
+                        margin: 0 0 0.75rem 0;
+                        line-height: 1.3;
+                        letter-spacing: -0.02em;
+                    }
+
+                    #notes-content h2 .highlight {
+                        color: #3b9b9b;
+                        position: relative;
+                    }
+
+                    /* Section headings */
+                    #notes-content h3 {
+                        font-size: 1.375rem;
+                        font-weight: 600;
+                        color: #1a202c;
+                        margin: 1.5rem 0 0.75rem 0;
+                        line-height: 1.4;
+                    }
+
+                    /* Intro text with subtle background */
+                    #notes-content .intro-text {
+                        font-size: 1.0625rem;
+                        line-height: 1.6;
+                        color: #4a5568;
+                        margin: 0 0 1.5rem 0;
+                        padding: 1.25rem;
+                        background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+                        border-radius: 8px;
+                    }
+
+                    /* Content boxes with clean styling */
+                    #notes-content .story-box,
+                    #notes-content .info-box,
+                    #notes-content .think-box,
+                    #notes-content .important-box,
+                    #notes-content .activity-box {
+                        padding: 1.25rem;
+                        margin: 1rem 0;
+                        background: #f7fafc;
+                        border-radius: 8px;
+                        border-left: 4px solid #3b9b9b;
+                    }
+
+                    #notes-content p {
+                        line-height: 1.6;
+                        color: #2d3748;
+                        margin: 0 0 0.75rem 0;
+                        font-size: 1rem;
+                    }
+
+                    #notes-content strong {
+                        color: #1a202c;
+                        font-weight: 600;
+                    }
+
+                    #notes-content ul,
+                    #notes-content ol {
+                        margin: 0.75rem 0;
+                        padding-left: 1.5rem;
+                    }
+
+                    #notes-content li {
+                        margin: 0.5rem 0;
+                        line-height: 1.6;
+                        color: #2d3748;
+                        font-size: 1rem;
+                    }
+
+                    #notes-content li::marker {
+                        color: #3b9b9b;
+                    }
+
+                    #notes-content em {
+                        color: #4a5568;
+                        font-style: italic;
+                    }
+
+                    /* Responsive */
+                    @media (max-width: 768px) {
+                        #notes-content {
+                            padding: 2.5rem 1.5rem;
+                        }
+                        #notes-content h2 {
+                            font-size: 2rem;
+                        }
+                        #notes-content h3 {
+                            font-size: 1.5rem;
+                        }
+                    }
+                </style>
+
+                <div class="content-section">
+                    <h2>✍️ My Thoughts on Progress & Change</h2>
+                    <div class="intro-text">
+                        This bajra seed has witnessed 80+ years of Indian farming. Let me share what its story made me think about...
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🤔 What Does "Progress" Really Mean?</h3>
+                    <div class="story-box">
+                        <p>The word "progress" appears a lot in this chapter. But I realized something:</p>
+                        <p><strong>Damjibhai's farming (1940s):</strong></p>
+                        <ul>
+                            <li>✅ Healthy soil full of earthworms</li>
+                            <li>✅ Many different crops (bajra, jowar, wheat, vegetables)</li>
+                            <li>✅ No debt - farmers owned their own seeds</li>
+                            <li>✅ Sustainable - worked for thousands of years</li>
+                            <li>❌ Lower yields per acre</li>
+                        </ul>
+
+                        <p><strong>Hasmukh's modern farming (1990s-2000s):</strong></p>
+                        <ul>
+                            <li>✅ Higher yields initially</li>
+                            <li>❌ Soil becomes weak and lifeless</li>
+                            <li>❌ Only one crop (monoculture)</li>
+                            <li>❌ Farmers in debt to buy seeds, fertilizers, pesticides</li>
+                            <li>❌ Not sustainable - needs more chemicals every year</li>
+                        </ul>
+
+                        <p><strong>My question:</strong> If "modern" farming gives more food in 10 years but ruins soil for the next 100 years, is it really progress? Or are we borrowing from the future?</p>
+
+                        <p>💡 <strong>Think about it:</strong> Sometimes "old" isn't backward, and "new" isn't automatically better. The real question is: <em>Does it work long-term?</em></p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🌾 The Secret Life of Soil</h3>
+                    <div class="info-box">
+                        <p>The chapter talks about earthworms disappearing from Hasmukh's fields. This seems small, but it's HUGE.</p>
+
+                        <p><strong>What earthworms actually do:</strong></p>
+                        <ul>
+                            <li>🪱 They eat dead leaves and turn them into rich, nutritious soil</li>
+                            <li>🪱 Their tunnels let air and water reach plant roots deep underground</li>
+                            <li>🪱 Their poop (called "castings") is the best natural fertilizer!</li>
+                            <li>🪱 One earthworm can process its own weight in soil every day</li>
+                        </ul>
+
+                        <p><strong>Why chemicals kill them:</strong> Pesticides and chemical fertilizers make soil toxic. Earthworms can't survive. Without earthworms, soil becomes hard, dead, and lifeless - just dirt, not living earth.</p>
+
+                        <p>🌍 <strong>Here's the amazing part:</strong> Healthy soil isn't just dirt - it's a living ecosystem! One handful of healthy soil contains:</p>
+                        <ul>
+                            <li>More organisms than there are people on Earth</li>
+                            <li>Billions of bacteria and fungi</li>
+                            <li>Tiny insects and worms</li>
+                            <li>All working together to feed plants</li>
+                        </ul>
+
+                        <p>When Hasmukh's soil died, he didn't just lose earthworms. He lost an entire underground city of life.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>💰 The Trap of Hybrid Seeds</h3>
+                    <div class="think-box">
+                        <p>This was the part that shocked me most:</p>
+
+                        <p><strong>Damjibhai's traditional seeds:</strong></p>
+                        <ul>
+                            <li>Save seeds from harvest → Plant next year → Free!</li>
+                            <li>Seeds adapted to local climate over generations</li>
+                            <li>Farmer is independent and self-sufficient</li>
+                        </ul>
+
+                        <p><strong>Hasmukh's hybrid seeds:</strong></p>
+                        <ul>
+                            <li>Buy seeds every year from company</li>
+                            <li>Can't save seeds - second generation plants are weak</li>
+                            <li>Seeds need specific fertilizers and pesticides (also sold by same company!)</li>
+                            <li>Farmer becomes dependent on companies</li>
+                        </ul>
+
+                        <p><strong>This is like the difference between:</strong></p>
+                        <ul>
+                            <li><strong>Owning a bicycle</strong> (traditional seeds) - maintain it yourself, ride forever</li>
+                            <li><strong>Renting a car</strong> (hybrid seeds) - pay every month, need their fuel, their service center</li>
+                        </ul>
+
+                        <p>🤯 <strong>Mind-blowing fact:</strong> For 10,000 years of farming, farmers never "bought" seeds. They saved, shared, and exchanged them freely. In just 30 years, we made farming dependent on buying seeds every year!</p>
+
+                        <p><em>Question:</em> Who benefits more from hybrid seeds - farmers or seed companies?</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>📊 Understanding the "Green Revolution"</h3>
+                    <div class="important-box">
+                        <p>The chapter mentions the Green Revolution of the 1960s-70s. Let me explain what really happened:</p>
+
+                        <p><strong>The Good:</strong></p>
+                        <ul>
+                            <li>✅ India increased food production massively</li>
+                            <li>✅ We became self-sufficient - no longer dependent on food imports</li>
+                            <li>✅ Prevented famines that might have killed millions</li>
+                        </ul>
+
+                        <p><strong>The Hidden Cost (that we're paying now):</strong></p>
+                        <ul>
+                            <li>❌ Soil degradation across India</li>
+                            <li>❌ Water table depletion - we're pumping groundwater faster than rain refills it</li>
+                            <li>❌ Loss of biodiversity - we went from growing 10 crops to just 2-3</li>
+                            <li>❌ Farmer debt crisis - need loans to buy inputs every year</li>
+                            <li>❌ Health problems from pesticide residues in food</li>
+                        </ul>
+
+                        <p><strong>The Dilemma:</strong> The Green Revolution solved the immediate problem (hunger) but created long-term problems (sustainability).</p>
+
+                        <p>🧠 <strong>This teaches us something important about solving problems:</strong> Quick solutions might create slow disasters. We need to think about consequences 10, 20, 50 years ahead.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🌱 Hope: Bhaskarbhai's Natural Farming</h3>
+                    <div class="story-box">
+                        <p>The most hopeful part of the story is Bhaskarbhai's return to natural farming. But he's not going "backward" - he's going forward with wisdom.</p>
+
+                        <p><strong>What makes natural farming different from both traditional AND modern:</strong></p>
+
+                        <ul>
+                            <li><strong>Uses traditional knowledge:</strong> No chemicals, natural fertilizers, crop diversity</li>
+                            <li><strong>Adds modern understanding:</strong> Scientific knowledge of soil biology, crop rotation, pest management</li>
+                            <li><strong>Sustainable:</strong> Soil gets healthier every year, not weaker</li>
+                            <li><strong>Economic:</strong> Less input costs, premium prices for organic produce</li>
+                        </ul>
+
+                        <p><strong>Bhaskarbhai's philosophy:</strong> "Work WITH nature, not AGAINST it."</p>
+
+                        <p>Instead of killing all insects with pesticides → Grow plants that attract helpful insects that eat harmful ones!</p>
+                        <p>Instead of chemical fertilizers → Compost, green manure, and let soil organisms do the work!</p>
+                        <p>Instead of one crop → Multiple crops that help each other!</p>
+
+                        <p>💚 <em>This is what real innovation looks like:</em> Combining ancient wisdom with modern science.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>😢 Why Are Farmers in Crisis?</h3>
+                    <div class="think-box">
+                        <p>The chapter hints at this, but let me make it clear:</p>
+
+                        <p><strong>The Debt Trap:</strong></p>
+                        <ol>
+                            <li>Farmer takes loan to buy hybrid seeds, fertilizers, pesticides</li>
+                            <li>If harvest is good and prices are good → Farmer can repay</li>
+                            <li>But if rain fails, or crop fails, or market prices crash → Cannot repay loan</li>
+                            <li>Takes bigger loan next year to pay old loan + new farming costs</li>
+                            <li>Debt keeps growing...</li>
+                        </ol>
+
+                        <p><strong>Why traditional farming didn't have this problem:</strong> Damjibhai didn't buy seeds or fertilizers. Even if harvest was poor one year, he could survive. He had no debt.</p>
+
+                        <p><strong>The Price Problem:</strong> Farmers can't set their own prices. When harvest is good everywhere, prices crash because there's too much supply. When harvest is bad, farmers have nothing to sell!</p>
+
+                        <p>📰 <strong>This is why you hear about farmer protests in the news.</strong> They're not asking for charity - they're asking for fair prices and freedom from the debt trap.</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🍎 How Farming Affects YOU</h3>
+                    <div class="activity-box">
+                        <p>You might think "I'm not a farmer, why should I care?" Here's why:</p>
+
+                        <p><strong>1. Health:</strong> Food grown with lots of pesticides has residues. You're eating traces of chemicals designed to kill insects. Is that safe long-term?</p>
+
+                        <p><strong>2. Nutrition:</strong> Food from healthy soil has more vitamins and minerals. Food from dead soil looks the same but has less nutrition!</p>
+
+                        <p><strong>3. Water:</strong> Chemical fertilizers seep into groundwater. The water you drink might contain nitrates from farms miles away.</p>
+
+                        <p><strong>4. Climate:</strong> Healthy soil stores carbon (fights climate change). Dead soil releases carbon (worsens climate change).</p>
+
+                        <p><strong>5. Future:</strong> If soil keeps degrading, where will food come from in 50 years? We can't eat money or technology!</p>
+
+                        <p>🌾 <em>Every meal connects you to a farmer and to the soil.</em> Your food choices matter!</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🔍 Questions This Chapter Raised For Me...</h3>
+                    <div class="think-box">
+                        <p><strong>1.</strong> Is it possible to feed 1.4 billion Indians without chemical farming? Or do we need a middle path?</p>
+
+                        <p><strong>2.</strong> Why do we call Damjibhai's farming "traditional" (sounds old) instead of "sustainable" (sounds smart)? Are words changing how we think about it?</p>
+
+                        <p><strong>3.</strong> If farmers are so important (they feed everyone!), why are they often poor? What's wrong with how we value work in society?</p>
+
+                        <p><strong>4.</strong> The seed was stored in a wooden box since 1940. It can still grow! But hybrid seeds lose viability in 1-2 years. What have we lost by making seeds that don't last?</p>
+
+                        <p><strong>5.</strong> Technology companies are now making apps for farmers, drones for spraying, AI for crop prediction. Will this help small farmers? Or will it make farming even more expensive and complicated?</p>
+
+                        <p><strong>6.</strong> In your grandparents' time, families grew some of their own food (even in cities - kitchen gardens). Now we buy everything. Did we gain convenience but lose connection to food?</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🎯 What I Can DO</h3>
+                    <div class="activity-box">
+                        <p><strong>Actions I can take right now:</strong></p>
+
+                        <p>🌱 <strong>Start a small organic garden</strong> - even one pot with tomatoes! Experience how plants grow. Talk to earthworms!</p>
+
+                        <p>🛒 <strong>Support local farmers</strong> - Farmer's markets, organic stores. Yes, it might cost more, but you're paying for healthy food AND helping farmers escape the debt trap.</p>
+
+                        <p>🎓 <strong>Learn where food comes from</strong> - Not just "from grocery store"! Which state grows your rice? How far did it travel? How was it grown?</p>
+
+                        <p>♻️ <strong>Compost food waste</strong> - Don't throw vegetable peels in trash. Compost them! Turn waste into rich soil. It's like magic!</p>
+
+                        <p>💬 <strong>Talk to your grandparents</strong> - Ask them about old farming methods, old seeds, old food varieties. They might remember things being lost!</p>
+
+                        <p>📰 <strong>Follow farming news</strong> - Understand farmer issues. When you're an adult voter, you'll make informed choices about agricultural policy.</p>
+
+                        <p>🌾 <strong>Don't waste food</strong> - Every grain that goes to waste represents a farmer's hard work, precious water, and fertile soil. Respect it.</p>
+
+                        <p>🍎 <strong>Reduce packaged food</strong> - Heavily processed food often comes from the most chemical-intensive farming. Whole foods are healthier for you AND for soil!</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>💎 The Wisdom of a Seed</h3>
+                    <div class="story-box" style="background: linear-gradient(135deg, #92400e, #78350f); color: white; padding: 25px;">
+                        <p style="font-size: 1.2em; margin: 0;"><strong>"I am small, but I contain the future."</strong></p>
+                        <p style="margin-top: 15px;">That's what the bajra seed is saying. In one tiny seed:</p>
+                        <ul style="margin-top: 15px;">
+                            <li>The wisdom of thousands of years of adaptation</li>
+                            <li>The ability to feed families for generations</li>
+                            <li>The power to create more seeds - infinite abundance</li>
+                            <li>The resilience to survive 80 years and still grow</li>
+                        </ul>
+                        <p style="margin-top: 15px;">When Hasmukh bought hybrid seeds, he got higher yields. But he lost independence, he lost resilience, he lost the future.</p>
+                        <p style="margin-top: 15px; font-style: italic; font-size: 1.1em;">"Development" that makes you dependent isn't development. Real progress makes you stronger, freer, and more resilient.</p>
+                        <p style="margin-top: 15px;">🌾 <em>The seed knows this. Do we?</em></p>
+                    </div>
+                </div>
+            `;
+        }
+
+        function initializeTutor() {
+            const script = document.createElement('script');
+            script.src = 'scripts/ai-tutor-farmer.js';
+            script.onload = () => {
+                if (window.initializeFarmerTutor) {
+                    window.initializeFarmerTutor();
+                }
+            };
+            document.body.appendChild(script);
+        }
+
+        function initializeDemos() {
+            const container = document.getElementById('demos-content');
+            container.innerHTML = `
+                <h2>🎮 Interactive Demonstrations</h2>
+                <p>Explore farming changes through interactive experiences:</p>
+                <div class="demo-grid">
+                    ${seedFarmerStoryContent.demos.map(demo => `
+                        <div class="demo-card" onclick="loadDemo('${demo.id}')">
+                            <div style="font-size: 3em;">🌾</div>
+                            <h3>${demo.title}</h3>
+                        </div>
+                    `).join('')}
+                </div>
+                <div id="demo-container"></div>
+            `;
+        }
+
+        window.loadDemo = function(demoId) {
+            const container = document.getElementById('demo-container');
+            container.innerHTML = '<p>Loading demo...</p>';
+
+            const script = document.createElement('script');
+            script.src = `scripts/${demoId}-demo.js`;
+            script.onload = () => {
+                const initFunction = window[`initialize${demoId.split('-').map(w => w.charAt(0).toUpperCase() + w.slice(1)).join('')}Demo`];
+                if (initFunction) {
+                    initFunction();
+                }
+            };
+            document.body.appendChild(script);
+        };
+
+        function initializeQuiz() {
+            const script = document.createElement('script');
+            script.src = 'scripts/quiz-farmer.js';
+            script.onload = () => {
+                if (window.initializeFarmerQuiz) {
+                    window.initializeFarmerQuiz();
+                }
+            };
+            document.body.appendChild(script);
+        }
+
+        renderLearnContent();
+    </script>
+</body>
+</html>

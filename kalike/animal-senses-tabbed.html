@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Super Senses - Grade 5 Science | Kalike</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles/main.css">
+
+    <!-- Custom Theme Override - Teal Theme -->
+    <style>
+        :root {
+            --primary-color: #3b9b9b !important;
+            --secondary-color: #2c7a7a !important;
+            --accent-color: #4db8b8 !important;
+            --primary-blue: #3b9b9b !important;
+            --primary-green: #3b9b9b !important;
+            --primary-purple: #3b9b9b !important;
+            --text-dark: #1a202c !important;
+            --text-gray: #4a5568 !important;
+            --light-bg: #f0f9ff !important;
+        }
+
+        body {
+            background: #f8f9fa !important;
+        }
+
+        .main-header {
+            background: white !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .chapter-header-content {
+            background: white !important;
+            border-left: 5px solid #3b9b9b !important;
+            border-radius: 12px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .chapter-tabs {
+            background: white !important;
+            border-radius: 12px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .tab-btn {
+            background: transparent !important;
+            color: #4a5568 !important;
+            border-radius: 8px !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .tab-btn:hover {
+            background: #f0f9ff !important;
+            color: #3b9b9b !important;
+        }
+
+        .tab-btn.active {
+            background: #3b9b9b !important;
+            color: white !important;
+        }
+
+        .tab-content {
+            background: white !important;
+            border-radius: 12px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        }
+
+        .story-card, .info-box, .activity-box, .think-box,
+        .scenario-card, .sense-card, .comparison-card {
+            background: #f7fafc !important;
+            border-left: 4px solid #3b9b9b !important;
+            border-radius: 8px !important;
+        }
+
+        .nav-btn, .btn-primary, .cta-button {
+            background: #3b9b9b !important;
+            border-radius: 8px !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .nav-btn:hover, .btn-primary:hover, .cta-button:hover {
+            background: #2c7a7a !important;
+        }
+
+        .progress-fill {
+            background: #3b9b9b !important;
+        }
+
+        .reading-progress {
+            background: #3b9b9b !important;
+        }
+
+        h1, h2, h3, h4 {
+            color: #1a202c !important;
+        }
+
+        .meta-item {
+            background: #f0f9ff !important;
+            color: #4a5568 !important;
+        }
+
+        /* My Notes Tab - Clean Formatting */
+        #notes-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        #notes-content .content-section {
+            margin-bottom: 2rem;
+        }
+
+        #notes-content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1a202c !important;
+            margin: 0 0 0.75rem 0;
+            line-height: 1.3;
+        }
+
+        #notes-content h3 {
+            font-size: 1.375rem;
+            font-weight: 600;
+            color: #1a202c !important;
+            margin: 1.5rem 0 0.75rem 0;
+            line-height: 1.4;
+        }
+
+        #notes-content p {
+            line-height: 1.6;
+            color: #2d3748;
+            margin: 0 0 0.75rem 0;
+            font-size: 1rem;
+        }
+
+        #notes-content .story-box,
+        #notes-content .info-box,
+        #notes-content .think-box {
+            padding: 1.25rem;
+            margin: 1rem 0;
+            background: #f7fafc !important;
+            border-radius: 8px;
+            border-left: 4px solid #3b9b9b !important;
+        }
+
+        #notes-content ul, #notes-content ol {
+            margin: 0.75rem 0;
+            padding-left: 1.5rem;
+        }
+
+        #notes-content li {
+            margin: 0.5rem 0;
+            line-height: 1.6;
+            color: #2d3748;
+            font-size: 1rem;
+        }
+
+        #notes-content li::marker {
+            color: #3b9b9b;
+        }
+
+        #notes-content strong {
+            color: #1a202c;
+            font-weight: 600;
+        }
+
+        /* Clean up nested boxes in My Notes */
+        #notes-content p[style*="background"] {
+            background: #f0f9ff !important;
+            padding: 1rem !important;
+            border-radius: 6px !important;
+            margin: 0.75rem 0 !important;
+            border-left: 3px solid #3b9b9b !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress" id="readingProgress" style="width: 0%"></div>
+
+    <!-- Header -->
+    <header id="main-header" class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="platform-logo-text">🎓</div>
+                <h1 class="platform-title">Kalike</h1>
+            </div>
+            <nav class="header-nav">
+                <button onclick="window.location.href='index.html'" class="nav-btn" type="button">← Back to Chapters</button>
+                <button id="progress-btn" class="nav-btn" type="button">My Progress</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <!-- Chapter Header -->
+            <div class="chapter-header-content">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem;">
+                    <div style="flex: 1;">
+                        <h1>🦅 Super Senses</h1>
+                        <div class="chapter-subtitle">Discover how animals use their amazing senses to survive and thrive</div>
+
+                        <div class="chapter-meta">
+                            <div class="meta-item">⏱️ 25-30 minutes</div>
+                            <div class="meta-item">📚 Beginner</div>
+                            <div class="meta-item">🎮 7 Activities</div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar - Right Corner -->
+                    <div class="progress-container" style="min-width: 200px; margin-top: 0;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="chapterProgress" style="width: 5%"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">5% Complete</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="chapter-tabs">
+                <button class="tab-btn active" onclick="switchTab('learn')" id="learn-tab-btn">
+                    <span class="tab-icon">📚</span>
+                    <span>Learn</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('notes')" id="notes-tab-btn">
+                    <span class="tab-icon">✍️</span>
+                    <span>My Notes</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('ai-tutor')" id="ai-tutor-tab-btn">
+                    <span class="tab-icon">🤖</span>
+                    <span>AI Tutor</span>
+                    <span class="tab-badge" style="background: var(--gradient-purple); color: white;">NEW</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('practice')" id="practice-tab-btn">
+                    <span class="tab-icon">🎮</span>
+                    <span>Practice</span>
+                    <span class="tab-badge">5</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('test')" id="test-tab-btn">
+                    <span class="tab-icon">🧠</span>
+                    <span>Test</span>
+                </button>
+            </div>
+
+            <!-- LEARN TAB - Reading Content -->
+            <div id="learn-content" class="tab-content active learn-tab" style="margin: 0 auto;">
+                <!-- Introduction Stories -->
+                <div class="content-section">
+                    <h2 style="color: var(--primary-blue); margin-bottom: 1.5rem;">🌟 Amazing Animal Experiences</h2>
+                    <p class="section-intro">Have you ever wondered why animals seem to know things we don't? Let's explore real situations that show how animals have "super powers" compared to humans!</p>
+
+                    <div class="story-scenarios">
+                        <div class="scenario-card">
+                            <div class="scenario-icon">🐕</div>
+                            <h4>The Sleeping Dog Mystery</h4>
+                            <p>As you walked softly past a sleeping dog, its ears shot up instantly. Even in deep sleep, the dog heard your quiet footsteps from far away!</p>
+                            <div class="scenario-fact">Dogs can hear sounds 4 times fainter than humans can detect!</div>
+                        </div>
+
+                        <div class="scenario-card">
+                            <div class="scenario-icon">🦅</div>
+                            <h4>The Eagle's Sharp Eyes</h4>
+                            <p>While eating in the playground, an eagle swooped down and snatched your roti. It spotted this small piece of food from hundreds of meters up in the sky!</p>
+                            <div class="scenario-fact">Eagles can see a mouse from 3 kilometers away!</div>
+                        </div>
+
+                        <div class="scenario-card">
+                            <div class="scenario-icon">🐜</div>
+                            <h4>The Sweet Discovery</h4>
+                            <p>You dropped a tiny piece of candy. Within minutes, dozens of ants appeared from nowhere and formed a perfect line to carry it away!</p>
+                            <div class="scenario-fact">Ants can smell food from 10 times farther than humans!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The Science of Senses -->
+                <div class="content-section">
+                    <h2 style="color: var(--primary-blue); margin-bottom: 1.5rem;">🔬 Understanding Animal Super Senses</h2>
+
+                    <div class="science-explanation" style="margin-bottom: 2rem;">
+                        <h4>🐜 Chemical Communication (Pheromones)</h4>
+                        <p><strong>Ants</strong> are master communicators who use invisible chemical messages called <strong>pheromones</strong>. These are like secret smells that only ants can detect and understand!</p>
+                        <p>Pheromones are chemical compounds that ants produce in special glands. Different pheromones mean different things - some say "food this way," others warn "danger!" Scientists have discovered that ants can create over 20 different chemical messages!</p>
+                    </div>
+
+                    <div class="science-explanation" style="margin-bottom: 2rem;">
+                        <h4>🦅 Super Vision Powers</h4>
+                        <p>Birds have some of the most advanced vision systems in the animal kingdom. Their eyes are specially designed for their lifestyle!</p>
+                        <ul style="padding-left: 1.5rem; margin-top: 1rem;">
+                            <li><strong>Predator Birds (Hawks, Eagles):</strong> Eyes face forward for precise hunting focus</li>
+                            <li><strong>Prey Birds (Pigeons, Chickens):</strong> Eyes on sides of head to watch for danger from all directions</li>
+                            <li><strong>Owls:</strong> Cannot move their eyes, so they turn their necks 270 degrees!</li>
+                            <li><strong>Eagles:</strong> See 8 times sharper than humans - can spot a rabbit from 2 miles away!</li>
+                            <li><strong>Hummingbirds:</strong> See ultraviolet colors that are invisible to humans!</li>
+                        </ul>
+                    </div>
+
+                    <div class="science-explanation" style="margin-bottom: 2rem;">
+                        <h4>👂 Amazing Hearing Abilities</h4>
+                        <ul style="padding-left: 1.5rem; margin-top: 1rem;">
+                            <li>🐘 <strong>Elephants:</strong> Hear sounds too low for humans to detect</li>
+                            <li>🦇 <strong>Bats:</strong> Use echolocation - they "see" with sound!</li>
+                            <li>🐕 <strong>Dogs:</strong> Hear high-pitched sounds we can't hear</li>
+                            <li>🐍 <strong>Snakes:</strong> Have no ears but feel sound vibrations through their bodies</li>
+                        </ul>
+                    </div>
+
+                    <div class="science-explanation" style="margin-bottom: 2rem;">
+                        <h4>🦇 Echolocation (Bats)</h4>
+                        <p>Bats emit high-frequency sounds (20,000-200,000 Hz - far above what humans can hear!) and listen for the echoes. Their brain processes these echoes to create a detailed 3D "sound picture" of their surroundings. They can detect objects as thin as a human hair!</p>
+                        <p><strong>Amazing Facts:</strong> Some bats can detect objects 0.2mm thin, they can identify different insect species by their wing beat patterns, and they emit up to 200 calls per second when closing in on prey!</p>
+                    </div>
+
+                    <div class="science-explanation">
+                        <h4>🐬 Dolphin Sonar</h4>
+                        <p>Dolphins produce rapid clicking sounds (up to 1,000 clicks per second!) in their nasal passages. These clicks travel through water and bounce back from objects. Dolphins can determine an object's size, shape, distance, speed, and even internal structure!</p>
+                        <p><strong>Amazing Facts:</strong> Dolphins can echolocate objects up to 100 meters away in murky water, they can tell the difference between objects that differ by less than 1 millimeter, and their sonar is so precise that the US Navy has studied it for underwater detection systems!</p>
+                    </div>
+                </div>
+
+                <!-- Conservation -->
+                <div class="content-section">
+                    <h2 style="color: var(--primary-blue); margin-bottom: 1.5rem;">🌍 Protecting Animals and Their Super Senses</h2>
+                    <p>Even with all their amazing abilities, many animals face serious threats from human activities. Here's how we can help protect them and their habitats!</p>
+
+                    <div class="threats-grid" style="margin: 2rem 0;">
+                        <h4 style="text-align: center; margin-bottom: 1.5rem;">⚠️ Major Threats to Wildlife</h4>
+                        <div class="threat-cards">
+                            <div class="threat-card">
+                                <div class="threat-icon">🏗️</div>
+                                <h5>Habitat Loss</h5>
+                                <p>Forests cut down for buildings and farms</p>
+                            </div>
+                            <div class="threat-card">
+                                <div class="threat-icon">🎯</div>
+                                <h5>Hunting & Poaching</h5>
+                                <p>Animals killed for fur, tusks, and body parts</p>
+                            </div>
+                            <div class="threat-card">
+                                <div class="threat-icon">🏭</div>
+                                <h5>Pollution</h5>
+                                <p>Chemicals and noise damage animal senses</p>
+                            </div>
+                            <div class="threat-card">
+                                <div class="threat-icon">🌡️</div>
+                                <h5>Climate Change</h5>
+                                <p>Temperature changes affect food and shelter</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, #e6fffa 0%, #b2f5ea 100%); border-radius: 1rem;">
+                        <p style="font-size: 1.125rem; font-weight: 600; color: var(--gray-700);">
+                            Ready to take action? Head to the <strong>Practice</strong> tab to make your conservation pledge!
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY NOTES TAB -->
+            <div id="notes-content" class="tab-content" style="display: none; margin: 0 auto;">
+                <div class="content-section">
+                    <h2>✍️ My Amazing Discoveries About Animal Senses!</h2>
+                    <p style="font-style: italic; color: #059669; font-size: 1.1em;">
+                        Wow! Animals have SUPERPOWERS! Let me share what totally blew my mind...
+                    </p>
+                </div>
+
+                <div class="content-section">
+                    <h3>🦅 Eagles Can See Better Than Superheroes!</h3>
+                    <div class="story-box">
+                        <p>Imagine you're standing in a football field. You can barely see someone's face on the other end, right?</p>
+                        <p><strong>Now imagine THIS:</strong></p>
+                        <p>An eagle flying HIGH in the sky can see a tiny mouse running in the grass from 2 MILES away! 🤯</p>
+
+                        <p style="background: #d1fae5; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🔬 The Science Secret:</strong><br><br>
+                            Eagles have SUPER CONCENTRATED vision! Their eyes have 5 times more light-detecting cells than ours!<br><br>
+                            Think of it like this: Your eye is like a regular camera with 12 megapixels. An eagle's eye is like a camera with 60 megapixels - SUPER SHARP! 📸
+                        </p>
+
+                        <p><strong>Cool Facts About Eagle Vision:</strong></p>
+                        <ul style="font-size: 1.05em; line-height: 1.8;">
+                            <li>🎯 They can see 6-8 times farther than humans</li>
+                            <li>🌈 They see MORE colors than we do - including ultraviolet light!</li>
+                            <li>👁️ Their eyes are almost as big as human eyes, even though eagles are much smaller!</li>
+                            <li>⚡ They can switch between "wide view" and "zoom in" instantly!</li>
+                        </ul>
+
+                        <p>💡 <strong>Why do they need such good vision?</strong> Imagine hunting for tiny prey while flying super fast! Eagles need to spot, track, and catch small animals from far away. Their survival depends on their super vision!</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🐜 Ants Have Invisible Highways!</h3>
+                    <div class="info-box">
+                        <p>Have you ever seen a long line of ants marching to a piece of candy? How do they ALL know where to go?</p>
+
+                        <p style="background: #fef3c7; padding: 15px; border-radius: 10px;">
+                            <strong>🎨 Here's the MAGICAL Secret:</strong><br><br>
+                            Ants leave invisible chemical trails called PHEROMONES!<br><br>
+                            When one ant finds food → It walks back home dropping tiny chemical breadcrumbs → Other ants SMELL these chemicals and follow the trail → More ants = Stronger smell trail!
+                        </p>
+
+                        <p><strong>It's like leaving INVISIBLE PAINT that only ants can smell!</strong> 🎨👃</p>
+
+                        <p><strong>Mind-Blowing Ant Facts:</strong></p>
+                        <ul style="font-size: 1.05em; line-height: 1.8;">
+                            <li>🐜 Ants can smell with their ANTENNAE (those wiggly things on their heads!)</li>
+                            <li>🗺️ Different pheromones mean different things: "Food here!", "Danger!", "Follow me!"</li>
+                            <li>🧹 If you wipe the trail, ants get confused and lost!</li>
+                            <li>💪 Ants can carry 20 times their body weight - imagine carrying 20 kids your size!</li>
+                            <li>👥 Ants work as a TEAM - one ant finds food, thousands share the benefit!</li>
+                        </ul>
+
+                        <p>🎮 <strong>Try This Experiment:</strong> Find an ant trail. Put a small drop of lemon juice across it. Watch the ants get confused! (Then clean it up so they can find their way home 😊)</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🦇 Bats "See" With Their EARS!</h3>
+                    <div class="story-box">
+                        <p>Bats fly in complete darkness. No problem! They have a superpower called ECHOLOCATION!</p>
+
+                        <p><strong>Here's how it works (it's like having SONAR in your head!):</strong></p>
+                        <ol style="font-size: 1.05em; line-height: 1.8;">
+                            <li>🔊 Bat makes a super high-pitched sound (too high for humans to hear!)</li>
+                            <li>📡 Sound waves travel through air and hit objects (trees, bugs, walls)</li>
+                            <li>↩️ Sound bounces back as an ECHO</li>
+                            <li>👂 Bat's super ears detect the echo</li>
+                            <li>🧠 Bat's brain calculates: "How far? How big? Is it moving?"</li>
+                            <li>✨ Bat creates a "sound picture" of everything around it!</li>
+                        </ol>
+
+                        <p style="background: #e0f2fe; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🤔 Think About This:</strong><br>
+                            A bat can detect a mosquito-sized insect in complete darkness! It's like you closing your eyes and catching a flying grain of rice just by listening to its sound!
+                        </p>
+
+                        <p><strong>Amazing Bat Facts:</strong></p>
+                        <ul>
+                            <li>🎯 Bats can tell the difference between a beetle and a butterfly just from echoes!</li>
+                            <li>⚡ They make 10-20 sound pulses per SECOND while hunting!</li>
+                            <li>🦟 A single bat can eat 1,000 mosquitoes in ONE hour!</li>
+                            <li>🌍 Dolphins and whales use echolocation too - it works underwater!</li>
+                        </ul>
+
+                        <p>💡 <strong>Humans Use This Too!</strong> Submarines use sonar (same idea!) to navigate underwater. Doctors use ultrasound (sound waves!) to see babies before they're born! Bats invented it first! 🦇</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🐕 Why Dogs Hear Things You Don't</h3>
+                    <div class="think-box">
+                        <p>Ever noticed how your dog's ears perk up when you don't hear anything? That's because dogs live in a BIGGER sound world than we do!</p>
+
+                        <p><strong>The Frequency Secret:</strong></p>
+                        <ul style="font-size: 1.05em; line-height: 1.8;">
+                            <li>🎵 <strong>Humans hear:</strong> 20 Hz to 20,000 Hz (Hz = vibrations per second)</li>
+                            <li>🎵 <strong>Dogs hear:</strong> 40 Hz to 60,000 Hz (THREE TIMES higher!)</li>
+                            <li>🎵 <strong>Cats hear:</strong> Up to 64,000 Hz (even better than dogs!)</li>
+                            <li>🎵 <strong>Bats hear:</strong> Up to 120,000 Hz (SUPER high!)</li>
+                        </ul>
+
+                        <p style="background: #fef3c7; padding: 15px; border-radius: 10px;">
+                            <strong>🎮 Imagine This:</strong><br>
+                            You and your dog watch the same TV show.<br>
+                            You hear: 🎵 Music and voices<br>
+                            Your dog hears: 🎵 Music, voices, PLUS the high-pitched squeal of the TV electronics, footsteps from neighbors upstairs, a cat meowing 3 houses away, a car engine starting down the street!<br><br>
+                            <em>Your dog lives in a MUCH noisier world!</em> That's why sudden loud noises stress them out! 😰
+                        </p>
+
+                        <p><strong>Why Dogs Have Such Good Hearing:</strong></p>
+                        <ul>
+                            <li>🦊 Their wild ancestors needed to hear prey underground and far away</li>
+                            <li>👂 They can move each ear independently - like having TWO radars!</li>
+                            <li>📍 They can pinpoint EXACTLY where a sound comes from</li>
+                            <li>🚨 This helped them survive - hearing danger before seeing it!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🐘 Elephants Talk in SECRET Sounds!</h3>
+                    <div class="info-box">
+                        <p>While we were learning about HIGH sounds (dogs, bats), elephants do the OPPOSITE - they use SUPER LOW sounds!</p>
+
+                        <p><strong>Infrasound = Sounds TOO LOW for humans to hear!</strong></p>
+
+                        <p style="background: #e0e7ff; padding: 15px; border-radius: 10px;">
+                            <strong>🐘 Elephant Communication:</strong><br><br>
+                            Elephants make rumbling sounds below 20 Hz (remember, we can't hear below 20 Hz!)<br><br>
+                            These sounds travel through the GROUND for miles!<br><br>
+                            Other elephants feel the vibrations through their feet and trunks!<br><br>
+                            They can "talk" to family members 6 MILES away! 📱📡
+                        </p>
+
+                        <p><strong>Why Low Sounds Are Special:</strong></p>
+                        <ul style="font-size: 1.05em; line-height: 1.8;">
+                            <li>🌊 Low sounds travel MUCH farther than high sounds</li>
+                            <li>🌳 They can go through forests and around obstacles</li>
+                            <li>👥 Perfect for keeping large herds connected across vast distances</li>
+                            <li>🤫 Hidden from predators who can't hear them!</li>
+                        </ul>
+
+                        <p>🌍 <strong>Whales Do This Too!</strong> Whale songs can travel hundreds of miles underwater using low frequencies! The ocean is like their giant telephone system! 🐋</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🐍 Snakes Can "See" Heat!</h3>
+                    <div class="story-box">
+                        <p>Some snakes (like pythons and pit vipers) have a SIXTH SENSE that humans don't have at all!</p>
+
+                        <p><strong>They have heat-sensing pits on their faces!</strong></p>
+
+                        <p style="background: #fecaca; padding: 15px; border-radius: 10px;">
+                            <strong>🌡️ Thermal Vision:</strong><br><br>
+                            These special pits detect infrared radiation (heat!)<br><br>
+                            In complete darkness, a snake can "see" a warm mouse because it glows in heat vision!<br><br>
+                            It's like having a thermal camera built into your face! 📷🔥
+                        </p>
+
+                        <p><strong>Why This Is SUPER Useful:</strong></p>
+                        <ul>
+                            <li>🌙 Hunt at night when prey is active</li>
+                            <li>🕳️ Find warm animals hiding in dark burrows</li>
+                            <li>🎯 Strike precisely even in pitch black</li>
+                            <li>🔥 Detect temperature differences as small as 0.003°C!</li>
+                        </ul>
+
+                        <p>💡 <strong>Humans Use This Technology!</strong> Firefighters use thermal cameras to see through smoke. Doctors use thermal imaging to find inflammation in bodies. Soldiers use night vision. Snakes had this tech millions of years before us! 🐍</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🔍 Why Do Animals Have Better Senses Than Us?</h3>
+                    <div class="think-box">
+                        <p><strong>The SURVIVAL Answer:</strong></p>
+
+                        <p>Animals evolved special senses based on their lifestyle:</p>
+
+                        <ul style="font-size: 1.05em; line-height: 1.8;">
+                            <li>🦅 <strong>Eagles:</strong> Hunt from sky → Need telescope eyes!</li>
+                            <li>🦇 <strong>Bats:</strong> Fly at night → Need sound radar!</li>
+                            <li>🐕 <strong>Dogs:</strong> Hunt and protect → Need super hearing!</li>
+                            <li>🐜 <strong>Ants:</strong> Live in huge colonies → Need chemical messaging!</li>
+                            <li>🐘 <strong>Elephants:</strong> Live in groups spread over miles → Need long-distance communication!</li>
+                            <li>🐍 <strong>Snakes:</strong> Hunt warm-blooded prey at night → Need heat vision!</li>
+                        </ul>
+
+                        <p style="background: #d1fae5; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🧠 But Wait - Humans Are Special Too!</strong><br><br>
+                            We might not have the BEST individual senses, but we have something unique:<br><br>
+                            ✨ We build TOOLS to enhance our senses! (Microscopes, telescopes, hearing aids, thermal cameras!)<br>
+                            ✨ We have the BEST brain for problem-solving!<br>
+                            ✨ We can learn about and appreciate ALL the amazing senses other animals have!<br>
+                            ✨ We use language to share knowledge across generations!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🎮 Fun Experiments You Can Try!</h3>
+                    <div class="activity-box">
+                        <p><strong>🎯 Experiment 1: Test Your Peripheral Vision</strong></p>
+                        <p>Have a friend slowly bring their finger from behind your head toward the front while you look straight ahead. When do you first see it? Birds can see almost all around them - 360°! You probably see about 180°.</p>
+
+                        <p><strong>🎯 Experiment 2: Sound Direction Challenge</strong></p>
+                        <p>Close your eyes. Have a friend snap their fingers from different positions. Point to where you think the sound came from. Try it with one ear covered - much harder! Animals with big ears can pinpoint sounds super accurately!</p>
+
+                        <p><strong>🎯 Experiment 3: The Ant Trail Mystery</strong></p>
+                        <p>Find an ant trail outside. Mark the path with chalk. Wait a day. Are ants still using the same route? Ants remember chemical trails!</p>
+
+                        <p><strong>🎯 Experiment 4: Night Vision Test</strong></p>
+                        <p>In a dim room, try to identify colors. Hard, right? Cats can see 6-8 times better in low light than we can! Their eyes have a special mirror-like layer that reflects light back through the eye!</p>
+
+                        <p><strong>🎯 Experiment 5: The Echo Game</strong></p>
+                        <p>Stand in front of a large wall. Clap your hands. Listen for the echo. Now try it from different distances. You're doing what bats do - using echoes to sense distance! 👏</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🤔 Questions That Make Me Wonder...</h3>
+                    <div class="think-box">
+                        <p><strong>1.</strong> If birds can see ultraviolet light, how different would flowers and the sky look to them? Do they see a completely different world? 🌈</p>
+
+                        <p><strong>2.</strong> Can deaf people develop better vision to compensate? Can blind people develop better hearing? (Yes! The brain is amazing and adapts!) 🧠</p>
+
+                        <p><strong>3.</strong> Why don't humans have echolocation? Actually, some blind humans have taught themselves echolocation by clicking their tongues! The brain can learn to interpret echoes! 🤯</p>
+
+                        <p><strong>4.</strong> If dogs hear so much more than us, do they get headaches from noise? Maybe that's why they need quiet time! 🐕</p>
+
+                        <p><strong>5.</strong> Could scientists create glasses that let humans see like eagles? Or devices that let us hear like bats? Actually, we're working on it! Technology is catching up to nature! 🔬</p>
+
+                        <p><strong>6.</strong> What sense would YOU want to have if you could pick any animal's superpower? I'd pick echolocation - imagine "seeing" in complete darkness! 🦇</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>💎 What I Learned That Changed How I See Animals</h3>
+                    <div class="story-box" style="background: linear-gradient(135deg, #059669, #047857); color: white; padding: 25px;">
+                        <p style="font-size: 1.2em; margin: 0;"><strong>Every animal is experiencing a completely different world! 🌍✨</strong></p>
+
+                        <p style="margin-top: 15px;">Think about it:</p>
+                        <ul style="margin-top: 15px; line-height: 1.8;">
+                            <li>When an eagle looks down, it sees details that would be invisible to us! 🦅</li>
+                            <li>When a dog walks down the street, it's hearing a symphony of sounds we'll never experience! 🐕</li>
+                            <li>When a bat flies at night, it's "seeing" the world in sound waves! 🦇</li>
+                            <li>When an ant finds food, it's leaving a chemical message for its entire family! 🐜</li>
+                        </ul>
+
+                        <p style="margin-top: 15px; font-size: 1.1em;">We're all living on the same Earth, but experiencing it SO differently!</p>
+
+                        <p style="margin-top: 15px; font-style: italic; font-size: 1.15em;"><strong>Respect every creature!</strong> They're not "just animals" - they're experts at sensing their world in ways we can't even imagine! 🙏</p>
+
+                        <p style="margin-top: 15px;">Next time you see a bird, a dog, or even an ant - remember: they're experiencing something AMAZING that you can't see, hear, or smell. And that makes them pretty special! 💚</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI TUTOR TAB - Zen Mode Voice Interaction -->
+            <div id="ai-tutor-content" class="tab-content ai-tutor-container" style="display: none;">
+                <!-- Mode Selection Screen -->
+                <div id="mode-selection" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #0a0a0a; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; overflow: hidden;">
+                    <!-- Animated Background -->
+                    <canvas id="particle-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.3;"></canvas>
+
+                    <div style="position: relative; z-index: 10;">
+                        <h2 style="color: white; font-size: 3rem; margin-bottom: 0.5rem; font-weight: 800; background: linear-gradient(135deg, #667eea 0%, #f093fb 50%, #f5576c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-align: center;">AI Learning Assistant</h2>
+                        <p style="color: rgba(255,255,255,0.6); font-size: 1rem; margin-bottom: 5rem; font-weight: 300; text-align: center; letter-spacing: 2px; text-transform: uppercase;">Choose Your Experience</p>
+
+                        <div style="display: flex; gap: 2rem; margin-bottom: 3rem;">
+                            <!-- Read Mode -->
+                            <div onclick="aiTutor.enterReadMode()" class="mode-card-modern" style="width: 320px; height: 400px; background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; cursor: pointer; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem;">
+                                <div class="glow-effect" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 50% 50%, rgba(102,126,234,0.15), transparent 70%); opacity: 0; transition: opacity 0.5s;"></div>
+                                <div style="position: relative; z-index: 2;">
+                                    <div style="font-size: 6rem; margin-bottom: 2rem; transition: transform 0.5s;">📖</div>
+                                    <h3 style="font-size: 2rem; margin-bottom: 1rem; color: white; font-weight: 700;">Listen</h3>
+                                    <p style="color: rgba(255,255,255,0.5); font-size: 0.95rem; line-height: 1.6; margin: 0; text-align: center;">Immersive audio narration of the complete chapter</p>
+                                    <div style="width: 60px; height: 2px; background: linear-gradient(90deg, #667eea, #764ba2); margin: 1.5rem auto 0;"></div>
+                                </div>
+                            </div>
+
+                            <!-- Interact Mode -->
+                            <div onclick="aiTutor.enterInteractMode()" class="mode-card-modern" style="width: 320px; height: 400px; background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; cursor: pointer; transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 2rem;">
+                                <div class="glow-effect" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: radial-gradient(circle at 50% 50%, rgba(240,147,251,0.15), transparent 70%); opacity: 0; transition: opacity 0.5s;"></div>
+                                <div style="position: relative; z-index: 2;">
+                                    <div style="font-size: 6rem; margin-bottom: 2rem; transition: transform 0.5s;">🎤</div>
+                                    <h3 style="font-size: 2rem; margin-bottom: 1rem; color: white; font-weight: 700;">Converse</h3>
+                                    <p style="color: rgba(255,255,255,0.5); font-size: 0.95rem; line-height: 1.6; margin: 0; text-align: center;">Voice-powered Q&A with intelligent responses</p>
+                                    <div style="width: 60px; height: 2px; background: linear-gradient(90deg, #f093fb, #f5576c); margin: 1.5rem auto 0;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button onclick="switchTab('learn')" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); padding: 0.875rem 2.5rem; border-radius: 50px; cursor: pointer; font-size: 0.875rem; backdrop-filter: blur(10px); transition: all 0.3s; letter-spacing: 1px; text-transform: uppercase; font-weight: 600;">← Exit</button>
+                    </div>
+                </div>
+
+                <!-- Read Mode Interface - Zen Mode -->
+                <div id="read-mode" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #0a0a0a; z-index: 1000; overflow: hidden;">
+                    <canvas id="read-particle-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.2;"></canvas>
+
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; padding: 2rem; position: relative; z-index: 10;">
+                        <!-- Status Text -->
+                        <p id="read-status" style="color: rgba(255,255,255,0.5); font-size: 0.875rem; margin-bottom: 2rem; text-align: center; font-weight: 400; letter-spacing: 3px; text-transform: uppercase;">Ready to Listen</p>
+
+                        <!-- Circular Progress Ring -->
+                        <div style="position: relative; margin-bottom: 3rem;">
+                            <svg width="300" height="300" style="transform: rotate(-90deg);">
+                                <circle cx="150" cy="150" r="140" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"/>
+                                <circle id="progress-ring" cx="150" cy="150" r="140" fill="none" stroke="url(#gradient)" stroke-width="3" stroke-dasharray="879.6" stroke-dashoffset="879.6" stroke-linecap="round" style="transition: stroke-dashoffset 0.3s;"/>
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                        <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+
+                            <!-- Play Button Inside Ring -->
+                            <button id="read-play-btn" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 4rem; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); color: white;">
+                                ▶
+                            </button>
+                        </div>
+
+                        <!-- Audio Visualizer -->
+                        <div id="read-waveform" style="display: none; margin-bottom: 3rem; height: 100px;">
+                            <div style="display: flex; gap: 6px; align-items: flex-end; justify-content: center; height: 100%;">
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #667eea, #764ba2); border-radius: 2px; height: 20%; animation: audioWave 1s ease-in-out infinite;"></div>
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #667eea, #764ba2); border-radius: 2px; height: 40%; animation: audioWave 1s ease-in-out infinite 0.1s;"></div>
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #667eea, #764ba2); border-radius: 2px; height: 70%; animation: audioWave 1s ease-in-out infinite 0.2s;"></div>
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #667eea, #764ba2); border-radius: 2px; height: 50%; animation: audioWave 1s ease-in-out infinite 0.3s;"></div>
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #667eea, #764ba2); border-radius: 2px; height: 90%; animation: audioWave 1s ease-in-out infinite 0.4s;"></div>
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #667eea, #764ba2); border-radius: 2px; height: 60%; animation: audioWave 1s ease-in-out infinite 0.5s;"></div>
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #667eea, #764ba2); border-radius: 2px; height: 30%; animation: audioWave 1s ease-in-out infinite 0.6s;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Text -->
+                        <div id="read-progress" style="color: rgba(255,255,255,0.4); font-size: 0.875rem; margin-bottom: 3rem; text-align: center; max-width: 600px; letter-spacing: 1px;"></div>
+
+                        <!-- Exit Button -->
+                        <button onclick="aiTutor.exitToModeSelection()" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); padding: 0.75rem 2rem; border-radius: 50px; cursor: pointer; font-size: 0.75rem; backdrop-filter: blur(10px); transition: all 0.3s; letter-spacing: 2px; text-transform: uppercase; font-weight: 600;">Change Mode</button>
+                    </div>
+                </div>
+
+                <!-- Interact Mode Interface -->
+                <div id="interact-mode" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #0a0a0a; z-index: 1000; overflow: hidden;">
+                    <canvas id="interact-particle-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.2;"></canvas>
+
+                    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; position: relative; z-index: 10;">
+                        <!-- Status Text -->
+                        <p id="ai-status" style="color: rgba(255,255,255,0.5); font-size: 0.875rem; margin-bottom: 3rem; text-align: center; font-weight: 400; letter-spacing: 3px; text-transform: uppercase;">Tap to Speak</p>
+
+                        <!-- Microphone with Ripple Effect -->
+                        <div style="position: relative; margin-bottom: 3rem;">
+                            <div id="ripple-1" class="ripple" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 200px; border-radius: 50%; border: 2px solid rgba(240,147,251,0.3); opacity: 0;"></div>
+                            <div id="ripple-2" class="ripple" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 200px; border-radius: 50%; border: 2px solid rgba(240,147,251,0.3); opacity: 0;"></div>
+                            <div id="ripple-3" class="ripple" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 200px; height: 200px; border-radius: 50%; border: 2px solid rgba(240,147,251,0.3); opacity: 0;"></div>
+
+                            <button id="zen-microphone" style="width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 4rem; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); position: relative; z-index: 5; color: white;">
+                                🎤
+                            </button>
+                        </div>
+
+                        <!-- Voice Visualizer -->
+                        <div id="zen-waveform" style="display: none; margin-bottom: 3rem; height: 100px;">
+                            <div style="display: flex; gap: 6px; align-items: flex-end; justify-content: center; height: 100%;">
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #f093fb, #f5576c); border-radius: 2px; height: 20%; animation: audioWave 1s ease-in-out infinite;"></div>
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #f093fb, #f5576c); border-radius: 2px; height: 40%; animation: audioWave 1s ease-in-out infinite 0.1s;"></div>
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #f093fb, #f5576c); border-radius: 2px; height: 70%; animation: audioWave 1s ease-in-out infinite 0.2s;"></div>
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #f093fb, #f5576c); border-radius: 2px; height: 50%; animation: audioWave 1s ease-in-out infinite 0.3s;"></div>
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #f093fb, #f5576c); border-radius: 2px; height: 90%; animation: audioWave 1s ease-in-out infinite 0.4s;"></div>
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #f093fb, #f5576c); border-radius: 2px; height: 60%; animation: audioWave 1s ease-in-out infinite 0.5s;"></div>
+                                <div class="audio-bar" style="width: 4px; background: linear-gradient(180deg, #f093fb, #f5576c); border-radius: 2px; height: 30%; animation: audioWave 1s ease-in-out infinite 0.6s;"></div>
+                            </div>
+                        </div>
+
+                        <!-- Conversation Display -->
+                        <div id="conversation-history" style="position: absolute; bottom: 3rem; left: 3rem; right: 3rem; max-height: 250px; overflow-y: auto; color: white; font-size: 0.875rem;"></div>
+
+                        <!-- Exit Button -->
+                        <button onclick="aiTutor.exitToModeSelection()" style="position: absolute; top: 2rem; right: 2rem; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: rgba(255,255,255,0.5); padding: 0.75rem 2rem; border-radius: 50px; cursor: pointer; font-size: 0.75rem; backdrop-filter: blur(10px); transition: all 0.3s; letter-spacing: 2px; text-transform: uppercase; font-weight: 600;">Change Mode</button>
+                    </div>
+                </div>
+
+                <!-- Hidden elements for voice settings -->
+                <input type="range" id="speech-rate" min="0.5" max="2" step="0.1" value="0.9" style="display: none;">
+                <input type="range" id="speech-pitch" min="0.5" max="2" step="0.1" value="1.1" style="display: none;">
+                <select id="voice-select" style="display: none;"><option>Loading voices...</option></select>
+                <span id="rate-value" style="display: none;">0.9x</span>
+                <span id="pitch-value" style="display: none;">1.1</span>
+
+                <style>
+                    @keyframes audioWave {
+                        0%, 100% { height: 20%; opacity: 0.3; }
+                        50% { height: 100%; opacity: 1; }
+                    }
+
+                    .mode-card-modern:hover .glow-effect {
+                        opacity: 1;
+                    }
+
+                    .mode-card-modern:hover {
+                        transform: translateY(-8px);
+                        border-color: rgba(255,255,255,0.2);
+                        box-shadow: 0 30px 90px rgba(0,0,0,0.6);
+                    }
+
+                    .mode-card-modern:hover > div > div:first-child {
+                        transform: scale(1.1);
+                    }
+
+                    #zen-microphone:hover, #read-play-btn:hover {
+                        transform: scale(1.1);
+                        border-color: rgba(255,255,255,0.2);
+                        box-shadow: 0 25px 70px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.2);
+                    }
+
+                    #zen-microphone.listening {
+                        background: rgba(240,147,251,0.1);
+                        border-color: rgba(240,147,251,0.5);
+                    }
+
+                    #zen-microphone.listening ~ .ripple {
+                        animation: ripple 2s ease-out infinite !important;
+                    }
+
+                    #read-play-btn.speaking {
+                        background: rgba(102,126,234,0.1);
+                        border-color: rgba(102,126,234,0.5);
+                    }
+
+                    @keyframes ripple {
+                        0% {
+                            opacity: 1;
+                            transform: translate(-50%, -50%) scale(1);
+                        }
+                        100% {
+                            opacity: 0;
+                            transform: translate(-50%, -50%) scale(2.5);
+                        }
+                    }
+
+                    .ripple:nth-child(2) {
+                        animation-delay: 0.5s;
+                    }
+
+                    .ripple:nth-child(3) {
+                        animation-delay: 1s;
+                    }
+                </style>
+
+                <script>
+                    // Particle Animation for Backgrounds
+                    function initParticles(canvasId) {
+                        const canvas = document.getElementById(canvasId);
+                        if (!canvas) return;
+
+                        const ctx = canvas.getContext('2d');
+                        canvas.width = window.innerWidth;
+                        canvas.height = window.innerHeight;
+
+                        const particles = [];
+                        const particleCount = 50;
+
+                        for (let i = 0; i < particleCount; i++) {
+                            particles.push({
+                                x: Math.random() * canvas.width,
+                                y: Math.random() * canvas.height,
+                                radius: Math.random() * 2 + 1,
+                                vx: (Math.random() - 0.5) * 0.5,
+                                vy: (Math.random() - 0.5) * 0.5,
+                                opacity: Math.random() * 0.5 + 0.2
+                            });
+                        }
+
+                        function animate() {
+                            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                            particles.forEach((p, i) => {
+                                p.x += p.vx;
+                                p.y += p.vy;
+
+                                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                                ctx.beginPath();
+                                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                                ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+                                ctx.fill();
+
+                                // Draw connections
+                                particles.slice(i + 1).forEach(p2 => {
+                                    const dx = p.x - p2.x;
+                                    const dy = p.y - p2.y;
+                                    const distance = Math.sqrt(dx * dx + dy * dy);
+
+                                    if (distance < 150) {
+                                        ctx.beginPath();
+                                        ctx.moveTo(p.x, p.y);
+                                        ctx.lineTo(p2.x, p2.y);
+                                        ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 * (1 - distance / 150)})`;
+                                        ctx.lineWidth = 0.5;
+                                        ctx.stroke();
+                                    }
+                                });
+                            });
+
+                            requestAnimationFrame(animate);
+                        }
+
+                        animate();
+
+                        window.addEventListener('resize', () => {
+                            canvas.width = window.innerWidth;
+                            canvas.height = window.innerHeight;
+                        });
+                    }
+
+                    // Initialize particles when AI Tutor tab is shown
+                    setTimeout(() => {
+                        initParticles('particle-canvas');
+                        initParticles('read-particle-canvas');
+                        initParticles('interact-particle-canvas');
+                    }, 100);
+                </script>
+            </div>
+
+            <!-- PRACTICE TAB - Interactive Demos -->
+            <div id="practice-content" class="tab-content practice-tab" style="margin: 0 auto; display: none;">
+                <!-- Ant Demo -->
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-title">
+                            <span>🐜</span>
+                            <span>Ant Communication Demo</span>
+                        </div>
+                        <div class="activity-status" id="ant-status">Not Started</div>
+                    </div>
+
+                    <p style="margin-bottom: 1.5rem;">Watch how ants use chemical communication to work as a team!</p>
+
+                    <div class="demo-container">
+                        <div class="ant-demo-area">
+                            <div class="ant-home">🏠 Ant Nest</div>
+                            <div class="food-source">🍬 Food</div>
+                            <div class="trail-path" id="trail-path"></div>
+                            <div class="scout-ant" id="scout-ant">🐜</div>
+                            <div id="pheromone-indicators" class="pheromone-indicators"></div>
+                            <div id="worker-ants" style="position: absolute; width: 100%; height: 100%; pointer-events: none;"></div>
+                        </div>
+
+                        <div class="demo-controls">
+                            <button class="btn-primary" id="ant-demo-start">🚀 Start Demo</button>
+                            <button class="btn-secondary" id="ant-demo-reset">🔄 Reset</button>
+                        </div>
+
+                        <div class="demo-explanation" id="ant-explanation">
+                            Watch how ants use chemical communication to work as a team!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Vision Comparison -->
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-title">
+                            <span>🦅</span>
+                            <span>Eagle Vision Comparison</span>
+                        </div>
+                        <div class="activity-status" id="vision-status">Not Started</div>
+                    </div>
+
+                    <p style="margin-bottom: 1.5rem;">Compare how humans and eagles see at different distances!</p>
+
+                    <div class="vision-comparison">
+                        <div class="comparison-controls">
+                            <label for="vision-distance-slider">Distance from target: <span id="distance-value">10 meters</span></label>
+                            <input type="range" id="vision-distance-slider" min="2" max="100" value="10">
+                        </div>
+
+                        <div class="vision-views">
+                            <div class="view-box">
+                                <h5>👤 Human Vision</h5>
+                                <div class="view-content">
+                                    <div class="target-object" id="human-vision-target">🐭</div>
+                                </div>
+                            </div>
+                            <div class="view-box">
+                                <h5>🦅 Eagle Vision</h5>
+                                <div class="view-content">
+                                    <div class="target-object" id="eagle-vision-target">🐭</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="vision-explanation" id="vision-explanation">
+                            Move the slider to see how vision changes with distance!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hearing Test -->
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-title">
+                            <span>👂</span>
+                            <span>Cupped Hands Hearing Experiment</span>
+                        </div>
+                        <div class="activity-status" id="hearing-status">Not Started</div>
+                    </div>
+
+                    <p style="margin-bottom: 1.5rem;">Cup your hands behind your ears and listen. Sounds become clearer because you're collecting more sound waves - just like animal ears do naturally!</p>
+
+                    <div style="text-align: center; margin: 2rem 0;">
+                        <button class="btn-primary" id="hearing-test-start">🎧 Start Hearing Test</button>
+                    </div>
+
+                    <div class="experiment-results" id="hearing-test-results"></div>
+                </div>
+
+                <!-- Bat Echolocation -->
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-title">
+                            <span>🦇</span>
+                            <span>Bat Echolocation Demo</span>
+                        </div>
+                        <div class="activity-status" id="bat-status">Not Started</div>
+                    </div>
+
+                    <p style="margin-bottom: 1.5rem;">Watch how bats use sound to "see" in complete darkness!</p>
+
+                    <div class="demo-container">
+                        <div class="ant-demo-area" style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);">
+                            <div style="position: absolute; left: 10%; top: 50%; transform: translateY(-50%); font-size: 2rem; z-index: 10;" id="demo-bat">🦇</div>
+                            <div style="position: absolute; right: 20%; top: 30%; font-size: 1.5rem;">🌳</div>
+                            <div style="position: absolute; right: 30%; top: 60%; font-size: 1.5rem;">🪨</div>
+                            <div id="bat-sound-waves" style="position: absolute; width: 100%; height: 100%;"></div>
+                        </div>
+
+                        <div class="demo-controls">
+                            <button class="btn-primary" id="bat-demo-start">🚀 Start Demo</button>
+                            <button class="btn-secondary" id="bat-demo-reset">🔄 Reset</button>
+                        </div>
+
+                        <div class="demo-explanation" id="bat-explanation">
+                            Watch how bats use sound to "see" in the dark!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dolphin Sonar -->
+                <div class="activity-card">
+                    <div class="activity-header">
+                        <div class="activity-title">
+                            <span>🐬</span>
+                            <span>Dolphin Sonar Demo</span>
+                        </div>
+                        <div class="activity-status" id="dolphin-status">Not Started</div>
+                    </div>
+
+                    <p style="margin-bottom: 1.5rem;">Discover how dolphins use sonar to hunt fish underwater!</p>
+
+                    <div class="demo-container">
+                        <div class="ant-demo-area" style="background: linear-gradient(135deg, #0a4d68 0%, #088395 100%);">
+                            <div style="position: absolute; left: 10%; top: 50%; transform: translateY(-50%); font-size: 2rem; z-index: 10;" id="demo-dolphin">🐬</div>
+                            <div style="position: absolute; left: 55%; top: 45%; transform: translateY(-50%); font-size: 1.5rem;" id="target-fish">🐟</div>
+                            <div style="position: absolute; right: 20%; top: 25%; font-size: 1.2rem; opacity: 0.5;">🪸</div>
+                            <div id="dolphin-sonar-waves" style="position: absolute; width: 100%; height: 100%;"></div>
+                        </div>
+
+                        <div class="demo-controls">
+                            <button class="btn-primary" id="dolphin-demo-start">🚀 Start Demo</button>
+                            <button class="btn-secondary" id="dolphin-demo-reset">🔄 Reset</button>
+                        </div>
+
+                        <div class="demo-explanation" id="dolphin-explanation">
+                            Watch how dolphins use sonar to hunt underwater!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Conservation Pledge -->
+                <div class="activity-card" style="background: linear-gradient(135deg, #f0fff4 0%, #dcfce7 100%); border-color: var(--secondary-green);">
+                    <div class="activity-header">
+                        <div class="activity-title">
+                            <span>🌱</span>
+                            <span>Conservation Pledge</span>
+                        </div>
+                        <div class="activity-status" id="pledge-status">Not Started</div>
+                    </div>
+
+                    <p style="font-weight: 600; margin-bottom: 1.5rem;">Check each commitment you're willing to make to protect wildlife:</p>
+
+                    <div class="pledge-items">
+                        <label class="pledge-item">
+                            <input type="checkbox" class="pledge-checkbox">
+                            <span>I will respect all animals and their habitats</span>
+                        </label>
+                        <label class="pledge-item">
+                            <input type="checkbox" class="pledge-checkbox">
+                            <span>I will learn more about wildlife and share knowledge</span>
+                        </label>
+                        <label class="pledge-item">
+                            <input type="checkbox" class="pledge-checkbox">
+                            <span>I will reduce waste and pollution in my daily life</span>
+                        </label>
+                        <label class="pledge-item">
+                            <input type="checkbox" class="pledge-checkbox">
+                            <span>I will support wildlife conservation efforts</span>
+                        </label>
+                        <label class="pledge-item">
+                            <input type="checkbox" class="pledge-checkbox">
+                            <span>I will teach others about the importance of animal senses</span>
+                        </label>
+                    </div>
+
+                    <div class="pledge-result" id="pledge-result"></div>
+                </div>
+            </div>
+
+            <!-- TEST TAB - Quiz -->
+            <div id="test-content" class="tab-content test-tab" style="margin: 0 auto; display: none;">
+                <div style="text-align: center; margin-bottom: 3rem;">
+                    <h2 style="color: var(--primary-blue);">🧠 Super Senses Knowledge Challenge</h2>
+                    <p style="color: var(--gray-600); font-size: 1.125rem;">Test your understanding of animal super senses!</p>
+                </div>
+
+                <div class="quiz-content" id="quiz-container">
+                    <!-- Question 1 -->
+                    <div class="quiz-question active" data-question="0">
+                        <div class="question-counter">Question 1 of 5</div>
+                        <h4>What are pheromones and how do ants use them?</h4>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-question="0" data-correct="false">Sounds that ants make to call for help</button>
+                            <button class="quiz-option" data-question="0" data-correct="true">Chemical signals that ants leave to communicate with other ants</button>
+                            <button class="quiz-option" data-question="0" data-correct="false">Bright colors that ants use to scare predators</button>
+                            <button class="quiz-option" data-question="0" data-correct="false">Physical movements that ants use to dance</button>
+                        </div>
+                        <div class="quiz-feedback" style="display: none;"></div>
+                    </div>
+
+                    <!-- Question 2 -->
+                    <div class="quiz-question" data-question="1">
+                        <div class="question-counter">Question 2 of 5</div>
+                        <h4>Why do predator birds (like eagles) have eyes facing forward while prey birds (like pigeons) have eyes on the sides of their heads?</h4>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-question="1" data-correct="false">Forward eyes look more beautiful and scary</button>
+                            <button class="quiz-option" data-question="1" data-correct="true">Forward eyes help focus precisely on prey, while side eyes watch for danger from all directions</button>
+                            <button class="quiz-option" data-question="1" data-correct="false">It's just a random difference with no purpose</button>
+                            <button class="quiz-option" data-question="1" data-correct="false">Side eyes help birds fly faster</button>
+                        </div>
+                        <div class="quiz-feedback" style="display: none;"></div>
+                    </div>
+
+                    <!-- Question 3 -->
+                    <div class="quiz-question" data-question="2">
+                        <div class="question-counter">Question 3 of 5</div>
+                        <h4>How do bats navigate in complete darkness?</h4>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-question="2" data-correct="false">They have night vision goggles built into their eyes</button>
+                            <button class="quiz-option" data-question="2" data-correct="true">They use echolocation - emitting sounds and listening to echoes</button>
+                            <button class="quiz-option" data-question="2" data-correct="false">They follow the smell of food</button>
+                            <button class="quiz-option" data-question="2" data-correct="false">They use magnetic fields to navigate</button>
+                        </div>
+                        <div class="quiz-feedback" style="display: none;"></div>
+                    </div>
+
+                    <!-- Question 4 -->
+                    <div class="quiz-question" data-question="3">
+                        <div class="question-counter">Question 4 of 5</div>
+                        <h4>If you were designing a robot to help find people trapped in earthquakes, which animal sense would be most important to copy and why?</h4>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-question="3" data-correct="false">Eagle eyesight because robots need to see far</button>
+                            <button class="quiz-option" data-question="3" data-correct="true">Dog smell because it can detect specific human scents even under rubble</button>
+                            <button class="quiz-option" data-question="3" data-correct="false">Tiger hearing because trapped people make noise</button>
+                            <button class="quiz-option" data-question="3" data-correct="false">Ant pheromones because robots could leave trails</button>
+                        </div>
+                        <div class="quiz-feedback" style="display: none;"></div>
+                    </div>
+
+                    <!-- Question 5 -->
+                    <div class="quiz-question" data-question="4">
+                        <div class="question-counter">Question 5 of 5</div>
+                        <h4>What makes dolphin sonar so effective for underwater hunting?</h4>
+                        <div class="quiz-options">
+                            <button class="quiz-option" data-question="4" data-correct="false">Dolphins have better eyesight than other sea creatures</button>
+                            <button class="quiz-option" data-question="4" data-correct="false">Dolphins can swim faster than their prey</button>
+                            <button class="quiz-option" data-question="4" data-correct="true">Dolphins emit rapid clicks that reveal size, shape, distance, and even internal structure of objects</button>
+                            <button class="quiz-option" data-question="4" data-correct="false">Dolphins use electric fields to detect fish</button>
+                        </div>
+                        <div class="quiz-feedback" style="display: none;"></div>
+                    </div>
+                </div>
+
+                <!-- Quiz Results -->
+                <div class="quiz-results" id="quiz-results" style="display: none;">
+                    <h3>🏆 Quiz Complete!</h3>
+                    <div class="quiz-score">
+                        <div class="score-display">
+                            <span class="score-text">Your Score:</span>
+                            <span class="score-number final-score">0/5</span>
+                        </div>
+                        <div class="score-message"></div>
+                    </div>
+                    <button class="btn-primary" onclick="window.location.href='index.html'" style="margin-top: 2rem;">← Back to Chapters</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Achievement Notification -->
+    <div id="achievementNotification" class="achievement-notification"></div>
+
+    <!-- Footer -->
+    <footer id="main-footer" class="main-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <p>&copy; 2024 Kalike - Making learning interactive and engaging</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="scripts/chapter-interactivity.js"></script>
+    <script src="scripts/ai-tutor.js"></script>
+    <script>
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+                content.style.display = 'none';
+            });
+
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected tab content
+            const selectedContent = document.getElementById(tabName + '-content');
+            if (selectedContent) {
+                selectedContent.classList.add('active');
+                selectedContent.style.display = 'block';
+            }
+
+            // Add active class to selected tab button
+            const selectedBtn = document.getElementById(tabName + '-tab-btn');
+            if (selectedBtn) {
+                selectedBtn.classList.add('active');
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Reading progress tracker for Learn tab
+        window.addEventListener('scroll', function() {
+            if (document.getElementById('learn-content').classList.contains('active')) {
+                const windowHeight = window.innerHeight;
+                const documentHeight = document.documentElement.scrollHeight;
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const scrollPercentage = (scrollTop / (documentHeight - windowHeight)) * 100;
+
+                const progressBar = document.getElementById('readingProgress');
+                if (progressBar) {
+                    progressBar.style.width = scrollPercentage + '%';
+                }
+            }
+        });
+    </script>
+</body>
+</html>

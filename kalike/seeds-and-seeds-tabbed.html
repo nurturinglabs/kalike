@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seeds and Seeds - Grade 5 Science | Kalike</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles/main.css">
+    <!-- Custom Theme Override - Teal Theme -->
+    <style>
+        :root {
+            --primary-color: #3b9b9b !important;
+            --secondary-color: #2c7a7a !important;
+            --accent-color: #4db8b8 !important;
+            --text-dark: #1a202c !important;
+            --text-gray: #4a5568 !important;
+            --light-bg: #f0f9ff !important;
+        }
+
+        body {
+            background: #f8f9fa !important;
+        }
+
+        .chapter-tabs {
+            display: flex;
+            background: white;
+            padding: 0;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .tab-btn {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            background: transparent;
+            border: none;
+            color: #4a5568;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+        }
+
+        .tab-btn:hover {
+            background: #f7fafc;
+        }
+
+        .tab-btn.active {
+            background: #3b9b9b;
+            color: white;
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .content-section h2, .content-section h3 {
+            color: #3b9b9b;
+            margin-bottom: 1rem;
+        }
+
+        .story-box, .story-card {
+            background: #f7fafc !important;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .info-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .highlight-box {
+            background: #f0f9ff;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .experiment-box, .activity-box, .think-box {
+            background: #f7fafc;
+            border-left: 4px solid #3b9b9b;
+            padding: 1.25rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        .fact-card, .seed-card, .grid-item {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border-left: 4px solid #3b9b9b;
+        }
+
+        .fact-card:hover, .seed-card:hover, .grid-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .fact-card h4, .seed-card h4, .grid-item h5 {
+            color: #3b9b9b;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Reading Progress Bar -->
+    <div class="reading-progress" id="readingProgress" style="width: 0%"></div>
+
+    <!-- Header -->
+    <header id="main-header" class="main-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="platform-logo-text">🎓</div>
+                <h1 class="platform-title">Kalike</h1>
+            </div>
+            <nav class="header-nav">
+                <button onclick="window.location.href='index.html'" class="nav-btn" type="button">← Back to Chapters</button>
+                <button id="progress-btn" class="nav-btn" type="button">My Progress</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <!-- Chapter Header -->
+            <div class="chapter-header-content">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 2rem;">
+                    <div style="flex: 1;">
+                        <h1>🌱 Seeds and Seeds</h1>
+                        <div class="chapter-subtitle">Discover the amazing world of seeds, how they sprout, and how plants grow</div>
+
+                        <div class="chapter-meta">
+                            <div class="meta-item">⏱️ 20-25 minutes</div>
+                            <div class="meta-item">📚 Beginner</div>
+                            <div class="meta-item">🎮 4 Activities</div>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar - Right Corner -->
+                    <div class="progress-container" style="min-width: 200px; margin-top: 0;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="chapterProgress" style="width: 5%"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">5% Complete</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="chapter-tabs">
+                <button class="tab-btn active" onclick="switchTab('learn')" id="learn-tab-btn">
+                    <span class="tab-icon">📚</span>
+                    <span>Learn</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('notes')" id="notes-tab-btn">
+                    <span class="tab-icon">✍️</span>
+                    <span>My Notes</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('ai-tutor')" id="ai-tutor-tab-btn">
+                    <span class="tab-icon">🤖</span>
+                    <span>AI Tutor</span>
+                    <span class="tab-badge" style="background: var(--gradient-purple); color: white;">NEW</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('practice')" id="practice-tab-btn">
+                    <span class="tab-icon">🎮</span>
+                    <span>Practice</span>
+                    <span class="tab-badge">4</span>
+                </button>
+                <button class="tab-btn" onclick="switchTab('test')" id="test-tab-btn">
+                    <span class="tab-icon">🧠</span>
+                    <span>Test</span>
+                </button>
+            </div>
+
+            <!-- LEARN TAB - Reading Content -->
+            <div id="learn-content" class="tab-content active learn-tab" style="margin: 0 auto;">
+                <!-- Introduction: Gopal's Story -->
+                <div class="content-section">
+                    <h2 style="color: var(--primary-blue); margin-bottom: 1.5rem;">🌟 Gopal's Seed Adventure</h2>
+                    <p class="section-intro">Have you ever watched a seed transform into a plant? Let's join Gopal on his exciting discovery!</p>
+
+                    <div class="story-box" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%); padding: 2rem; border-radius: 16px; margin: 2rem 0;">
+                        <div style="font-size: 1.1rem; line-height: 1.8;">
+                            <p><strong>One Sunday morning</strong>, Gopal was having his breakfast. "Eat quickly or you will miss the school bus!" his mother called out.</p>
+                            <p style="margin-top: 1rem;">Gopal loved chana. Today he felt that the chana in his dish was especially delicious. His mother told him that she had soaked some chana in water overnight. The soaked chana had been easier to cook and had turned soft and tasty.</p>
+                            <p style="margin-top: 1rem;">Some of the chana had peeped out of the water. Gopal found that these had grown a tiny stem!</p>
+                            <p style="margin-top: 1rem; font-style: italic; color: #2d3748;"><strong>This gave Gopal an idea...</strong> What if he could watch seeds grow and transform into plants?</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Gopal's Experiment Timeline -->
+                <div class="content-section">
+                    <h2 style="color: var(--primary-blue); margin-bottom: 1.5rem;">🔬 Gopal's Seed Experiment</h2>
+
+                    <div class="timeline-container" style="position: relative; padding-left: 3rem;">
+                        <!-- Timeline Line -->
+                        <div style="position: absolute; left: 1rem; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, #667eea, #764ba2);"></div>
+
+                        <!-- Day 1 -->
+                        <div class="timeline-item" style="position: relative; margin-bottom: 3rem;">
+                            <div style="position: absolute; left: -2.25rem; width: 2.5rem; height: 2.5rem; background: #667eea; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);">1</div>
+                            <div style="background: white; padding: 1.5rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                                <h4 style="color: #667eea; margin-bottom: 0.5rem;">Day 1 - Setting Up</h4>
+                                <p>Gopal took some chana and soaked them in water. He tied them in a damp cloth and hung the cloth from a wire. He made sure to sprinkle water on the cloth from time to time.</p>
+                            </div>
+                        </div>
+
+                        <!-- Day 2 -->
+                        <div class="timeline-item" style="position: relative; margin-bottom: 3rem;">
+                            <div style="position: absolute; left: -2.25rem; width: 2.5rem; height: 2.5rem; background: #5a67d8; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; box-shadow: 0 4px 12px rgba(90, 103, 216, 0.3);">2</div>
+                            <div style="background: white; padding: 1.5rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                                <h4 style="color: #5a67d8; margin-bottom: 0.5rem;">Day 2 - First Changes</h4>
+                                <p>The next day, the chana had swollen. Within two days they had sprouted white roots.</p>
+                                <div style="display: inline-block; margin-top: 0.5rem; padding: 0.5rem 1rem; background: #e6fffa; color: #047857; border-radius: 8px; font-weight: 500;">✓ First sprouts visible!</div>
+                            </div>
+                        </div>
+
+                        <!-- Day 5 -->
+                        <div class="timeline-item" style="position: relative;">
+                            <div style="position: absolute; left: -2.25rem; width: 2.5rem; height: 2.5rem; background: #764ba2; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);">5</div>
+                            <div style="background: white; padding: 1.5rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                                <h4 style="color: #764ba2; margin-bottom: 0.5rem;">Day 5 - Amazing Growth!</h4>
+                                <p>After a few days, the chana plants had grown quite a bit, with tiny leaves appearing!</p>
+                                <div style="display: inline-block; margin-top: 0.5rem; padding: 0.5rem 1rem; background: #fef3c7; color: #92400e; border-radius: 8px; font-weight: 500;">🌿 Leaves emerged!</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="observation-note" style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 12px; border-left: 4px solid #f59e0b;">
+                        <strong style="color: #92400e;">💡 Observation:</strong>
+                        <span style="color: #78350f;">Seeds need moisture (water) and warmth to sprout. They don't need soil initially - just water!</span>
+                    </div>
+                </div>
+
+                <!-- Plant Growth Stages -->
+                <div class="content-section">
+                    <h2 style="color: var(--primary-green); margin-bottom: 1.5rem;">🌿 From Seed to Plant</h2>
+                    <p class="section-intro">Watch the amazing transformation from a tiny seed to a full grown plant!</p>
+
+                    <div class="growth-stages" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                        <div class="stage-card" style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🌰</div>
+                            <h4 style="color: #667eea; margin-bottom: 0.5rem;">Stage 1: Seed</h4>
+                            <p style="color: #64748b; font-size: 0.95rem;">The seed has a protective coat and contains a baby plant inside with stored food</p>
+                        </div>
+
+                        <div class="stage-card" style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🌱</div>
+                            <h4 style="color: #10b981; margin-bottom: 0.5rem;">Stage 2: Sprouting</h4>
+                            <p style="color: #64748b; font-size: 0.95rem;">When water is absorbed, the seed coat breaks and a tiny root emerges</p>
+                        </div>
+
+                        <div class="stage-card" style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🪴</div>
+                            <h4 style="color: #059669; margin-bottom: 0.5rem;">Stage 3: Seedling</h4>
+                            <p style="color: #64748b; font-size: 0.95rem;">The stem grows upward and first leaves appear to start making food</p>
+                        </div>
+
+                        <div class="stage-card" style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); text-align: center; transition: transform 0.3s;" onmouseover="this.style.transform='translateY(-8px)'" onmouseout="this.style.transform='translateY(0)'">
+                            <div style="font-size: 3rem; margin-bottom: 1rem;">🌿</div>
+                            <h4 style="color: #047857; margin-bottom: 0.5rem;">Stage 4: Young Plant</h4>
+                            <p style="color: #64748b; font-size: 0.95rem;">More leaves grow, roots spread, and the plant becomes stronger</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Many Types of Seeds -->
+                <div class="content-section">
+                    <h2 style="color: var(--primary-blue); margin-bottom: 1.5rem;">🫘 Many Types of Seeds</h2>
+                    <p class="section-intro">Seeds come in all shapes, sizes, and colors! Let's explore the amazing variety of seeds around us.</p>
+
+                    <div class="seed-types-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                        <div class="seed-card" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <h4 style="color: #92400e; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><span style="font-size: 1.5rem;">🫘</span> Legumes</h4>
+                            <p style="color: #78350f; margin-bottom: 1rem;">Rajma (kidney beans), moong (green gram), chana (chickpeas), masoor (lentils)</p>
+                            <div style="background: rgba(255,255,255,0.7); padding: 0.75rem; border-radius: 8px; color: #92400e; font-weight: 500; font-size: 0.9rem;">✨ These are packed with protein!</div>
+                        </div>
+
+                        <div class="seed-card" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <h4 style="color: #1e40af; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><span style="font-size: 1.5rem;">🌾</span> Grains</h4>
+                            <p style="color: #1e3a8a; margin-bottom: 1rem;">Rice, wheat, bajra (millet), jowar (sorghum)</p>
+                            <div style="background: rgba(255,255,255,0.7); padding: 0.75rem; border-radius: 8px; color: #1e40af; font-weight: 500; font-size: 0.9rem;">✨ Staple foods eaten around the world</div>
+                        </div>
+
+                        <div class="seed-card" style="background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%); padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <h4 style="color: #9f1239; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><span style="font-size: 1.5rem;">🌰</span> Nuts</h4>
+                            <p style="color: #831843; margin-bottom: 1rem;">Almonds, peanuts, cashews, walnuts</p>
+                            <div style="background: rgba(255,255,255,0.7); padding: 0.75rem; border-radius: 8px; color: #9f1239; font-weight: 500; font-size: 0.9rem;">✨ Rich in healthy fats and energy</div>
+                        </div>
+
+                        <div class="seed-card" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <h4 style="color: #065f46; margin-bottom: 1rem; display: flex; align-items: center; gap: 0.5rem;"><span style="font-size: 1.5rem;">🥬</span> Vegetables</h4>
+                            <p style="color: #064e3b; margin-bottom: 1rem;">Lady's finger (okra), pumpkin, bitter gourd, mustard</p>
+                            <div style="background: rgba(255,255,255,0.7); padding: 0.75rem; border-radius: 8px; color: #065f46; font-weight: 500; font-size: 0.9rem;">✨ Seeds that grow into vegetables we eat</div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Seed Dispersal Methods -->
+                <div class="content-section">
+                    <h2 style="color: var(--primary-blue); margin-bottom: 1.5rem;">🚀 Seed Dispersal Methods</h2>
+
+                    <div class="dispersal-methods" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 2rem 0;">
+                        <div class="method-card" style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-top: 4px solid #3b82f6;">
+                            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🌬️</div>
+                            <h4 style="color: #1e40af; margin-bottom: 0.75rem;">Wind Dispersal</h4>
+                            <p style="color: #475569; margin-bottom: 1rem; font-size: 0.95rem;"><strong>Examples:</strong> Dandelion, maple, drumstick</p>
+                            <p style="color: #64748b; font-size: 0.9rem;">These seeds have special structures like wings or parachutes that help them fly!</p>
+                        </div>
+
+                        <div class="method-card" style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-top: 4px solid #06b6d4;">
+                            <div style="font-size: 2.5rem; margin-bottom: 1rem;">💦</div>
+                            <h4 style="color: #0e7490; margin-bottom: 0.75rem;">Water Dispersal</h4>
+                            <p style="color: #475569; margin-bottom: 1rem; font-size: 0.95rem;"><strong>Examples:</strong> Coconut, water lily, lotus</p>
+                            <p style="color: #64748b; font-size: 0.9rem;">These seeds can float and travel long distances on rivers and oceans!</p>
+                        </div>
+
+                        <div class="method-card" style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-top: 4px solid #f59e0b;">
+                            <div style="font-size: 2.5rem; margin-bottom: 1rem;">🐿️</div>
+                            <h4 style="color: #92400e; margin-bottom: 0.75rem;">Animal Dispersal</h4>
+                            <p style="color: #475569; margin-bottom: 1rem; font-size: 0.95rem;"><strong>Examples:</strong> Burdock, xanthium (burr), berries</p>
+                            <p style="color: #64748b; font-size: 0.9rem;">Seeds stick to animal fur or are eaten and deposited elsewhere!</p>
+                        </div>
+
+                        <div class="method-card" style="background: white; padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-top: 4px solid #ef4444;">
+                            <div style="font-size: 2.5rem; margin-bottom: 1rem;">💥</div>
+                            <h4 style="color: #991b1b; margin-bottom: 0.75rem;">Explosive Dispersal</h4>
+                            <p style="color: #475569; margin-bottom: 1rem; font-size: 0.95rem;"><strong>Examples:</strong> Balsam, pea pods, touch-me-not</p>
+                            <p style="color: #64748b; font-size: 0.9rem;">The pod suddenly bursts open and shoots seeds out!</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plants from Around the World -->
+                <div class="content-section">
+                    <h2 style="color: var(--primary-green); margin-bottom: 1.5rem;">🌍 Plants from Different Lands</h2>
+                    <p class="section-intro">Many plants we see today in India originally came from other parts of the world! Traders, travelers, and explorers brought seeds across continents.</p>
+
+                    <div class="world-plants-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                        <div class="plant-origin" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <h4 style="color: #92400e; margin-bottom: 1rem; font-size: 1.3rem;">🌎 From the Americas</h4>
+                            <ul style="list-style: none; padding: 0; color: #78350f;">
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(120,53,15,0.1);">🌶️ Chilli peppers</li>
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(120,53,15,0.1);">🥔 Potatoes</li>
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(120,53,15,0.1);">🍅 Tomatoes</li>
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(120,53,15,0.1);">🌽 Corn (maize)</li>
+                                <li style="padding: 0.5rem 0;">🫘 Common beans</li>
+                            </ul>
+                        </div>
+
+                        <div class="plant-origin" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%); padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <h4 style="color: #1e40af; margin-bottom: 1rem; font-size: 1.3rem;">🌏 From Asia</h4>
+                            <ul style="list-style: none; padding: 0; color: #1e3a8a;">
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(30,58,138,0.1);">🍚 Rice</li>
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(30,58,138,0.1);">🌾 Wheat</li>
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(30,58,138,0.1);">🥒 Cucumber</li>
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(30,58,138,0.1);">🍋 Citrus fruits</li>
+                                <li style="padding: 0.5rem 0;">☕ Tea</li>
+                            </ul>
+                        </div>
+
+                        <div class="plant-origin" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); padding: 2rem; border-radius: 16px; box-shadow: 0 4px 20px rgba(0,0,0,0.08);">
+                            <h4 style="color: #065f46; margin-bottom: 1rem; font-size: 1.3rem;">🌍 From Africa</h4>
+                            <ul style="list-style: none; padding: 0; color: #064e3b;">
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(6,78,59,0.1);">☕ Coffee</li>
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(6,78,59,0.1);">🥜 Peanuts</li>
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(6,78,59,0.1);">🍉 Watermelon</li>
+                                <li style="padding: 0.5rem 0; border-bottom: 1px solid rgba(6,78,59,0.1);">🌾 Sorghum</li>
+                                <li style="padding: 0.5rem 0;">🫘 Black-eyed peas</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="fun-fact" style="margin-top: 2rem; padding: 2rem; background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); border-radius: 16px; border-left: 4px solid #f59e0b;">
+                        <strong style="color: #92400e; font-size: 1.1rem;">🌍 Fun Fact:</strong>
+                        <span style="color: #78350f; font-size: 1.05rem; margin-left: 0.5rem;">When Portuguese traders came to India in the 1500s, they brought chilli peppers from South America. Now we can't imagine Indian food without spicy chillies!</span>
+                    </div>
+                </div>
+
+                <!-- Next Steps -->
+                <div class="content-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 3rem; border-radius: 20px; color: white; text-align: center;">
+                    <h2 style="color: white; margin-bottom: 1rem;">🎉 Great Job Learning!</h2>
+                    <p style="color: rgba(255,255,255,0.9); font-size: 1.1rem; margin-bottom: 2rem;">You've discovered the amazing world of seeds! Now test your knowledge or ask our AI Tutor questions.</p>
+                    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                        <button onclick="switchTab('ai-tutor')" style="background: white; color: #667eea; padding: 1rem 2rem; border: none; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">🤖 Ask AI Tutor</button>
+                        <button onclick="switchTab('test')" style="background: rgba(255,255,255,0.1); color: white; padding: 1rem 2rem; border: 2px solid white; border-radius: 12px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">🧠 Take Quiz</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MY NOTES TAB -->
+            <div id="notes-content" class="tab-content" style="display: none; margin: 0 auto;">
+                <div class="content-section">
+                    <h2>✍️ My Amazing Discoveries About Seeds!</h2>
+                    <p style="font-style: italic; color: #059669; font-size: 1.1em;">
+                        Who knew that a tiny seed contains EVERYTHING needed to grow into a huge plant? Let me share what fascinated me...
+                    </p>
+                </div>
+
+                <div class="content-section">
+                    <h3>🌱 Seeds Are Like Magic Capsules!</h3>
+                    <div class="story-box">
+                        <p>Think about this: Inside a tiny sesame seed (smaller than your pinky nail!) is enough information and energy to grow a whole plant!</p>
+
+                        <p style="background: #d1fae5; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🔬 What's Inside a Seed?</strong><br><br>
+                            <strong>1. Baby Plant (Embryo):</strong> A tiny plant waiting to grow! It has a baby root and a baby shoot already formed!<br><br>
+                            <strong>2. Food Storage (Cotyledon):</strong> Like a lunchbox! This stored food feeds the baby plant until it can make its own food through leaves!<br><br>
+                            <strong>3. Seed Coat:</strong> Protective armor! Keeps the baby plant safe from insects, water damage, and rough handling!
+                        </p>
+
+                        <p><strong>🤯 Mind-Blowing Fact:</strong> A coconut seed can float across oceans for MONTHS and still sprout when it reaches land! The seed coat protects it all that time!</p>
+
+                        <p><strong>Different sizes, same magic:</strong></p>
+                        <ul style="font-size: 1.05em; line-height: 1.8;">
+                            <li>🥥 <strong>Coconut:</strong> Biggest seed - can grow into a 30-meter tall tree!</li>
+                            <li>🌻 <strong>Sunflower:</strong> Medium seed - grows into 2-meter tall plant!</li>
+                            <li>🌸 <strong>Orchid:</strong> Dust-sized seeds - millions can fit in your palm!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>💧 Gopal's Chana Experiment - The Science Behind It!</h3>
+                    <div class="info-box">
+                        <p>Remember how Gopal's chana sprouted? Here's the AMAZING science happening step-by-step:</p>
+
+                        <p><strong>🔄 The Germination Process:</strong></p>
+                        <ol style="font-size: 1.05em; line-height: 1.8;">
+                            <li><strong>Day 1 - Water Absorption:</strong> The dry seed drinks water like a sponge! It swells up to DOUBLE its size! The seed coat softens.</li>
+                            <li><strong>Day 2 - Wake Up Call:</strong> Water activates enzymes (special chemicals) that wake the sleeping baby plant! The stored food starts converting into energy!</li>
+                            <li><strong>Day 3 - Root Appears:</strong> The baby root (radicle) breaks through the seed coat FIRST! It grows DOWN into soil (or in Gopal's case, down from the cloth).</li>
+                            <li><strong>Day 4-5 - Shoot Emerges:</strong> The baby shoot (plumule) grows UP toward light! Tiny leaves start unfurling!</li>
+                            <li><strong>Day 7+ - Becoming Independent:</strong> Once leaves turn green, the plant can make its own food using sunlight! It doesn't need the seed's stored food anymore!</li>
+                        </ol>
+
+                        <p style="background: #fef3c7; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🎮 Why the Damp Cloth Worked:</strong><br><br>
+                            Seeds need THREE things to sprout:<br>
+                            ✅ <strong>Water</strong> - Damp cloth provided this!<br>
+                            ✅ <strong>Air (Oxygen)</strong> - Cloth allowed air to pass through!<br>
+                            ✅ <strong>Right Temperature</strong> - Room temperature was perfect!<br><br>
+                            <em>Notice what's NOT needed initially: SOIL or LIGHT!</em> Seeds have built-in food, remember? 🌱
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🌾 Why Does the Root Grow Down and Shoot Grow Up?</h3>
+                    <div class="story-box">
+                        <p>This is SO COOL! Even if you plant a seed upside down, the root will still grow down and the shoot will still grow up! How does the plant KNOW?</p>
+
+                        <p style="background: #e0f2fe; padding: 15px; border-radius: 10px;">
+                            <strong>🧲 The Secret: GRAVITY!</strong><br><br>
+                            Plants can sense gravity! It's called <strong>GEOTROPISM</strong> (or GRAVITROPISM)!<br><br>
+                            🔽 <strong>Roots:</strong> Positive geotropism - They grow TOWARD gravity (downward) to find water and anchor the plant!<br><br>
+                            🔼 <strong>Shoots:</strong> Negative geotropism - They grow AWAY from gravity (upward) to find sunlight!<br><br>
+                            Special cells in the plant can sense which direction is "down" and send chemical signals to guide growth!
+                        </p>
+
+                        <p><strong>🎮 Try This Experiment:</strong> Plant a bean seed in a clear jar lying on its side. Watch it grow. Then rotate the jar. The root will bend to grow down again, and the shoot will bend to grow up! The plant adjusts within hours! 🤯</p>
+
+                        <p><strong>Plants also respond to LIGHT:</strong></p>
+                        <ul>
+                            <li>☀️ <strong>Phototropism:</strong> Growing toward light!</li>
+                            <li>🌱 That's why houseplants lean toward windows!</li>
+                            <li>🌻 Sunflowers actually FOLLOW the sun across the sky!</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🚀 How Do Seeds Travel? (Seed Dispersal)</h3>
+                    <div class="think-box">
+                        <p>Imagine if all seeds from a tree fell right under it. Hundreds of baby trees fighting for the same space, water, and sunlight! Not good!</p>
+
+                        <p>So nature invented CLEVER ways to spread seeds far and wide:</p>
+
+                        <p><strong>1. 💨 Wind Dispersal:</strong></p>
+                        <ul style="font-size: 1.05em;">
+                            <li>🌼 <strong>Dandelion:</strong> Tiny parachutes! Each seed has fluffy hairs that catch the wind!</li>
+                            <li>🍁 <strong>Maple:</strong> Helicopter seeds! They spin as they fall, traveling far!</li>
+                            <li>🌴 <strong>Coconut:</strong> Light and floats - can travel across oceans!</li>
+                        </ul>
+
+                        <p><strong>2. 🐦 Animal Dispersal:</strong></p>
+                        <ul style="font-size: 1.05em;">
+                            <li>🍓 <strong>Berries:</strong> Birds eat them, poop out seeds miles away (with free fertilizer!)!</li>
+                            <li>🌰 <strong>Acorns:</strong> Squirrels bury them for winter, forget some - trees grow!</li>
+                            <li>🌿 <strong>Burdock (Velcro plant):</strong> Seeds stick to animal fur like velcro!</li>
+                        </ul>
+
+                        <p><strong>3. 💥 Explosion Dispersal:</strong></p>
+                        <ul style="font-size: 1.05em;">
+                            <li>🫘 <strong>Peas/Beans:</strong> Pod dries, builds pressure, POPs open, shoots seeds!</li>
+                            <li>🎆 <strong>Touch-me-not (Impatiens):</strong> Touch the ripe seed pod - it EXPLODES in your hand!</li>
+                        </ul>
+
+                        <p><strong>4. 💧 Water Dispersal:</strong></p>
+                        <ul style="font-size: 1.05em;">
+                            <li>🥥 <strong>Coconut:</strong> Floats and travels via ocean currents!</li>
+                            <li>🏞️ <strong>Lotus:</strong> Seeds can float and settle in new ponds!</li>
+                        </ul>
+
+                        <p>🤔 <strong>Fun Question:</strong> Did you know humans invented VELCRO by copying burdock seeds? A scientist saw how they stuck to his dog's fur and got the idea! Nature invented it millions of years earlier! 🌱➡️📎</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🌳 From Tiny Seed to GIANT Tree!</h3>
+                    <div class="info-box">
+                        <p>Let me blow your mind with some growth facts:</p>
+
+                        <p><strong>🌲 The Sequoia Tree Story:</strong></p>
+                        <ul style="font-size: 1.05em; line-height: 1.8;">
+                            <li>🌱 Starts from a seed the size of a rice grain</li>
+                            <li>📏 Grows up to 100 METERS tall (30-story building!)</li>
+                            <li>⚖️ Weighs up to 2,000 TONS (heavier than 10 blue whales!)</li>
+                            <li>⏳ Lives for 3,000+ YEARS!</li>
+                        </ul>
+
+                        <p style="background: #d1fae5; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🔬 How Does This Happen?</strong><br><br>
+                            <strong>The Magic Ingredients:</strong><br>
+                            💧 <strong>Water:</strong> Absorbed through roots<br>
+                            ☀️ <strong>Sunlight:</strong> Captured by leaves<br>
+                            💨 <strong>Carbon Dioxide:</strong> From air through tiny holes in leaves<br>
+                            🌱 <strong>Nutrients:</strong> Minerals from soil<br><br>
+                            <strong>The Magic Process (Photosynthesis):</strong><br>
+                            Leaves use sunlight to convert water + CO₂ into SUGAR (food) + OXYGEN!<br><br>
+                            <em>Plants literally make food from sunlight, water, and air! That's MAGIC! ✨</em>
+                        </p>
+
+                        <p><strong>🌍 Plants = Earth's Life Support System:</strong></p>
+                        <ul>
+                            <li>🌬️ They make ALL the oxygen we breathe!</li>
+                            <li>🍎 They make ALL the food (directly or indirectly - even meat comes from animals that eat plants!)</li>
+                            <li>🌡️ They cool the Earth and control climate!</li>
+                            <li>💧 They clean water and prevent soil erosion!</li>
+                        </ul>
+
+                        <p><em>And it all starts with a SEED! 🌱</em></p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🔎 Monocot vs Dicot Seeds - Detective Work!</h3>
+                    <div class="story-box">
+                        <p>All seeds fall into TWO big groups. Let's be seed detectives!</p>
+
+                        <p><strong>🥜 DICOT Seeds (Di = Two cotyledons):</strong></p>
+                        <ul style="font-size: 1.05em; line-height: 1.8;">
+                            <li>✌️ Have TWO seed leaves (cotyledons)</li>
+                            <li>🌱 Examples: Beans, peas, peanuts, sunflower, mango</li>
+                            <li>🌸 Flowers usually have 4 or 5 petals</li>
+                            <li>🍃 Leaves have net-like veins (like a spider web)</li>
+                            <li>🌳 Include most trees and garden plants</li>
+                        </ul>
+
+                        <p><strong>🌾 MONOCOT Seeds (Mono = One cotyledon):</strong></p>
+                        <ul style="font-size: 1.05em; line-height: 1.8;">
+                            <li>☝️ Have ONE seed leaf (cotyledon)</li>
+                            <li>🌾 Examples: Rice, wheat, corn, grass, coconut, banana</li>
+                            <li>🌸 Flowers usually have 3 or 6 petals</li>
+                            <li>🍃 Leaves have parallel veins (like train tracks)</li>
+                            <li>🌾 Include all grasses and grains</li>
+                        </ul>
+
+                        <p style="background: #fef3c7; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>🎮 Seed Detective Game:</strong><br><br>
+                            Next time you eat:<br>
+                            🥜 Peanut → Break it open → See TWO halves? → Dicot!<br>
+                            🌽 Corn → Notice it doesn't split in half easily? → Monocot!<br>
+                            🥥 Coconut → One big piece inside? → Monocot!<br>
+                            🫘 Bean → Splits into TWO parts? → Dicot!
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>⏰ Seeds Can WAIT for Perfect Conditions!</h3>
+                    <div class="think-box">
+                        <p>This is one of the COOLEST superpowers of seeds!</p>
+
+                        <p><strong>💤 Seed Dormancy:</strong> Seeds can "sleep" until conditions are just right!</p>
+
+                        <p style="background: #e0e7ff; padding: 15px; border-radius: 10px;">
+                            <strong>🏜️ Desert Seeds:</strong> Can wait for YEARS for rain! The moment it rains, the desert blooms with flowers within days!<br><br>
+                            <strong>🔥 Forest Fire Seeds:</strong> Some pine cone seeds NEED fire heat to open! They wait for forest fires, then sprout in the nutrient-rich ash!<br><br>
+                            <strong>❄️ Cold-Loving Seeds:</strong> Some need to freeze first! They won't sprout in warm places - they evolved for cold climates!<br><br>
+                            <strong>🕰️ Ancient Seeds:</strong> Scientists sprouted a 2,000-year-old date palm seed found in an ancient fortress! The seed waited 2,000 years! 🤯
+                        </p>
+
+                        <p><strong>Why This Is Amazing:</strong></p>
+                        <ul>
+                            <li>⏳ Patience! Seeds wait for the RIGHT time, not just ANY time!</li>
+                            <li>🛡️ Survival! If all seeds sprouted immediately and conditions turned bad, the whole species could die!</li>
+                            <li>📅 Timing! Some seeds count days, some measure temperature, some detect chemicals!</li>
+                        </ul>
+
+                        <p>Seeds are like tiny, patient time travelers! 🚀⏰</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🌱 Why We Should Care About Seeds</h3>
+                    <div class="activity-box">
+                        <p><strong>🌍 Seeds = Future of Life on Earth!</strong></p>
+
+                        <p><strong>1. Food Security:</strong></p>
+                        <ul>
+                            <li>🌾 Every grain of rice, wheat, or corn comes from a seed</li>
+                            <li>🥜 All fruits, vegetables, nuts start as seeds</li>
+                            <li>🐄 Even meat depends on plants (animals eat plants!)</li>
+                        </ul>
+
+                        <p><strong>2. Biodiversity:</strong></p>
+                        <ul>
+                            <li>🌈 Thousands of plant varieties exist</li>
+                            <li>⚠️ Many are going extinct as farmers use only hybrid/commercial seeds</li>
+                            <li>🏦 Seed banks preserve ancient varieties in case modern ones fail</li>
+                        </ul>
+
+                        <p><strong>3. Medicine:</strong></p>
+                        <ul>
+                            <li>💊 Many medicines come from plants that grew from seeds</li>
+                            <li>🌿 Traditional knowledge of medicinal seeds is being lost</li>
+                        </ul>
+
+                        <p style="background: #fecaca; padding: 15px; border-radius: 10px; margin-top: 15px;">
+                            <strong>⚠️ Seed Crisis:</strong><br><br>
+                            Farmers used to SAVE seeds from harvest to plant next year → FREE!<br><br>
+                            Now many buy hybrid seeds that don't produce good second-generation plants → Must buy EVERY year!<br><br>
+                            Result: Farmers lose independence, ancient varieties disappear, seed companies control food!<br><br>
+                            <em>That's why seed conservation is SO important!</em> 🌱
+                        </p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🎮 Fun Seed Experiments You Can Do!</h3>
+                    <div class="activity-box">
+                        <p><strong>🎯 Experiment 1: The Paper Towel Sprouter</strong></p>
+                        <p>Place different seeds (bean, pea, chana) between damp paper towels. Watch them sprout WITHOUT soil! Observe root vs shoot growth daily. Take photos!</p>
+
+                        <p><strong>🎯 Experiment 2: Light or Dark?</strong></p>
+                        <p>Sprout two bean plants. Keep one in light, one in dark. The dark one grows tall and pale (searching for light!). The light one stays short and green!</p>
+
+                        <p><strong>🎯 Experiment 3: Upside Down Seeds</strong></p>
+                        <p>Plant a bean seed sideways or upside down in a clear jar. Watch how root STILL grows down and shoot grows up! Geotropism in action!</p>
+
+                        <p><strong>🎯 Experiment 4: Seed Size vs Plant Size</strong></p>
+                        <p>Compare sunflower seed (big) with mustard seed (tiny). Does bigger seed = bigger plant? (Not always! Mustard plant is small despite small seed!)</p>
+
+                        <p><strong>🎯 Experiment 5: Make Your Own Seed Collection!</strong></p>
+                        <p>Collect seeds from fruits you eat. Dry them. Stick them on paper. Label them. Learn monocot vs dicot. Create a seed museum! 🏛️</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>🤔 Questions That Make Me Wonder...</h3>
+                    <div class="think-box">
+                        <p><strong>1.</strong> How does a seed "know" it's the right time to sprout? Does it have a brain? (No! Chemical sensors detect water, temperature, light!) 🧪</p>
+
+                        <p><strong>2.</strong> If plants make oxygen, and we breathe oxygen, and we breathe out CO₂ that plants need... are we partners? (YES! Perfect cycle! 🌳🤝👤)</p>
+
+                        <p><strong>3.</strong> Why do some seeds look like they're designed to stick to animals? (Because they ARE! Evolution selected seeds that traveled farther!) 🧬</p>
+
+                        <p><strong>4.</strong> Can a seed sprout in space? (Yes! NASA has done experiments! But without gravity, roots grow in weird directions!) 🚀</p>
+
+                        <p><strong>5.</strong> Why don't seeds in storage sprout? (They're too dry! They need moisture to wake up!) 💧</p>
+
+                        <p><strong>6.</strong> Could we live without plants? (NOPE! No oxygen, no food, no life! Plants = Earth's life support! 🌍)</p>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h3>💎 What Changed How I See Seeds</h3>
+                    <div class="story-box" style="background: linear-gradient(135deg, #059669, #047857); color: white; padding: 25px;">
+                        <p style="font-size: 1.2em; margin: 0;"><strong>Every seed is a MIRACLE waiting to happen! 🌱✨</strong></p>
+
+                        <p style="margin-top: 15px;">Think about it:</p>
+                        <ul style="margin-top: 15px; line-height: 1.8;">
+                            <li>A seed smaller than your fingernail contains the complete blueprint for a giant tree! 🌳</li>
+                            <li>It can wait patiently for YEARS until conditions are perfect! ⏰</li>
+                            <li>It knows which way is up and which way is down without eyes! 👀</li>
+                            <li>It travels using wind, water, animals - without legs! 🦘</li>
+                            <li>It survives extreme heat, cold, drought - then springs to life with just water! 💧</li>
+                        </ul>
+
+                        <p style="margin-top: 15px; font-size: 1.1em;">Next time you eat a fruit, look at the seed. Don't just throw it away!</p>
+
+                        <p style="margin-top: 15px; font-style: italic; font-size: 1.15em;"><strong>That tiny thing has the power to feed thousands, produce oxygen for millions, and live for centuries!</strong></p>
+
+                        <p style="margin-top: 15px;">Seeds taught me: <strong>Small doesn't mean weak. Patient doesn't mean powerless. Simple doesn't mean stupid.</strong> 🌱💪</p>
+
+                        <p style="margin-top: 15px;">Every giant oak tree started as an acorn that stood its ground. 🌳</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI TUTOR TAB -->
+            <div id="ai-tutor-content" class="tab-content ai-tutor-tab" style="display: none;">
+                <!-- Mode Selection Screen -->
+                <div id="mode-selection" style="position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #0a0a0a; display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 1000; overflow: hidden;">
+                    <canvas id="particle-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.3;"></canvas>
+
+                    <h2 style="color: white; font-size: 3rem; margin-bottom: 4rem; font-weight: 700; text-align: center; background: linear-gradient(135deg, #667eea 0%, #f093fb 50%, #f5576c 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; position: relative; z-index: 1;">AI Learning Assistant</h2>
+
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; max-width: 900px; position: relative; z-index: 1;">
+                        <!-- Listen Mode -->
+                        <div onclick="aiTutor.enterReadMode()" class="mode-card-modern" style="width: 320px; height: 400px; background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 2rem; cursor: pointer; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);"
+                             onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 60px rgba(102,126,234,0.4)'; this.style.borderColor='rgba(102,126,234,0.5)'"
+                             onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.style.borderColor='rgba(255,255,255,0.1)'">
+                            <div class="glow-effect" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 300px; height: 300px; background: radial-gradient(circle at 50% 50%, rgba(102,126,234,0.15), transparent 70%); pointer-events: none;"></div>
+                            <div style="font-size: 6rem; margin-bottom: 1.5rem; position: relative; z-index: 1;">📖</div>
+                            <h3 style="font-size: 2rem; color: white; margin-bottom: 1rem; font-weight: 600; position: relative; z-index: 1;">Listen</h3>
+                            <p style="color: rgba(255,255,255,0.5); text-align: center; font-size: 1rem; line-height: 1.6; position: relative; z-index: 1;">Immersive audio narration of the complete chapter</p>
+                        </div>
+
+                        <!-- Converse Mode -->
+                        <div onclick="aiTutor.enterInteractMode()" class="mode-card-modern" style="width: 320px; height: 400px; background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 24px; padding: 2rem; cursor: pointer; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);"
+                             onmouseover="this.style.transform='translateY(-12px)'; this.style.boxShadow='0 20px 60px rgba(240,147,251,0.4)'; this.style.borderColor='rgba(240,147,251,0.5)'"
+                             onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='none'; this.style.borderColor='rgba(255,255,255,0.1)'">
+                            <div class="glow-effect" style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 300px; height: 300px; background: radial-gradient(circle at 50% 50%, rgba(240,147,251,0.15), transparent 70%); pointer-events: none;"></div>
+                            <div style="font-size: 6rem; margin-bottom: 1.5rem; position: relative; z-index: 1;">💬</div>
+                            <h3 style="font-size: 2rem; color: white; margin-bottom: 1rem; font-weight: 600; position: relative; z-index: 1;">Converse</h3>
+                            <p style="color: rgba(255,255,255,0.5); text-align: center; font-size: 1rem; line-height: 1.6; position: relative; z-index: 1;">Ask questions and have natural conversations about seeds</p>
+                        </div>
+                    </div>
+
+                    <button onclick="closeAITutor()" style="position: absolute; top: 2rem; right: 2rem; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); color: white; width: 48px; height: 48px; border-radius: 50%; font-size: 1.5rem; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.3s; z-index: 2;"
+                            onmouseover="this.style.background='rgba(255,255,255,0.1)'; this.style.transform='rotate(90deg)'"
+                            onmouseout="this.style.background='rgba(255,255,255,0.05)'; this.style.transform='rotate(0deg)'">×</button>
+                </div>
+
+                <!-- Read Mode - Zen Interface -->
+                <div id="read-mode" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #0a0a0a; z-index: 1000; overflow: hidden;">
+                    <canvas id="read-particle-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.2;"></canvas>
+
+                    <!-- Central Content -->
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 1;">
+                        <!-- Circular Progress Ring -->
+                        <svg width="300" height="300" style="transform: rotate(-90deg); margin-bottom: 2rem;">
+                            <circle cx="150" cy="150" r="140" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="3"/>
+                            <circle id="progress-ring" cx="150" cy="150" r="140" fill="none" stroke="url(#gradient)" stroke-width="3" stroke-dasharray="879.6" stroke-dashoffset="879.6" stroke-linecap="round"/>
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+
+                        <!-- Play Button Inside Ring -->
+                        <button id="read-play-btn" onclick="aiTutor.startReading()" style="position: absolute; top: 50px; width: 200px; height: 200px; background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; color: white; font-size: 4rem; cursor: pointer; transition: all 0.4s; display: flex; align-items: center; justify-content: center; padding-left: 8px;"
+                                onmouseover="this.style.background='rgba(255,255,255,0.08)'; this.style.transform='scale(1.05)'"
+                                onmouseout="this.style.background='rgba(255,255,255,0.03)'; this.style.transform='scale(1)'">▶️</button>
+
+                        <!-- Audio Visualizer -->
+                        <div id="read-waveform" style="display: none; margin-top: 3rem; display: flex; gap: 6px; align-items: flex-end; height: 80px;">
+                            <div class="audio-bar" style="width: 6px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 3px; animation: audioWave 1s ease-in-out infinite;"></div>
+                            <div class="audio-bar" style="width: 6px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 3px; animation: audioWave 1s ease-in-out infinite 0.1s;"></div>
+                            <div class="audio-bar" style="width: 6px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 3px; animation: audioWave 1s ease-in-out infinite 0.2s;"></div>
+                            <div class="audio-bar" style="width: 6px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 3px; animation: audioWave 1s ease-in-out infinite 0.3s;"></div>
+                            <div class="audio-bar" style="width: 6px; background: linear-gradient(180deg, #667eea 0%, #764ba2 100%); border-radius: 3px; animation: audioWave 1s ease-in-out infinite 0.4s;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Back Button -->
+                    <button onclick="aiTutor.backToModeSelection()" style="position: absolute; top: 2rem; left: 2rem; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 1rem 1.5rem; border-radius: 12px; font-size: 1rem; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 0.5rem;"
+                            onmouseover="this.style.background='rgba(255,255,255,0.1)'"
+                            onmouseout="this.style.background='rgba(255,255,255,0.05)'">← Back</button>
+                </div>
+
+                <!-- Interact Mode - Zen Interface -->
+                <div id="interact-mode" style="display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: #0a0a0a; z-index: 1000; overflow: hidden;">
+                    <canvas id="interact-particle-canvas" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.2;"></canvas>
+
+                    <!-- Central Content -->
+                    <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; z-index: 1;">
+                        <!-- Microphone with Ripple Effect -->
+                        <div style="position: relative; margin-bottom: 3rem;">
+                            <div id="ripple-1" class="ripple" style="position: absolute; top: 50%; left: 50%; width: 200px; height: 200px; border: 2px solid rgba(240,147,251,0.3); border-radius: 50%; animation: ripple 3s ease-out infinite; pointer-events: none;"></div>
+                            <div id="ripple-2" class="ripple" style="position: absolute; top: 50%; left: 50%; width: 200px; height: 200px; border: 2px solid rgba(240,147,251,0.3); border-radius: 50%; animation: ripple 3s ease-out infinite 1s; pointer-events: none;"></div>
+                            <div id="ripple-3" class="ripple" style="position: absolute; top: 50%; left: 50%; width: 200px; height: 200px; border: 2px solid rgba(240,147,251,0.3); border-radius: 50%; animation: ripple 3s ease-out infinite 2s; pointer-events: none;"></div>
+
+                            <button id="zen-microphone" onclick="aiTutor.toggleListening()" style="width: 200px; height: 200px; background: rgba(255,255,255,0.03); backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.1); border-radius: 50%; color: white; font-size: 5rem; cursor: pointer; transition: all 0.4s; display: flex; align-items: center; justify-content: center; position: relative; z-index: 1;"
+                                    onmouseover="this.style.background='rgba(255,255,255,0.08)'; this.style.transform='scale(1.05)'"
+                                    onmouseout="this.style.background='rgba(255,255,255,0.03)'; this.style.transform='scale(1)'">🎤</button>
+                        </div>
+
+                        <!-- Voice Visualizer -->
+                        <div id="voice-visualizer" style="display: none; display: flex; gap: 4px; align-items: flex-end; height: 60px;">
+                            <div style="width: 4px; background: linear-gradient(180deg, #f093fb 0%, #f5576c 100%); border-radius: 2px; animation: audioWave 0.8s ease-in-out infinite;"></div>
+                            <div style="width: 4px; background: linear-gradient(180deg, #f093fb 0%, #f5576c 100%); border-radius: 2px; animation: audioWave 0.8s ease-in-out infinite 0.1s;"></div>
+                            <div style="width: 4px; background: linear-gradient(180deg, #f093fb 0%, #f5576c 100%); border-radius: 2px; animation: audioWave 0.8s ease-in-out infinite 0.2s;"></div>
+                            <div style="width: 4px; background: linear-gradient(180deg, #f093fb 0%, #f5576c 100%); border-radius: 2px; animation: audioWave 0.8s ease-in-out infinite 0.3s;"></div>
+                            <div style="width: 4px; background: linear-gradient(180deg, #f093fb 0%, #f5576c 100%); border-radius: 2px; animation: audioWave 0.8s ease-in-out infinite 0.4s;"></div>
+                        </div>
+
+                        <!-- Status Text -->
+                        <p id="listening-status" style="color: rgba(255,255,255,0.7); font-size: 1.2rem; margin-top: 2rem; text-align: center;">Click the microphone to ask about seeds and plants</p>
+                    </div>
+
+                    <!-- Back Button -->
+                    <button onclick="aiTutor.backToModeSelection()" style="position: absolute; top: 2rem; left: 2rem; background: rgba(255,255,255,0.05); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 1rem 1.5rem; border-radius: 12px; font-size: 1rem; cursor: pointer; transition: all 0.3s; display: flex; align-items: center; gap: 0.5rem;"
+                            onmouseover="this.style.background='rgba(255,255,255,0.1)'"
+                            onmouseout="this.style.background='rgba(255,255,255,0.05)'">← Back</button>
+                </div>
+
+                <style>
+                    @keyframes audioWave {
+                        0%, 100% { height: 20%; opacity: 0.3; }
+                        50% { height: 100%; opacity: 1; }
+                    }
+
+                    @keyframes ripple {
+                        0% {
+                            opacity: 1;
+                            transform: translate(-50%, -50%) scale(1);
+                        }
+                        100% {
+                            opacity: 0;
+                            transform: translate(-50%, -50%) scale(2.5);
+                        }
+                    }
+
+                    #read-play-btn.speaking {
+                        animation: pulse 2s ease-in-out infinite;
+                    }
+
+                    @keyframes pulse {
+                        0%, 100% { box-shadow: 0 0 0 0 rgba(102,126,234,0.7); }
+                        50% { box-shadow: 0 0 0 20px rgba(102,126,234,0); }
+                    }
+                </style>
+            </div>
+
+            <!-- PRACTICE TAB -->
+            <div id="practice-content" class="tab-content practice-tab" style="display: none;">
+                <div class="content-section">
+                    <h2>🎮 Practice Activities</h2>
+                    <p class="section-intro">Learn through hands-on interactive activities and experiments!</p>
+
+                    <!-- Seed Sprouting Demo Container -->
+                    <div id="sprouting-demo-container" class="content-section" style="margin-top: 2rem;"></div>
+
+                    <!-- Seed Dispersal Demo Container -->
+                    <div id="dispersal-demo-container" class="content-section"></div>
+
+                    <!-- Seed Identification Game Container -->
+                    <div id="identification-game-container" class="content-section"></div>
+
+                    <!-- Plant Growth Simulator Container -->
+                    <div id="plant-simulator-container" class="content-section"></div>
+                </div>
+            </div>
+
+            <!-- TEST TAB -->
+            <div id="test-content" class="tab-content test-tab" style="display: none;">
+                <div class="content-section">
+                    <h2>🧠 Test Your Knowledge</h2>
+                    <p class="section-intro">Take the quiz to see how much you've learned!</p>
+
+                    <div id="quiz-container" style="max-width: 800px; margin: 2rem auto;">
+                        <!-- Quiz will be populated by quiz-system.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Scripts -->
+    <script src="scripts/main.js"></script>
+    <script src="scripts/ai-tutor-seeds.js"></script>
+
+    <!-- Demo Scripts -->
+    <script src="scripts/demos/seed-sprouting-demo.js"></script>
+    <script src="scripts/demos/seed-dispersal-demo.js"></script>
+    <script src="scripts/demos/seed-identification-game.js"></script>
+    <script src="scripts/demos/plant-growth-simulator.js"></script>
+
+    <!-- Quiz System -->
+    <script src="scripts/quiz-system.js"></script>
+
+    <script>
+        // Tab Switching
+        function switchTab(tabName) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => tab.style.display = 'none');
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName + '-content').style.display = 'block';
+            document.getElementById(tabName + '-tab-btn').classList.add('active');
+        }
+
+        function closeAITutor() {
+            switchTab('learn');
+        }
+
+        // Initialize particles when AI Tutor tab is opened
+        document.getElementById('ai-tutor-tab-btn').addEventListener('click', function() {
+            setTimeout(() => {
+                if (!window.particlesInitialized) {
+                    initParticles('particle-canvas');
+                    initParticles('read-particle-canvas');
+                    initParticles('interact-particle-canvas');
+                    window.particlesInitialized = true;
+                }
+            }, 100);
+        });
+
+        function initParticles(canvasId) {
+            const canvas = document.getElementById(canvasId);
+            if (!canvas) return;
+
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            const ctx = canvas.getContext('2d');
+            const particles = [];
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 1,
+                    vx: (Math.random() - 0.5) * 0.5,
+                    vy: (Math.random() - 0.5) * 0.5,
+                    opacity: Math.random() * 0.5 + 0.2
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                particles.forEach((p, i) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                    if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+                    // Draw particle
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity})`;
+                    ctx.fill();
+
+                    // Draw connections
+                    particles.slice(i + 1).forEach(p2 => {
+                        const distance = Math.sqrt((p.x - p2.x)**2 + (p.y - p2.y)**2);
+                        if (distance < 150) {
+                            ctx.beginPath();
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.strokeStyle = `rgba(255, 255, 255, ${0.1 * (1 - distance/150)})`;
+                            ctx.lineWidth = 1;
+                            ctx.stroke();
+                        }
+                    });
+                });
+
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+
+        // Reading Progress
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('readingProgress').style.width = scrolled + '%';
+        });
+
+        // Initialize demos when Practice tab is opened
+        let demosInitialized = false;
+        document.getElementById('practice-tab-btn').addEventListener('click', function() {
+            if (!demosInitialized) {
+                setTimeout(() => {
+                    // Initialize Seed Sprouting Demo
+                    const sproutingDemo = new SeedSproutingDemo('sprouting-demo-container');
+                    sproutingDemo.initialize();
+
+                    // Initialize Seed Dispersal Demo
+                    const dispersalDemo = new SeedDispersalDemo('dispersal-demo-container');
+                    dispersalDemo.initialize();
+
+                    // Initialize Seed Identification Game
+                    const identificationGame = new SeedIdentificationGame('identification-game-container');
+                    identificationGame.initialize();
+
+                    // Initialize Plant Growth Simulator
+                    const plantSimulator = new PlantGrowthSimulator('plant-simulator-container');
+                    plantSimulator.initialize();
+
+                    demosInitialized = true;
+                }, 100);
+            }
+        });
+
+        // Initialize quiz when Test tab is opened
+        let quizInitialized = false;
+        document.getElementById('test-tab-btn').addEventListener('click', function() {
+            if (!quizInitialized) {
+                setTimeout(() => {
+                    const quiz = new QuizSystem();
+                    quiz.initialize();
+                    quizInitialized = true;
+                }, 100);
+            }
+        });
+    </script>
+</body>
+</html>
